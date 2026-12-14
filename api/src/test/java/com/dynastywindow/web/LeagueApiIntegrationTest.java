@@ -56,6 +56,7 @@ class LeagueApiIntegrationTest {
         stub(LEAGUE + "/rosters", "sleeper/league_rosters.json");
         stub(LEAGUE + "/users", "sleeper/league_users.json");
         stub(LEAGUE + "/traded_picks", "sleeper/league_traded_picks.json");
+        stub("/v1/players/nfl", "sleeper/players_nfl_subset.json");
         upstream.stubFor(WireMock.get(urlEqualTo("/v1/user/ghost")).willReturn(okJson("null")));
         upstream.stubFor(WireMock.get(urlPathEqualTo("/values/current")).willReturn(okJson(Fixtures.read("fantasycalc/values_current.json"))));
     }
@@ -91,6 +92,19 @@ class LeagueApiIntegrationTest {
                 .andExpect(jsonPath("$.valueFormat.ppr").value(0.0))
                 .andExpect(jsonPath("$.valueFormat.approximations.length()").value(0))
                 .andExpect(jsonPath("$.valueSource").value("FantasyCalc"));
+    }
+
+    @Test
+    void projectsEveryTeamsWindow() throws Exception {
+        mockMvc.perform(get("/api/leagues/" + Fixtures.LEAGUE_ID + "/projection"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.seasons.length()").value(3))
+                .andExpect(jsonPath("$.teams.length()").value(12))
+                .andExpect(jsonPath("$.teams[0].seasons[0].rank").value(1))
+                .andExpect(jsonPath("$.teams[0].seasons.length()").value(3))
+                .andExpect(jsonPath("$.teams[0].window.label").isNotEmpty())
+                .andExpect(jsonPath("$.weights.bench").value(0.2))
+                .andExpect(jsonPath("$.sources.values.stale").value(false));
     }
 
     @Test

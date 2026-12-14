@@ -1,6 +1,9 @@
 spring:
   application:
     name: dynasty-window-api
+  config:
+    # Window projector tuning (bench weight, age curves, label thresholds) lives in its own file.
+    import: classpath:projector.yml
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/dynasty}
     username: ${DB_USERNAME:dynasty}

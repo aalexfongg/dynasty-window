@@ -1,0 +1,68 @@
+# Window projector tuning. Every value here can also be overridden with an environment variable,
+# e.g. PROJECTOR_BENCH_WEIGHT=0.25. See the README's design decisions for the reasoning behind the defaults.
+projector:
+  # Starters count at full value. Bench players count at this fraction: they cover injuries and bye weeks
+  # and can be traded, but they don't score. 0.15 to 0.3 is a sensible range.
+  bench-weight: 0.2
+
+  # Draft picks count at this fraction of their market value from the season of their draft onward.
+  # A rookie might start or might sit, so a pick is treated as somewhere between a starter and a bench player.
+  pick-weight: 0.5
+
+  # Value level by age for each position, with 1.0 at the peak. Ages between points are interpolated,
+  # ages outside the range use the nearest end. Only the ratio matters: a 26-year-old RB's value two years
+  # out is today's value x level(28) / level(26). Positions without a curve (K, DEF, IDP) keep their value.
+  age-curves:
+    qb:   # develops into the mid-20s, holds into the mid-30s
+      21: 0.80
+      23: 0.88
+      25: 0.96
+      27: 1.00
+      33: 1.00
+      35: 0.85
+      37: 0.65
+      39: 0.45
+      41: 0.30
+    rb:   # peaks early, declines after about 26 and falls off a cliff around 30
+      21: 0.92
+      22: 0.97
+      23: 1.00
+      26: 1.00
+      27: 0.85
+      28: 0.70
+      29: 0.55
+      30: 0.42
+      31: 0.32
+      33: 0.20
+    wr:   # takes a few years to develop, declines after about 29
+      21: 0.85
+      22: 0.90
+      23: 0.95
+      25: 1.00
+      29: 1.00
+      30: 0.88
+      31: 0.75
+      32: 0.62
+      33: 0.50
+      35: 0.30
+    te:   # slowest to develop, peaks about 25 to 30
+      21: 0.70
+      22: 0.78
+      23: 0.86
+      24: 0.94
+      25: 1.00
+      30: 1.00
+      31: 0.85
+      32: 0.72
+      33: 0.60
+      35: 0.40
+
+  # Labels come from this season's rank, as a fraction of the league (12 teams: ranks 1-4 Contender,
+  # 5-6 Fringe, 7-9 Retool, 10-12 Rebuild), plus the trend: moving at least trend-shift of the league
+  # (3 spots in 12 teams) between the first and last projected seasons makes a team rising or falling,
+  # e.g. "Contender (closing window)".
+  labels:
+    contender-top: 0.33
+    fringe-top: 0.50
+    retool-top: 0.75
+    trend-shift: 0.25
