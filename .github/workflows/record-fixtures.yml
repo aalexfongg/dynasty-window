@@ -1,0 +1,33 @@
+name: Record fixtures
+
+# Records real Sleeper and FantasyCalc responses into api/src/test/resources/fixtures
+# and commits them to the branch it ran on. Run it by hand when a response shape changes.
+on:
+  workflow_dispatch:
+    inputs:
+      league_id:
+        description: Sleeper dynasty league ID (blank = discover one)
+        required: false
+  push:
+    branches: [claude/project-thread-wc6k7d]
+    paths: [scripts/record_fixtures.py, .github/workflows/record-fixtures.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python3 scripts/record_fixtures.py ${{ inputs.league_id && format('--league-id {0}', inputs.league_id) || '' }}
+      - name: Commit fixtures
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add api/src/test/resources/fixtures
+          git diff --cached --quiet || git commit -m "Record Sleeper and FantasyCalc fixtures"
+          git push
