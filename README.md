@@ -134,6 +134,7 @@ _To be filled in as each phase lands._
 
 **Later ideas**
 
+- Age curves fitted from historical data: estimate year-over-year fantasy production by age and position from past seasons (a Python notebook in `analytics/`), then write the fitted multipliers into `projector.yml` in place of today's hand-set defaults
 - Rising and falling player values from daily snapshots, with buy-low and sell-high signals
 - League-mate profiles: trade frequency, positional tendencies, activity
 - Roster cut and taxi squad advisor
