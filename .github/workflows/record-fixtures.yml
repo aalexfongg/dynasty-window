@@ -8,9 +8,6 @@ on:
       league_id:
         description: Sleeper dynasty league ID (blank = discover one)
         required: false
-  push:
-    branches: [claude/project-thread-wc6k7d]
-    paths: [scripts/record_fixtures.py, .github/workflows/record-fixtures.yml]
 
 permissions:
   contents: write

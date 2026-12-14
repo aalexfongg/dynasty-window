@@ -139,6 +139,9 @@ def main() -> None:
         lg["name"] = "Fixture Dynasty League"
         lg["avatar"] = None
     user["avatar"] = None
+    user["username"] = anon.names.get(user.get("display_name"), "manager1")
+    for r in rosters:  # per-player nicknames are free text written by managers
+        r["metadata"] = {k: v for k, v in (r.get("metadata") or {}).items() if not k.startswith("p_nick_")}
     scrub_users(users)
 
     # The full player map is ~5 MB; keep only rostered players plus a few unrostered ones.
