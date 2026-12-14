@@ -7,7 +7,15 @@ A dynasty fantasy football tool for Sleeper leagues. Enter your Sleeper username
 1. **Window projector:** every team's projected strength this season and the next two, with a league rank and a label (Contender, Fringe, Retool, Rebuild).
 2. **Trade suggestions:** realistic trades with specific league-mates that help both sides, valued with [FantasyCalc](https://www.fantasycalc.com) market values.
 
-> Status: phase 3 (window projector API). See the [roadmap](#roadmap).
+> Status: phase 4 (league picker and window projector UI). See the [roadmap](#roadmap).
+
+| League picker | Window projector (phone) | Team detail |
+|---|---|---|
+| ![League picker](docs/screenshots/picker-desktop.png) | ![Window projector on a phone](docs/screenshots/projector-phone.png) | ![Team lineup sheet](docs/screenshots/team-sheet-phone.png) |
+
+![Window projector on desktop](docs/screenshots/projector-desktop.png)
+
+_Screenshots use the recorded fixture league (fake team and manager names). Regenerate with `cd web && npm run screenshots`._
 
 ## Architecture
 
@@ -67,7 +75,8 @@ cd analytics && uv run pytest
 
 # Frontend (proxies /api to localhost:8080)
 cd web && npm install && npm run dev
-cd web && npm test
+cd web && npm test        # Vitest component and unit tests
+cd web && npm run e2e     # Playwright smoke test (builds, then runs picker -> projector on phone and desktop)
 ```
 
 ## Repository layout
@@ -75,7 +84,7 @@ cd web && npm test
 ```
 api/         Spring Boot 4 REST API (Gradle, Flyway, springdoc-openapi)
 analytics/   FastAPI service (uv, pytest, ruff)
-web/         React + TypeScript (Vite, Vitest, oxlint)
+web/         React + TypeScript (Vite, TanStack Query, Recharts, Vitest, Playwright, oxlint)
 infra/       AWS CDK app (phase 6)
 lambda/      Daily cache refresh job (phase 6)
 .github/     CI workflow
@@ -101,6 +110,15 @@ _To be filled in as each phase lands._
 - **Draft pick valuation:** picks are priced with FantasyCalc's generic pick values. For the next draft, the tier (Early, Mid, Late) comes from the original team's projected rank this season, computed from players only so that pick values can't feed back into the ranks they depend on: the weakest third of the league picks Early, the strongest third Late. Later drafts use the untiered price, since a finish two years out is mostly noise. A pick counts at 0.5 of its value (configurable) from the season of its draft onward, because the rookie it becomes stays on the roster but may or may not start.
 - **Window labels and thresholds:** the tier comes from this season's rank, with thresholds as fractions of the league so they work for any size (12 teams: ranks 1 to 4 Contender, 5 to 6 Fringe, 7 to 9 Retool, 10 to 12 Rebuild). Moving at least a quarter of the league (3 spots in 12 teams) between the first and last projected seasons adds a trend: "Contender (closing window)", "Rebuild (on the rise)". Ranks rather than raw strength keep labels comparable across formats. Every label comes with plain-English reasons (rank, trend, and lineup age or draft capital when they stand out) so the UI can explain it.
 - **API shape for the frontend:** `GET /api/leagues/{id}/projection` returns teams sorted by this season's rank, each with a `seasons` array that is ready to plot as one series per team, the optimal lineup, bench and counted picks for each season, and a `window` with tier, trend, label and reasons. `freshness` is as old as the oldest input and `sources` breaks it down (league, players, values), so the UI can show exactly what is stale. Design direction for the phase 4 UI is in [docs/frontend-design.md](docs/frontend-design.md).
+- **Frontend:** React 19 + TypeScript on Vite, dark and mobile-first, following [docs/frontend-design.md](docs/frontend-design.md). Two routes: the league picker (`/`) and the projector (`/leagues/:id?user=`). Choices worth knowing:
+  - *Server state in TanStack Query, not a global store.* Every screen is a view of API data, so the cache is the store: results are cached per username and league, shown instantly on revisits and refreshed in the background after five minutes. Retries skip 4xx responses (an unknown username won't appear on a second try) because the API already retries upstream calls with backoff.
+  - *Errors come from the API's problem responses.* `ApiError` carries the RFC 9457 `detail` text from `ApiExceptionHandler`, so "Sleeper is unavailable right now" is written once, in Java, and shown as-is.
+  - *Freshness is always visible.* The footer shows data age (recomputed from `asOf`, so it keeps ageing while the page is open), a calm banner names the source that was down when `stale` is set, and `valueFormat.approximations` (TE premium, IDP, rounded team counts) appear as an info notice. FantasyCalc is credited on every page.
+  - *An emphasis chart, not a rainbow.* Twelve categorical colors can't be told apart, so your line is the accent color, the team you hover or tap is a second hue, and the rest are gray. A row of team buttons under the chart doubles as the legend and the keyboard way to highlight a line, and the standings table is the accessible equivalent of the chart. Lines draw in once and morph between strength and rank; highlighting doesn't replay the animation.
+  - *One component, two layouts.* The standings render as a sortable table with a sticky header and first column, or as stacked cards, and a CSS container query picks whichever fits its container. Your team is pinned first in both.
+  - *Platform features over libraries.* The team sheet is a small hand-written bottom sheet (drag to snap between half and full height, drag down to dismiss, Escape and focus return) that becomes a side panel on wide screens; the league card title morphs into the page title with the View Transitions API; `prefers-reduced-motion` turns off shimmer, draw-in and transitions.
+  - *Tested against real API output.* The frontend fixtures in `web/src/test/fixtures` are written by `FrontendFixturesWriter`, which runs the real controllers on the recorded Sleeper and FantasyCalc responses, so a change to the API's JSON shows up as a frontend fixture diff. Vitest covers formatting, sorting and the pages; a Playwright smoke test runs picker to projector in Chromium at phone and desktop sizes with the API mocked in the browser.
+  - *The projector loads on demand, without a waterfall.* Recharts is most of the JavaScript, so the projector route is code-split and the picker stays light. The picker prefetches that code once your leagues appear, and the route's loader starts the projection request while the code downloads rather than after the page renders. The API gzips JSON (`server.compression`), which shrinks a projection from about 220 KB to about 20 KB. Lighthouse (mobile, production build with compression, API stubbed with the fixtures): picker 99 performance / 100 accessibility, projector deep link 90 / 100.
 - **Consolidation premium:** _phase 5_
 - **Trade scoring:** _phase 5_
 - **Caching and resilience:** each upstream gets its own `ResilientHttpClient` with connect and read timeouts, and retries with exponential backoff (300 ms, then 600 ms) for timeouts, connection errors, 429 and 5xx only. A 404 or bad request fails fast. Data is cached in Postgres at two levels:
@@ -118,6 +136,8 @@ _To be filled in as each phase lands._
 - Age curves are applied on top of dynasty market values, which already price in age to some degree, so the projection can overstate how quickly older players decline (and young players rise). The curves are in `projector.yml` so they can be tuned against real outcomes.
 - The current-season projection uses roster value, not actual standings, so in-season pick tiers can differ from the real draft order late in the year.
 - Taxi and reserve players are treated like any other rostered player, since they can be promoted.
+- The projector finds "your" team by Sleeper owner ID, so a co-owner who isn't the roster's primary owner sees the league without a pinned team.
+- The frontend's cache lives in memory, so a full page reload refetches (the API's own cache makes that quick).
 - FantasyCalc's values endpoint is unofficial and undocumented, so it could change without notice. The provider is isolated behind `ValueProvider`, and an empty or malformed response keeps the previous snapshot instead of wiping values.
 
 ## Roadmap
@@ -127,7 +147,7 @@ _To be filled in as each phase lands._
 - [x] 1. Project scaffold: repo layout, Docker Compose, CI, README skeleton
 - [x] 2. Sleeper and FantasyCalc providers with caching
 - [x] 3. Window projector: lineup optimizer, age curves, pick valuation, labels, API endpoint
-- [ ] 4. Frontend: league picker and window projector chart
+- [x] 4. Frontend: league picker and window projector chart
 - [ ] 5. Trade suggestion engine, API endpoint, and UI
 - [ ] 6. AWS deployment: Lambda refresh job, infrastructure as code, hosted API and frontend
 - [ ] 7. Stretch: Monte Carlo season simulation, then a trade acceptance-likelihood model

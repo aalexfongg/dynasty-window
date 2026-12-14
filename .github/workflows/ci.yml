@@ -69,6 +69,15 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      # Smoke test: picker to projector in real Chromium (phone and desktop), API mocked in the browser.
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: web-playwright-report
+          path: web/playwright-report
 
   docker:
     name: Docker images + stack smoke test
@@ -84,7 +93,8 @@ jobs:
         run: |
           curl -fsS http://localhost:8080/actuator/health
           curl -fsS http://localhost:8000/health
-          curl -fsS http://localhost:5173/api/actuator/health
+          curl -fsS http://localhost:5173/actuator/health
+          curl -fsS http://localhost:5173/api/data-sources
       - name: Show logs on failure
         if: failure()
         run: docker compose logs

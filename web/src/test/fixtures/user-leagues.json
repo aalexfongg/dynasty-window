@@ -1,0 +1,22 @@
+{
+  "user" : {
+    "userId" : "900000000000000001",
+    "username" : "manager1",
+    "displayName" : "manager1"
+  },
+  "season" : 2026,
+  "leagues" : [ {
+    "leagueId" : "1354612949834035200",
+    "name" : "Fixture Dynasty League",
+    "season" : 2026,
+    "status" : "IN_SEASON",
+    "dynasty" : true,
+    "totalRosters" : 12,
+    "superflex" : false
+  } ],
+  "freshness" : {
+    "asOf" : "2026-12-14T12:00:00Z",
+    "ageSeconds" : 0,
+    "stale" : false
+  }
+}

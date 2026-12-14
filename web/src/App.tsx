@@ -1,24 +1,15 @@
-import { useEffect, useState } from 'react'
-import { fetchApiStatus, type ServiceStatus } from './api'
+import { QueryClientProvider } from '@tanstack/react-query'
+import { useState } from 'react'
+import { RouterProvider, createBrowserRouter } from 'react-router'
+import { createQueryClient } from './api/queries'
+import { createRoutes } from './routes'
 
 export default function App() {
-  const [apiStatus, setApiStatus] = useState<ServiceStatus>('UNKNOWN')
-
-  useEffect(() => {
-    fetchApiStatus().then(setApiStatus)
-  }, [])
-
+  const [client] = useState(createQueryClient)
+  const [router] = useState(() => createBrowserRouter(createRoutes(client)))
   return (
-    <main className="app">
-      <h1>Dynasty Window</h1>
-      <p>Project every team's window and find trades that help both sides.</p>
-      <p className="status">
-        API status: <strong data-testid="api-status">{apiStatus}</strong>
-      </p>
-      <footer>
-        Player values courtesy of <a href="https://www.fantasycalc.com">FantasyCalc</a>. League data
-        from <a href="https://sleeper.com">Sleeper</a>.
-      </footer>
-    </main>
+    <QueryClientProvider client={client}>
+      <RouterProvider router={router} />
+    </QueryClientProvider>
   )
 }
