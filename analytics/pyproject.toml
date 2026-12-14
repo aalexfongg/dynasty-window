@@ -1,0 +1,26 @@
+[project]
+name = "dynasty-window-analytics"
+version = "0.1.0"
+description = "Analytics service for Dynasty Window: Monte Carlo season simulation and trade acceptance model."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.168",
+    "uvicorn[standard]>=0.56",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29",
+    "pytest>=9.2",
+    "ruff>=0.17",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

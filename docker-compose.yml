@@ -1,0 +1,67 @@
+# Local development stack: docker compose up --build
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-dynasty}
+      POSTGRES_USER: ${POSTGRES_USER:-dynasty}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dynasty}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: ./api
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-dynasty}
+      DB_USERNAME: ${POSTGRES_USER:-dynasty}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-dynasty}
+      ANALYTICS_URL: http://analytics:8000
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  analytics:
+    build: ./analytics
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  web:
+    build:
+      context: ./web
+      target: dev
+    environment:
+      API_PROXY_TARGET: http://api:8080
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./web/src:/app/src
+    depends_on:
+      - api
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:5173/"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+volumes:
+  pgdata:

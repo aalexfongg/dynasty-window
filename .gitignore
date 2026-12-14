@@ -1,0 +1,23 @@
+# Environment
+.env
+
+# Java / Gradle
+api/build/
+api/.gradle/
+*.class
+
+# Python
+analytics/.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Node
+web/node_modules/
+web/dist/
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
