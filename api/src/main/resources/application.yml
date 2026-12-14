@@ -13,6 +13,11 @@ spring:
 
 server:
   port: ${PORT:8080}
+  # Projection responses carry every lineup for three seasons (~200 KB of JSON); gzip cuts that about tenfold.
+  compression:
+    enabled: true
+    mime-types: application/json,application/problem+json
+    min-response-size: 2KB
 
 management:
   endpoints:

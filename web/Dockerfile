@@ -13,5 +13,6 @@ RUN npm run build
 
 # prod: static files served by nginx (phase 6 deploys dist/ to S3 + CloudFront instead).
 FROM nginx:1.29-alpine AS prod
+COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html
 EXPOSE 80
