@@ -1,0 +1,197 @@
+[
+ {
+  "avatar": null,
+  "display_name": "manager1",
+  "is_bot": null,
+  "is_owner": true,
+  "league_id": "1354612949834035200",
+  "metadata": {
+   "allow_pn": "on",
+   "team_name": "Team 1"
+  },
+  "settings": null,
+  "user_id": "900000000000000001"
+ },
+ {
+  "avatar": null,
+  "display_name": "manager2",
+  "is_bot": null,
+  "is_owner": true,
+  "league_id": "1354612949834035200",
+  "metadata": {
+   "allow_pn": "on",
+   "team_name": "Team 2"
+  },
+  "settings": null,
+  "user_id": "900000000000000002"
+ },
+ {
+  "avatar": null,
+  "display_name": "manager3",
+  "is_bot": null,
+  "is_owner": true,
+  "league_id": "1354612949834035200",
+  "metadata": {
+   "allow_pn": "on",
+   "team_name": "Team 3"
+  },
+  "settings": null,
+  "user_id": "900000000000000003"
+ },
+ {
+  "avatar": null,
+  "display_name": "manager4",
+  "is_bot": null,
+  "is_owner": false,
+  "league_id": "1354612949834035200",
+  "metadata": {
+   "allow_pn": "on",
+   "team_name": "Team 4"
+  },
+  "settings": null,
+  "user_id": "900000000000000004"
+ },
+ {
+  "avatar": null,
+  "display_name": "manager5",
+  "is_bot": null,
+  "is_owner": false,
+  "league_id": "1354612949834035200",
+  "metadata": {
+   "allow_pn": "on",
+   "team_name": "Team 5"
+  },
+  "settings": null,
+  "user_id": "900000000000000005"
+ },
+ {
+  "avatar": null,
+  "display_name": "manager6",
+  "is_bot": null,
+  "is_owner": false,
+  "league_id": "1354612949834035200",
+  "metadata": {
+   "allow_pn": "on",
+   "team_name": "Team 6"
+  },
+  "settings": null,
+  "user_id": "900000000000000006"
+ },
+ {
+  "avatar": null,
+  "display_name": "manager7",
+  "is_bot": null,
+  "is_owner": false,
+  "league_id": "1354612949834035200",
+  "metadata": {
+   "allow_pn": "on",
+   "team_name": "Team 7"
+  },
+  "settings": null,
+  "user_id": "900000000000000007"
+ },
+ {
+  "avatar": null,
+  "display_name": "manager8",
+  "is_bot": false,
+  "is_owner": false,
+  "league_id": "1354612949834035200",
+  "metadata": {
+   "allow_pn": "on",
+   "team_name": "Team 8"
+  },
+  "settings": null,
+  "user_id": "900000000000000008"
+ },
+ {
+  "avatar": null,
+  "display_name": "manager9",
+  "is_bot": false,
+  "is_owner": false,
+  "league_id": "1354612949834035200",
+  "metadata": {
+   "allow_pn": "on",
+   "team_name": "Team 9"
+  },
+  "settings": null,
+  "user_id": "900000000000000009"
+ },
+ {
+  "avatar": null,
+  "display_name": "manager10",
+  "is_bot": false,
+  "is_owner": false,
+  "league_id": "1354612949834035200",
+  "metadata": {
+   "allow_pn": "on",
+   "team_name": "Team 10"
+  },
+  "settings": null,
+  "user_id": "900000000000000010"
+ },
+ {
+  "avatar": null,
+  "display_name": "manager11",
+  "is_bot": false,
+  "is_owner": false,
+  "league_id": "1354612949834035200",
+  "metadata": {
+   "allow_pn": "on",
+   "team_name": "Team 11"
+  },
+  "settings": null,
+  "user_id": "900000000000000011"
+ },
+ {
+  "avatar": null,
+  "display_name": "manager12",
+  "is_bot": false,
+  "is_owner": false,
+  "league_id": "1354612949834035200",
+  "metadata": {
+   "allow_pn": "on",
+   "team_name": "Team 12"
+  },
+  "settings": null,
+  "user_id": "900000000000000012"
+ },
+ {
+  "avatar": null,
+  "display_name": "manager13",
+  "is_bot": false,
+  "is_owner": false,
+  "league_id": "1354612949834035200",
+  "metadata": {
+   "allow_pn": "on",
+   "team_name": "Team 13"
+  },
+  "settings": null,
+  "user_id": "900000000000000013"
+ },
+ {
+  "avatar": null,
+  "display_name": "manager14",
+  "is_bot": false,
+  "is_owner": false,
+  "league_id": "1354612949834035200",
+  "metadata": {
+   "allow_pn": "on",
+   "team_name": "Team 14"
+  },
+  "settings": null,
+  "user_id": "900000000000000014"
+ },
+ {
+  "avatar": null,
+  "display_name": "manager15",
+  "is_bot": false,
+  "is_owner": false,
+  "league_id": "1354612949834035200",
+  "metadata": {
+   "allow_pn": "on",
+   "team_name": "Team 15"
+  },
+  "settings": null,
+  "user_id": "900000000000000015"
+ }
+]
