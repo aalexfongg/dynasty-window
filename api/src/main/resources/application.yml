@@ -24,3 +24,26 @@ management:
 springdoc:
   swagger-ui:
     path: /swagger-ui.html
+
+# External data sources. Everything deployment-specific can be overridden with environment variables.
+providers:
+  http:
+    connect-timeout: 3s
+    read-timeout: 10s
+    max-retries: 2            # 3 attempts in total
+    initial-backoff: 300ms
+    backoff-multiplier: 2.0
+    max-backoff: 3s
+    failure-cooldown: 2m      # after a failure, serve cached data without retrying for this long
+  sleeper:
+    base-url: ${SLEEPER_BASE_URL:https://api.sleeper.app/v1}
+    players-read-timeout: 60s
+    players-ttl: 24h          # Sleeper asks clients to fetch /players/nfl at most once a day
+    user-ttl: 24h
+    league-ttl: 1h
+    roster-ttl: 15m
+  fantasycalc:
+    base-url: ${FANTASYCALC_BASE_URL:https://api.fantasycalc.com}
+    values-ttl: 24h
+    snapshot-retention: 7d
+    supported-team-counts: [10, 12, 14]

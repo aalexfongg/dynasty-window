@@ -1,0 +1,7 @@
+{
+ "recorded_at": "2026-12-14T21:42:18Z",
+ "season": "2026",
+ "trade_week": 1,
+ "fantasycalc_url": "https://api.fantasycalc.com/values/current?isDynasty=true&numQbs=1&numTeams=12&ppr=0",
+ "note": "Real responses with personal details replaced. Regenerate with scripts/record_fixtures.py."
+}
