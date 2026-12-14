@@ -7,7 +7,7 @@ A dynasty fantasy football tool for Sleeper leagues. Enter your Sleeper username
 1. **Window projector:** every team's projected strength this season and the next two, with a league rank and a label (Contender, Fringe, Retool, Rebuild).
 2. **Trade suggestions:** realistic trades with specific league-mates that help both sides, valued with [FantasyCalc](https://www.fantasycalc.com) market values.
 
-> Status: phase 2 (Sleeper and FantasyCalc providers). See the [roadmap](#roadmap).
+> Status: phase 3 (window projector API). See the [roadmap](#roadmap).
 
 ## Architecture
 
@@ -51,6 +51,7 @@ docker compose up --build
 |---|---|
 | `GET /api/users/{username}/leagues?season=` | A Sleeper user's leagues, dynasty leagues first (season defaults to the current one) |
 | `GET /api/leagues/{leagueId}` | League settings, teams with owners, pick ownership for the next three drafts, and the value format used |
+| `GET /api/leagues/{leagueId}/projection` | Every team's projected strength, rank and window label for this season and the next two, with optimal lineups, counted picks, reasons for each label, and data freshness per source |
 | `GET /api/data-sources` | When the player catalog and each value format last refreshed |
 
 ### Running services without Docker
@@ -88,10 +89,18 @@ _To be filled in as each phase lands._
 - **Why market-based values:** FantasyCalc values are derived from real trades in thousands of other dynasty leagues, so they reflect what managers actually pay rather than one analyst's rankings. That matters for a trade finder, because a suggestion is only useful if the other side would accept it. Values are fetched per format (1QB vs. superflex, team count, PPR) because a QB is worth far more in superflex.
 - **Provider interfaces:** the projector and trade engine only see `LeagueProvider` and `ValueProvider`, which return domain objects (`League`, `Team`, `DraftPick`, `Trade`, `Player`, `ValueSnapshot`), never raw JSON. Swapping FantasyCalc for another value source means one new class and one bean change in `ProviderConfig`.
 - **Format mapping:** `ValueProvider.formatFor(league)` maps a league to FantasyCalc's parameters: superflex or 2+ QB slots means `numQbs=2`, team count rounds to the nearest supported size (10, 12, 14; configurable), and reception points round to 0, 0.5 or 1. Anything rounded, plus TE premium and IDP (which FantasyCalc doesn't model), is returned as a list of plain-English approximations for the UI.
-- **Lineup weighting (starters vs. bench):** _phase 3_
-- **Age curves:** _phase 3_
-- **Draft pick valuation:** _phase 3_
-- **Window labels and thresholds:** _phase 3_
+- **Window projector:** `WindowProjector` is a pure function of the league, rosters, picks, player catalog and value snapshot, so it is tested with small hand-built leagues and no network. `ProjectionService` loads the inputs through the providers (cached) and the controller adds freshness. All tuning lives in [`projector.yml`](api/src/main/resources/projector.yml) and can be overridden with environment variables (e.g. `PROJECTOR_BENCH_WEIGHT=0.25`). For each team and season:
+
+  ```
+  strength = sum(starter values) + bench weight x sum(bench values) + pick weight x sum(counted pick values)
+  ```
+
+  where every player value is today's FantasyCalc value adjusted by the age curve for that season. The projection covers the league's season and the next two, or starts a year later once the league's season is complete.
+- **Lineup weighting (starters vs. bench):** starters count at full value and bench players at 0.2 by default (0.15 to 0.3 is sensible). Bench players matter for injuries, byes and trades, but they don't score, so a deep bench shouldn't outrank a better starting lineup. The lineup itself is optimal, not slot-by-slot greedy: `LineupOptimizer` goes through players from most to least valuable and starts each one if the current starters can be rearranged to make room (an augmenting path). Players who can start together form a transversal matroid, so this greedy is provably optimal, even with overlapping flex slots (WR/RB and WR/TE flex in the same league) where filling one slot at a time fails. FLEX, SUPER_FLEX, WRRB_FLEX and REC_FLEX are all supported; a final pass lists each starter in their natural slot (the best RB in RB, not FLEX) without changing the total.
+- **Age curves:** each position has a value level by age with 1.0 at the peak, interpolated linearly between configured ages. A player's value N seasons out is `today's value x level(age + N) / level(age)`, so the curve only describes change and the market still decides how good the player is. Defaults: RBs peak 23 to 26 and fall to 0.55 by 29; WRs develop until 25, hold to 29 and then decline; QBs hold from 27 into their mid-30s; TEs develop slowest and peak 25 to 30. Young players can gain value, unknown ages and positions without a curve (K, DEF, IDP) keep theirs.
+- **Draft pick valuation:** picks are priced with FantasyCalc's generic pick values. For the next draft, the tier (Early, Mid, Late) comes from the original team's projected rank this season, computed from players only so that pick values can't feed back into the ranks they depend on: the weakest third of the league picks Early, the strongest third Late. Later drafts use the untiered price, since a finish two years out is mostly noise. A pick counts at 0.5 of its value (configurable) from the season of its draft onward, because the rookie it becomes stays on the roster but may or may not start.
+- **Window labels and thresholds:** the tier comes from this season's rank, with thresholds as fractions of the league so they work for any size (12 teams: ranks 1 to 4 Contender, 5 to 6 Fringe, 7 to 9 Retool, 10 to 12 Rebuild). Moving at least a quarter of the league (3 spots in 12 teams) between the first and last projected seasons adds a trend: "Contender (closing window)", "Rebuild (on the rise)". Ranks rather than raw strength keep labels comparable across formats. Every label comes with plain-English reasons (rank, trend, and lineup age or draft capital when they stand out) so the UI can explain it.
+- **API shape for the frontend:** `GET /api/leagues/{id}/projection` returns teams sorted by this season's rank, each with a `seasons` array that is ready to plot as one series per team, the optimal lineup, bench and counted picks for each season, and a `window` with tier, trend, label and reasons. `freshness` is as old as the oldest input and `sources` breaks it down (league, players, values), so the UI can show exactly what is stale. Design direction for the phase 4 UI is in [docs/frontend-design.md](docs/frontend-design.md).
 - **Consolidation premium:** _phase 5_
 - **Trade scoring:** _phase 5_
 - **Caching and resilience:** each upstream gets its own `ResilientHttpClient` with connect and read timeouts, and retries with exponential backoff (300 ms, then 600 ms) for timeouts, connection errors, 429 and 5xx only. A 404 or bad request fails fast. Data is cached in Postgres at two levels:
@@ -106,6 +115,9 @@ _To be filled in as each phase lands._
 
 - Market values lag behind news by up to a day: values refresh daily, and FantasyCalc's own values follow trades, which follow news.
 - TE premium and IDP leagues are approximated with the closest standard format, and the UI says so.
+- Age curves are applied on top of dynasty market values, which already price in age to some degree, so the projection can overstate how quickly older players decline (and young players rise). The curves are in `projector.yml` so they can be tuned against real outcomes.
+- The current-season projection uses roster value, not actual standings, so in-season pick tiers can differ from the real draft order late in the year.
+- Taxi and reserve players are treated like any other rostered player, since they can be promoted.
 - FantasyCalc's values endpoint is unofficial and undocumented, so it could change without notice. The provider is isolated behind `ValueProvider`, and an empty or malformed response keeps the previous snapshot instead of wiping values.
 
 ## Roadmap
@@ -114,7 +126,7 @@ _To be filled in as each phase lands._
 
 - [x] 1. Project scaffold: repo layout, Docker Compose, CI, README skeleton
 - [x] 2. Sleeper and FantasyCalc providers with caching
-- [ ] 3. Window projector: lineup optimizer, age curves, pick valuation, labels, API endpoint
+- [x] 3. Window projector: lineup optimizer, age curves, pick valuation, labels, API endpoint
 - [ ] 4. Frontend: league picker and window projector chart
 - [ ] 5. Trade suggestion engine, API endpoint, and UI
 - [ ] 6. AWS deployment: Lambda refresh job, infrastructure as code, hosted API and frontend
@@ -122,6 +134,7 @@ _To be filled in as each phase lands._
 
 **Later ideas**
 
+- Age curves fitted from historical data: estimate year-over-year fantasy production by age and position from past seasons (a Python notebook in `analytics/`), then write the fitted multipliers into `projector.yml` in place of today's hand-set defaults
 - Rising and falling player values from daily snapshots, with buy-low and sell-high signals
 - League-mate profiles: trade frequency, positional tendencies, activity
 - Roster cut and taxi squad advisor
