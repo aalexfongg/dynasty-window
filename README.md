@@ -57,6 +57,17 @@ docker compose up --build
 | API docs (Swagger UI) | http://localhost:8080/swagger-ui.html |
 | Analytics docs | http://localhost:8000/docs |
 
+### Troubleshooting
+
+- **The API exits with `FATAL: password authentication failed for user "dynasty"`.** Postgres sets its password only when it first creates the `pgdata` volume, so a volume made with one password rejects the API after `.env` changes it (for example, running the stack once and then copying `.env.example`). Reset the local database, which only holds caches that are refetched:
+
+  ```bash
+  docker compose down -v
+  docker compose up --build
+  ```
+
+- **New pages or endpoints are missing after pulling.** Rebuild the images with `docker compose up --build`; a plain `docker compose up` reuses the old API image.
+
 ### API endpoints so far
 
 | Endpoint | What it returns |
