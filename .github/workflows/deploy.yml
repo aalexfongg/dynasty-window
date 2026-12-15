@@ -1,0 +1,76 @@
+name: Deploy to AWS
+
+# Manual only: run it from the Actions tab once the AWS setup in the README ("Deploying to AWS") is done.
+# Signs in with GitHub OIDC (no stored AWS keys) as the role from the DynastyWindow-GitHubDeployRole stack.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  id-token: write # lets the job request a GitHub OIDC token for AWS
+
+jobs:
+  deploy:
+    name: cdk deploy
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 30
+    steps:
+      - name: Check configuration
+        env:
+          ROLE: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          REGION: ${{ vars.AWS_REGION }}
+        run: |
+          if [ -z "$ROLE" ] || [ -z "$REGION" ]; then
+            echo "::error::Set AWS_DEPLOY_ROLE_ARN and AWS_REGION as variables of the production environment (see README)."
+            exit 1
+          fi
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: |
+            web/package-lock.json
+            infra/package-lock.json
+      - name: Build Lambda zip
+        working-directory: lambda
+        run: ./gradlew lambdaZip --no-daemon
+      - name: Build frontend
+        working-directory: web
+        run: npm ci && npm run build
+      - name: Install CDK CLI
+        working-directory: infra
+        run: npm ci
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: cdk deploy
+        working-directory: infra
+        env:
+          ALERT_EMAIL: ${{ vars.ALERT_EMAIL }}
+        run: |
+          npx cdk deploy DynastyWindow --require-approval never --no-notices \
+            --context "alertEmail=${ALERT_EMAIL}" --outputs-file outputs.json
+      - name: Smoke test
+        working-directory: infra
+        run: |
+          SITE=$(jq -r '.DynastyWindow.SiteUrl' outputs.json)
+          echo "Site: $SITE" >> "$GITHUB_STEP_SUMMARY"
+          # A new CloudFront distribution can take a few minutes to answer everywhere.
+          for i in $(seq 1 30); do
+            if curl -fsS "$SITE/api/data-sources" > /dev/null; then echo "API is up"; exit 0; fi
+            sleep 10
+          done
+          echo "::error::$SITE/api/data-sources did not respond"
+          exit 1
