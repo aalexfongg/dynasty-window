@@ -170,7 +170,7 @@ yourself as a required reviewer) and add these environment variables:
 
 | Variable | Value |
 |---|---|
-| `AWS_DEPLOY_ROLE_ARN` | The `DeployRoleArn` output of the stack above |
+| `AWS_DEPLOY_ROLE_ARN` | The `DeployRoleArn` output of the stack above: an IAM role ARN like `arn:aws:iam::<account>:role/DynastyWindow-GitHubDeployRole-DeployRole...`, not the stack's own `arn:aws:cloudformation:...` ARN. To print it again: `aws cloudformation describe-stacks --region us-west-2 --stack-name DynastyWindow-GitHubDeployRole --query "Stacks[0].Outputs[?OutputKey=='DeployRoleArn'].OutputValue" --output text` |
 | `AWS_REGION` | `us-west-2` (must match `region` in `infra/cdk.json`) |
 | `ALERT_EMAIL` | Where the $5 budget alert and refresh failures are emailed (confirm the SNS subscription email AWS sends) |
 

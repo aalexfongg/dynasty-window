@@ -29,6 +29,12 @@ jobs:
             echo "::error::Set AWS_DEPLOY_ROLE_ARN and AWS_REGION as variables of the production environment (see README)."
             exit 1
           fi
+          case "$ROLE" in
+            arn:aws:iam::*:role/*) ;;
+            *)
+              echo "::error::AWS_DEPLOY_ROLE_ARN must be an IAM role ARN (arn:aws:iam::<account>:role/...), not '$ROLE'. Use the DeployRoleArn output of the DynastyWindow-GitHubDeployRole stack (see README)."
+              exit 1 ;;
+          esac
       - uses: actions/checkout@v7
       - uses: actions/setup-java@v6
         with:
