@@ -35,6 +35,12 @@ public interface LeagueProvider {
     /** Completed trades processed in the given week (Sleeper calls this a "leg"). */
     Cached<List<Trade>> trades(String leagueId, int week);
 
+    /**
+     * Every completed trade in one season of a league, across all weeks, deduplicated. A finished season never
+     * changes, so implementations may cache it much longer than the current one.
+     */
+    Cached<List<Trade>> seasonTrades(League league);
+
     /** Every NFL player, refreshed from the source at most once a day. */
     Cached<PlayerCatalog> players();
 

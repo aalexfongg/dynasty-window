@@ -51,7 +51,7 @@ class SleeperLeagueProviderTest {
     void setUp() {
         String baseUrl = sleeper.baseUrl() + "/v1";
         SleeperProperties props = new SleeperProperties(baseUrl, Duration.ofSeconds(5), Duration.ofHours(24),
-                Duration.ofHours(24), Duration.ofHours(1), Duration.ofMinutes(15));
+                Duration.ofHours(24), Duration.ofHours(1), Duration.ofMinutes(15), Duration.ofDays(7));
         ResilientHttpClient client = new ResilientHttpClient("Sleeper", baseUrl, TestHttp.SETTINGS, clock);
         ResilientHttpClient playersClient = new ResilientHttpClient("Sleeper", baseUrl, TestHttp.SETTINGS.withReadTimeout(Duration.ofSeconds(5)), clock);
         provider = new SleeperLeagueProvider(client, playersClient,

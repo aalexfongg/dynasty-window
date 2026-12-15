@@ -4,6 +4,7 @@ import static com.github.tomakehurst.wiremock.client.WireMock.get;
 import static com.github.tomakehurst.wiremock.client.WireMock.okJson;
 import static com.github.tomakehurst.wiremock.client.WireMock.urlEqualTo;
 import static com.github.tomakehurst.wiremock.client.WireMock.urlPathEqualTo;
+import static com.github.tomakehurst.wiremock.client.WireMock.urlPathMatching;
 import static com.github.tomakehurst.wiremock.core.WireMockConfiguration.wireMockConfig;
 
 import com.dynastywindow.cache.CachedFetcher;
@@ -17,7 +18,12 @@ import com.dynastywindow.support.InMemoryStores;
 import com.dynastywindow.support.MutableClock;
 import com.dynastywindow.support.TestHttp;
 import com.dynastywindow.web.LeagueController;
+import com.dynastywindow.trade.TradeHistoryService;
+import com.dynastywindow.trade.TradeProperties;
+import com.dynastywindow.trade.TradePropertiesTest;
+import com.dynastywindow.trade.TradeService;
 import com.dynastywindow.web.ProjectionController;
+import com.dynastywindow.web.TradeController;
 import com.github.tomakehurst.wiremock.junit5.WireMockExtension;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -61,6 +67,11 @@ class FrontendFixturesWriter {
         stub(LEAGUE + "/users", "sleeper/league_users.json");
         stub(LEAGUE + "/traded_picks", "sleeper/league_traded_picks.json");
         stub("/v1/players/nfl", "sleeper/players_nfl_subset.json");
+        // Trades: week 1 is recorded, the other weeks are empty. The previous season isn't recorded, so the trade
+        // history walk stops after this one (and says so).
+        upstream.stubFor(get(urlPathMatching("/v1/league/\\d+/transactions/\\d+")).willReturn(okJson("[]")).atPriority(10));
+        upstream.stubFor(get(urlEqualTo(LEAGUE + "/transactions/1"))
+                .willReturn(okJson(Fixtures.read("sleeper/league_transactions_week1.json"))).atPriority(1));
         upstream.stubFor(get(urlPathEqualTo("/values/current")).willReturn(okJson(Fixtures.read("fantasycalc/values_current.json"))));
 
         JsonMapper json = JsonMapper.builder().build();
@@ -70,7 +81,7 @@ class FrontendFixturesWriter {
                 new CachedFetcher(sleeperClient, new InMemoryStores.Responses(), clock), new InMemoryStores.Players(),
                 new InMemoryStores.Refreshes(), json,
                 new SleeperProperties(sleeperUrl, Duration.ofSeconds(5), Duration.ofHours(24), Duration.ofHours(24),
-                        Duration.ofHours(1), Duration.ofMinutes(15)),
+                        Duration.ofHours(1), Duration.ofMinutes(15), Duration.ofDays(7)),
                 clock);
         FantasyCalcValueProvider values = new FantasyCalcValueProvider(
                 new ResilientHttpClient("FantasyCalc", upstream.baseUrl(), TestHttp.SETTINGS, clock),
@@ -96,5 +107,11 @@ class FrontendFixturesWriter {
         out.writeValue(dir.resolve("user-leagues.json").toFile(), leagueController.userLeagues(Fixtures.USERNAME, null));
         out.writeValue(dir.resolve("league.json").toFile(), leagueController.league(Fixtures.LEAGUE_ID));
         out.writeValue(dir.resolve("projection.json").toFile(), projectionController.projection(Fixtures.LEAGUE_ID));
+        TradeProperties tradeProps = TradePropertiesTest.shipped();
+        TradeService trades = new TradeService(service, leagues, new TradeHistoryService(leagues, tradeProps.profile()), tradeProps, clock);
+        int myRoster = service.project(Fixtures.LEAGUE_ID).projection().teams().stream()
+                .filter(t -> Fixtures.USER_ID.equals(t.ownerId())).findFirst().orElseThrow().rosterId();
+        out.writeValue(dir.resolve("trades.json").toFile(),
+                new TradeController(trades, tradeProps, clock).trades(Fixtures.LEAGUE_ID, myRoster));
     }
 }

@@ -57,6 +57,31 @@ test('phone', async ({ page }) => {
   await page.screenshot({ path: `${OUT}/team-sheet-phone.png` })
 })
 
+test('trades desktop', async ({ page }) => {
+  await mockApi(page)
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await openProjector(page)
+  await page.getByRole('link', { name: 'Trade ideas' }).click()
+  await page.getByRole('article').first().waitFor()
+  await page.waitForTimeout(600)
+  await page.screenshot({ path: `${OUT}/trades-desktop.png` })
+})
+
+test('trades phone', async ({ page }) => {
+  await mockApi(page)
+  await page.setViewportSize(PHONE)
+  await openProjector(page)
+  await page.getByRole('link', { name: 'Trade ideas' }).click()
+  await page.getByRole('article').first().waitFor()
+  await page.waitForTimeout(600)
+  await page.screenshot({ path: `${OUT}/trades-phone.png` })
+  await page.getByRole('article').first().getByText('More detail').click()
+  await page.addStyleTag({ content: '.app-header { position: static !important; }' })
+  await page.getByRole('article').first().scrollIntoViewIfNeeded()
+  await page.waitForTimeout(300)
+  await page.getByRole('article').first().screenshot({ path: `${OUT}/trade-card-phone.png` })
+})
+
 test('phone degraded', async ({ page }) => {
   await mockApi(page, { degraded: true })
   await page.setViewportSize(PHONE)

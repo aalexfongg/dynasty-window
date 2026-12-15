@@ -2,8 +2,10 @@ spring:
   application:
     name: dynasty-window-api
   config:
-    # Window projector tuning (bench weight, age curves, label thresholds) lives in its own file.
-    import: classpath:projector.yml
+    # Window projector and trade engine tuning live in their own files.
+    import:
+      - classpath:projector.yml
+      - classpath:trades.yml
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/dynasty}
     username: ${DB_USERNAME:dynasty}
@@ -50,6 +52,7 @@ providers:
     user-ttl: 24h
     league-ttl: 1h
     roster-ttl: 15m
+    history-ttl: 7d           # trades from finished seasons never change
   fantasycalc:
     base-url: ${FANTASYCALC_BASE_URL:https://api.fantasycalc.com}
     values-ttl: 24h

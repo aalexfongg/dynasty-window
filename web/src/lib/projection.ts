@@ -63,8 +63,11 @@ export function sortTeams(teams: TeamProjection[], key: SortKey, dir: SortDir): 
 
 export type StaleSource = 'Sleeper' | 'FantasyCalc'
 
+/** The parts of a projection or trades response that say where its data came from and how old it is. */
+export type SourcedResponse = Pick<ProjectionResponse, 'sources' | 'valueFormat' | 'valueSource'>
+
 /** Which upstream sources were unavailable, so the banner can name them. Players and leagues both come from Sleeper. */
-export function staleSources(projection: ProjectionResponse): StaleSource[] {
+export function staleSources(projection: SourcedResponse): StaleSource[] {
   const out: StaleSource[] = []
   if (projection.sources.league.stale || projection.sources.players.stale) out.push('Sleeper')
   if (projection.sources.values.stale) out.push('FantasyCalc')

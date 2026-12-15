@@ -4,6 +4,7 @@ import { ApiError } from '../api/client'
 import { useProjection } from '../api/queries'
 import type { TeamProjection } from '../api/types'
 import { DataFooter, ProjectionNotices } from '../components/DataStatus'
+import { LeagueTabs } from '../components/LeagueTabs'
 import { Notice, Pill, Skeleton } from '../components/ui'
 import { describeFormat } from '../lib/format'
 import { withViewTransition } from '../lib/motion'
@@ -40,14 +41,15 @@ export default function ProjectorPage() {
         <h1 className="page-title" style={{ viewTransitionName: `league-${leagueId}` }}>
           {title ?? <Skeleton width={220} height={28} />}
         </h1>
-        {query.data && (
-          <div className="page-meta">
-            <Pill>{describeFormat(query.data.valueFormat)}</Pill>
+        <div className="page-meta">
+          <LeagueTabs leagueId={leagueId} active="projector" />
+          {query.data && <Pill>{describeFormat(query.data.valueFormat)}</Pill>}
+          {query.data && (
             <Pill>
               {query.data.seasons[0]}–{query.data.seasons[query.data.seasons.length - 1]}
             </Pill>
-          </div>
-        )}
+          )}
+        </div>
       </div>
 
       {query.isPending && <ProjectorSkeleton />}
