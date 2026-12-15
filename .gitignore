@@ -21,3 +21,11 @@ web/dist/
 .vscode/
 *.iml
 .DS_Store
+
+# Refresh Lambda and CDK app
+lambda/build/
+lambda/.gradle/
+infra/build/
+infra/.gradle/
+infra/cdk.out/
+infra/node_modules/

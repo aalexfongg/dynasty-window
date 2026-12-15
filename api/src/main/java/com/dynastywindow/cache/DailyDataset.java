@@ -19,7 +19,8 @@ import tools.jackson.core.JacksonException;
  * A large dataset (the player catalog, one format's values) that is refreshed from its source at most once per
  * TTL, persisted in Postgres, and memoized in memory.
  *
- * <p>Reads go memory, then database, then upstream. Only one thread refreshes at a time; others wait and reuse
+ * <p>Reads go memory, then database, then upstream. The database is checked again whenever the memoized copy
+ * expires, so a copy written by the scheduled refresh job is picked up without calling the upstream. Only one thread refreshes at a time; others wait and reuse
  * its result. If the refresh fails the previous copy is served and marked stale, and the failure is recorded in
  * the {@link RefreshLog} so the UI can show the data's age.
  */
@@ -63,15 +64,18 @@ public final class DailyDataset<T> {
             if (current != null && !current.stale() && isFresh(current)) {
                 return current;
             }
-            if (current == null) {
-                current = loadStored.get().orElse(null);
-                if (current != null && isFresh(current)) {
-                    memo = current;
-                    return current;
-                }
-            }
             if (current != null && client.coolingDown()) {
                 return markStale(current);
+            }
+            // Before calling the upstream, check the database: another process (the daily refresh Lambda, or
+            // another API instance) may have stored a newer copy since this one was memoized.
+            Cached<T> stored = loadStored.get().orElse(null);
+            if (stored != null && (current == null || stored.asOf().isAfter(current.asOf()))) {
+                if (isFresh(stored)) {
+                    memo = stored;
+                    return stored;
+                }
+                current = stored;
             }
             return refresh(current);
         } finally {
