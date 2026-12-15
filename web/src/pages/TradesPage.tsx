@@ -17,6 +17,7 @@ import {
   partners,
   yourTeam,
 } from '../lib/trades'
+import { AssistantLauncher } from '../components/Assistant'
 import { LeagueTabs } from '../components/LeagueTabs'
 import { DepthStrip } from './trades/DepthStrip'
 import { TradeCard } from './trades/TradeCard'
@@ -104,6 +105,7 @@ export default function TradesPage() {
       {trades.data && <TradesView trades={trades.data} />}
 
       <DataFooter freshness={trades.data?.freshness} valueSource={trades.data?.valueSource} />
+      {projection.data && <AssistantLauncher leagueId={leagueId} rosterId={rosterId} />}
     </div>
   )
 }

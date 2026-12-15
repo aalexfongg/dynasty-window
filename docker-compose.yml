@@ -37,6 +37,12 @@ services:
 
   analytics:
     build: ./analytics
+    environment:
+      # The trade assistant is off unless a key is set (in .env or your shell). Everything else works without it.
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ASSISTANT_MODEL: ${ASSISTANT_MODEL:-claude-opus-5-5}
+      ASSISTANT_DAILY_BUDGET_USD: ${ASSISTANT_DAILY_BUDGET_USD:-2}
+      LEAGUE_API_URL: http://api:8080
     ports:
       - "8000:8000"
     healthcheck:
@@ -51,6 +57,7 @@ services:
       target: dev
     environment:
       API_PROXY_TARGET: http://api:8080
+      ANALYTICS_PROXY_TARGET: http://analytics:8000
     ports:
       - "5173:5173"
     volumes:

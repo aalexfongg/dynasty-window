@@ -21,10 +21,13 @@ interface SheetProps {
   title: ReactNode
   children: ReactNode
   headerExtra?: ReactNode
+  /** Where the sheet opens on phones. Chat opens at full height so its input stays on screen. */
+  initialSnap?: Snap
+  className?: string
 }
 
-function SheetPanel({ onClose, title, children, headerExtra }: SheetProps) {
-  const [snap, setSnap] = useState<Snap>('half')
+function SheetPanel({ onClose, title, children, headerExtra, initialSnap = 'half', className = '' }: SheetProps) {
+  const [snap, setSnap] = useState<Snap>(initialSnap)
   const [drag, setDrag] = useState<number | null>(null)
   const start = useRef<number | null>(null)
   // A drag ends with a click on the handle; this stops that click from toggling the snap again.
@@ -82,7 +85,7 @@ function SheetPanel({ onClose, title, children, headerExtra }: SheetProps) {
       <div className="sheet-backdrop" onClick={onClose} aria-hidden="true" />
       <div
         ref={sheetRef}
-        className={`sheet glass sheet-${snap}${drag !== null ? ' sheet-dragging' : ''}`}
+        className={`sheet glass sheet-${snap}${drag !== null ? ' sheet-dragging' : ''}${className ? ` ${className}` : ''}`}
         style={drag !== null ? ({ '--drag': `${drag}px` } as CSSProperties) : undefined}
         role="dialog"
         aria-modal="true"

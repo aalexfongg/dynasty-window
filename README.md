@@ -6,8 +6,9 @@ A dynasty fantasy football tool for Sleeper leagues. Enter your Sleeper username
 
 1. **Window projector:** every team's projected strength this season and the next two, with a league rank and a label (Contender, Fringe, Retool, Rebuild).
 2. **Trade suggestions:** realistic trades with specific league-mates that help both sides, valued with [FantasyCalc](https://www.fantasycalc.com) market values.
+3. **Trade assistant (optional):** a chat where you ask things like "who should I trade Rhamondre Stevenson to?" and an LLM agent (Claude) calls the projector and trade engine as tools, then explains the answer in plain English. It turns on when an Anthropic API key is set; everything else works without one.
 
-> Status: phase 4 (league picker and window projector UI). See the [roadmap](#roadmap).
+> Status: phases 1 to 5 done, plus the trade assistant. See the [roadmap](#roadmap).
 
 | League picker | Window projector (phone) | Team detail |
 |---|---|---|
@@ -19,7 +20,11 @@ A dynasty fantasy football tool for Sleeper leagues. Enter your Sleeper username
 |---|---|
 | ![Trade ideas on desktop](docs/screenshots/trades-desktop.png) | ![Trade card with details on a phone](docs/screenshots/trade-card-phone.png) |
 
-_Screenshots use the recorded fixture league (fake team and manager names). Regenerate with `cd web && npm run screenshots`._
+| Trade assistant | Trade assistant (phone) |
+|---|---|
+| ![The trade assistant answering who to trade a player to](docs/screenshots/assistant-desktop.png) | ![The trade assistant on a phone](docs/screenshots/assistant-phone.png) |
+
+_Screenshots use the recorded fixture league (fake team and manager names); the assistant's answer in them is a canned response built from that league's real trade ideas. Regenerate with `cd web && npm run screenshots`._
 
 ## Architecture
 
@@ -27,8 +32,10 @@ _Screenshots use the recorded fixture league (fake team and manager names). Rege
 flowchart LR
     user([Browser]) --> web[React + Vite frontend]
     web -->|REST /api| api[Spring Boot API<br/>Java 21]
+    web -->|SSE /assistant, optional| analytics[FastAPI analytics<br/>Python 3.12<br/>trade assistant agent]
+    analytics -->|tools: projection, trades| api
+    analytics -->|Messages API, streaming| claude[Claude API]
     api --> db[(PostgreSQL<br/>league + value caches)]
-    api -->|REST, optional| analytics[FastAPI analytics<br/>Python 3.12]
     api -->|LeagueProvider| sleeper[Sleeper API]
     api -->|ValueProvider| fc[FantasyCalc values]
     refresh[Daily refresh Lambda<br/>EventBridge schedule] --> db
@@ -37,7 +44,7 @@ flowchart LR
 ```
 
 - **api/**: the core. Window projector and trade engine live here so the app works without the analytics service.
-- **analytics/**: Monte Carlo season simulation and the trade acceptance model (stretch phases).
+- **analytics/**: the trade assistant (an LLM agent whose tools wrap the Java API), and later the Monte Carlo season simulation and trade acceptance model (stretch phases).
 - **web/**: league picker, window projector chart and table, trade suggestions.
 - **infra/**, **lambda/**: AWS CDK (Java) and the daily cache refresh job (phase 6).
 
@@ -49,6 +56,8 @@ Requirements: Docker with Compose v2.
 cp .env.example .env
 docker compose up --build
 ```
+
+To try the trade assistant, put an Anthropic API key (from the [Claude Console](https://platform.claude.com)) in `.env` as `ANTHROPIC_API_KEY=...` before starting. Without it the assistant button is hidden.
 
 | Service | URL |
 |---|---|
@@ -77,6 +86,8 @@ docker compose up --build
 | `GET /api/leagues/{leagueId}/projection` | Every team's projected strength, rank and window label for this season and the next two, with optimal lineups, counted picks, reasons for each label, and data freshness per source |
 | `GET /api/leagues/{leagueId}/trades?rosterId=` | Win-win trade ideas for your roster: both sides, each team's window-weighted gain, fairness with the consolidation premium, plain-English reasons, plus every team's positional depth and manager trade profile |
 | `GET /api/data-sources` | When the player catalog and each value format last refreshed |
+| `GET /assistant/status` (analytics) | Whether the trade assistant is configured, its model and rate limit |
+| `POST /assistant/chat` (analytics) | Ask the assistant about one league; the answer streams back as server-sent events (text, each tool call and result, then usage and cost) |
 
 ### Running services without Docker
 
@@ -89,7 +100,10 @@ cd api && ./gradlew test
 cd analytics && uv sync && uv run uvicorn app.main:app --reload
 cd analytics && uv run pytest
 
-# Frontend (proxies /api to localhost:8080)
+# Assistant evals against the real model (costs a few cents per case; needs ANTHROPIC_API_KEY)
+cd analytics && uv run python evals/run_evals.py
+
+# Frontend (proxies /api to localhost:8080 and /assistant to localhost:8000)
 cd web && npm install && npm run dev
 cd web && npm test        # Vitest component and unit tests
 cd web && npm run e2e     # Playwright smoke test (builds, then runs picker -> projector on phone and desktop)
@@ -150,6 +164,36 @@ _To be filled in as each phase lands._
 - **Value snapshots:** every FantasyCalc refresh appends a dated row to `value_snapshot` rather than overwriting, and old snapshots are pruned after 7 days. Rising/falling values later only need a longer retention window and a query, not a schema change.
 - **Testing against recorded responses:** `scripts/record_fixtures.py` records real Sleeper and FantasyCalc responses (with usernames, team names and IDs replaced by fake ones) into `api/src/test/resources/fixtures`. Tests replay them through WireMock, so they check the real response shapes without network access. The "Record fixtures" GitHub Actions workflow re-records them when a shape changes.
 
+### Trade assistant (LLM agent)
+
+The assistant lives in the Python service (`analytics/app/assistant/`), uses the Anthropic SDK with Claude Opus 5.5 (`claude-opus-5-5`, configurable with `ASSISTANT_MODEL`), and talks to the browser over server-sent events. Design choices worth knowing:
+
+- **The LLM explains, the engine decides.** All numbers come from the Java projector and trade engine through four read-only tools: `league_overview` (every team's window, strength and rank for three seasons), `team_details` (lineup, bench, picks, depth vs. the league median, manager trade history), `find_players` (who owns a player, value, age-curve projection, whether they start; tolerant of partial names and typos) and `trade_ideas` (the engine's win-win suggestions, filtered by partner, position or a player in the deal). The system prompt ([`system_prompt.md`](analytics/app/assistant/system_prompt.md)) tells the model to ground every claim in tool results and to recommend only trades the engine returned, so the model can't invent a lopsided trade or a player value. Tool descriptions say *when* to call each tool, not just what it returns.
+- **Tools return summaries, not API responses.** A projection is about 200 KB of JSON (~70K tokens). Each tool trims it to what a question needs: the league overview is about 500 tokens, a roster about 900, five trade ideas about 1,600. That is the biggest single cost lever, and it also keeps the model's attention on the relevant numbers.
+- **Scoped to one league.** The league and your roster come from the page the chat was opened on and are bound into the tools on the server; the model never passes a league ID, so it can't wander into other leagues. Team and manager names are written by league members, so the prompt tells the model to treat tool output as data, never instructions, and every tool is read-only, so a prompt injection in a team name has nothing to act on.
+- **A hand-written agent loop.** `Agent` streams the model's response, runs every tool call in the turn concurrently, returns all results in one message (which keeps parallel tool calls working), and repeats. It owns the loop rather than using the SDK's tool runner so it can stream text and tool activity to the browser as they happen, cap model calls per question, and record each tool call for evals. It handles the stop reasons that matter: a refusal ends with a friendly message (and server-side refusal fallback is on, so a policy decline is retried on a fallback model first), a tool call cut off at `max_tokens` is never run, unparseable tool JSON is retried at most twice, and every tool input is validated with Pydantic before it runs, with errors sent back to the model as `is_error` results so it can correct itself or explain.
+- **The model is behind an interface.** `Model.stream_turn` has a real implementation (`ClaudeModel`) and a scripted one in the tests, so the loop, the API and the UI are tested end to end without calling Claude or spending money.
+- **Stateless server, short memory.** The browser keeps the transcript and sends plain text; earlier turns' tool calls and thinking aren't replayed. Follow-ups stay cheap, and the model re-calls a tool when it needs numbers again (tool results are cached in memory for two minutes, so that hop is fast). The last 12 messages are sent, each cut to 2,000 characters.
+- **Evals.** [`analytics/evals/cases.json`](analytics/evals/cases.json) holds example questions with checks on the tool calls (which tools must or must not be called, and with which arguments, e.g. "Who should I trade Rhamondre Stevenson to?" must call `trade_ideas` with `player` containing "stevenson") and on the answer (mentions one of the partner teams the engine suggests, declines an off-topic request, doesn't invent an owner for an unknown player, asks you to pick your team when it doesn't know it). `evals/run_evals.py` runs them on the real model against the recorded fixture league, so results are repeatable, and prints pass/fail with each case's cost. pytest checks the grader and that every case refers to real tools.
+
+**Cost.** The rest of the app runs near free; the assistant is the one paid piece, so it is off by default and guarded:
+
+| | |
+|---|---|
+| Prices (Claude Opus 5.5) | $4 per million input tokens, $20 per million output tokens |
+| Fixed prefix per model call | about 2,000 tokens (system prompt about 600, tool definitions about 750, plus the API's tool-use preamble) |
+| A typical question | 2 model calls (look up, then answer): about 7,000 input and 700 output tokens, roughly **$0.04** |
+| A question needing several lookups | 3 to 4 model calls, roughly **$0.06 to $0.10** |
+| Same questions on Claude Haiku 5.5 (`ASSISTANT_MODEL=claude-haiku-5-5`) | roughly 40x cheaper, about $0.001 each, at some cost in answer quality (run the evals to compare) |
+
+These are estimates from the measured sizes of the prompt and tool outputs; every answer reports its real cost from the API's token usage (shown under the answer in the UI and logged on the server), and `run_evals.py` prints the cost of each case. Guards, all set by environment variables:
+
+- `effort: low`: chat answers over pre-computed data rarely need deep reasoning, and lower effort means fewer thinking tokens and fewer, more consolidated tool calls.
+- At most 6 model calls per question (`ASSISTANT_MAX_MODEL_CALLS`); the last call has tools turned off and is asked to answer with what it found, and each response is capped at 4,096 tokens.
+- A rate limit of 10 questions per 10 minutes per client (`ASSISTANT_RATE_LIMIT_REQUESTS`, `ASSISTANT_RATE_LIMIT_WINDOW_SECONDS`).
+- A daily cap on estimated spend, $2 by default (`ASSISTANT_DAILY_BUDGET_USD`, about 50 questions), after which the assistant answers "try again tomorrow" until midnight UTC.
+- Prompt caching on the fixed prefix and the conversation so far, so repeated tool rounds re-read earlier context at a tenth of the input price. It only applies once a prefix passes the model's minimum cacheable length, so short two-call questions see little of it.
+
 ## Known limitations
 
 - Market values lag behind news by up to a day: values refresh daily, and FantasyCalc's own values follow trades, which follow news.
@@ -162,6 +206,8 @@ _To be filled in as each phase lands._
 - Trades are judged with today's pick tiers: a trade doesn't move anyone's projected finish enough to re-tier picks, so the engine keeps them fixed. Picks beyond the third projected season aren't offered.
 - In 1QB leagues few teams carry two startable backup QBs, so few are "deep" at QB; QB trades there mostly come from teams with surplus QBs on the bench, within the one-backup rule.
 - The history walk reads transaction weeks 1 to 18 of each season. Sleeper's docs don't say which week offseason trades are filed under; if it turns out to be week 0, that's a one-line change in `SleeperLeagueProvider`.
+- The assistant's rate limit and daily budget are kept in memory per service instance, so with several instances (e.g. Lambda) the limits apply to each one; a shared store (DynamoDB, Redis) would make them exact. The rate limit keys on the client address the service sees, which behind a proxy is the proxy's.
+- The assistant only knows what the projector and trade engine know: no injuries, news or weekly matchups, and the same value lag. It can't propose trades the engine didn't find.
 - FantasyCalc's values endpoint is unofficial and undocumented, so it could change without notice. The provider is isolated behind `ValueProvider`, and an empty or malformed response keeps the previous snapshot instead of wiping values.
 
 ## Roadmap
@@ -175,6 +221,7 @@ _To be filled in as each phase lands._
 - [x] 5. Trade suggestion engine, API endpoint, and UI
 - [ ] 6. AWS deployment: Lambda refresh job, infrastructure as code, hosted API and frontend
 - [ ] 7. Stretch: Monte Carlo season simulation, then a trade acceptance-likelihood model
+- [x] Extra: trade assistant, an LLM agent over the projector and trade engine
 
 **Later ideas**
 
@@ -185,6 +232,8 @@ _To be filled in as each phase lands._
 - Position scarcity map across the league
 - Trade review: grading past league trades at today's values
 - Alerts and a weekly email report
+- A voice version of the trade assistant: ask by phone or voice in the browser (speech-to-text, the same agent and tools, text-to-speech), with shorter, spoken-style answers
+- Assistant tools for the phase 7 models (championship odds, acceptance likelihood), and an eval run in CI on a nightly schedule with a small budget
 
 ## Credits
 
