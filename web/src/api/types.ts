@@ -120,3 +120,114 @@ export interface ProblemDetail {
   status?: number
   source?: string
 }
+
+// ---- Trade suggestions (TradeController.TradesResponse) ----
+
+export type DepthStatus = 'THIN' | 'SOLID' | 'DEEP'
+
+/** One team's depth at a position group this season. */
+export interface PositionDepth {
+  position: Position
+  status: DepthStatus
+  dedicatedSlots: number
+  starterValue: number
+  medianStarterValue: number
+  shortfall: number
+  /** The slot furthest below its league median, e.g. "RB2"; null when no slot is below. */
+  weakestSlot: string | null
+  startableBackups: number
+  backupValue: number
+  needScore: number
+  depthScore: number
+}
+
+/** A manager's trading tendencies across every season of the league (counts and ages, never re-priced). */
+export interface ManagerProfile {
+  userId: string
+  seasons: number
+  trades: number
+  tradesPerSeason: number
+  playersAcquired: number
+  playersSent: number
+  picksAcquired: number
+  picksSent: number
+  positionsAcquired: Partial<Record<Position, number>>
+  positionsSent: Partial<Record<Position, number>>
+  averageAgeAcquired: number | null
+  averageAgeSent: number | null
+  highlights: string[]
+}
+
+export interface TeamOutlook {
+  rosterId: number
+  teamName: string
+  ownerName: string | null
+  window: WindowLabel
+  windowWeights: number[]
+  windowStrength: number
+  depth: PositionDepth[]
+  /** How well this team's depth complements yours (0 for your own team). */
+  fitWithYou: number
+  profile: ManagerProfile | null
+}
+
+export interface TradeAsset {
+  kind: 'PLAYER' | 'PICK'
+  id: string
+  name: string
+  position: Position | null
+  nflTeam: string | null
+  age: number | null
+  marketValue: number
+}
+
+export interface TradeImpact {
+  before: number
+  after: number
+  changePct: number
+  perSeasonChange: number[]
+}
+
+export interface TradeFairness {
+  giveValue: number
+  getValue: number
+  premium: number
+  /** Who receives the best asset (and so pays the consolidation premium). */
+  bestAssetTo: 'you' | 'partner' | null
+  ratio: number
+}
+
+export interface TradeSuggestion {
+  id: string
+  partnerRosterId: number
+  partnerTeamName: string
+  partnerOwnerName: string | null
+  partnerTier: WindowTier
+  shape: string
+  give: TradeAsset[]
+  get: TradeAsset[]
+  positions: Position[]
+  mine: TradeImpact
+  partner: TradeImpact
+  fairness: TradeFairness
+  partnerWindowFit: number
+  profileNudge: number
+  acceptance: number
+  score: number
+  reasons: string[]
+}
+
+export interface TradesResponse {
+  leagueId: string
+  leagueName: string
+  seasons: number[]
+  valueSource: string
+  valueFormat: ValueFormat
+  rosterId: number
+  teams: TeamOutlook[]
+  suggestions: TradeSuggestion[]
+  history: { seasons: number[]; trades: number; complete: boolean; freshness: Freshness | null }
+  settings: { minFairness: number; maxPremium: number; fullPremiumGap: number; minGainPct: number }
+  freshness: Freshness
+  sources: { league: Freshness; players: Freshness; values: Freshness }
+}

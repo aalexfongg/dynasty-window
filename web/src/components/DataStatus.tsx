@@ -1,13 +1,13 @@
-import type { Freshness, ProjectionResponse } from '../api/types'
+import type { Freshness } from '../api/types'
 import { currentAgeSeconds, formatAge } from '../lib/format'
-import { staleSources } from '../lib/projection'
+import { type SourcedResponse, staleSources } from '../lib/projection'
 import { Notice } from './ui'
 
 /**
  * Calm banners above the projection: one when a source was down and cached data is shown (with its age),
  * and one when the league's format had to be approximated to find market values.
  */
-export function ProjectionNotices({ projection, now }: { projection: ProjectionResponse; now?: number }) {
+export function ProjectionNotices({ projection, now }: { projection: SourcedResponse; now?: number }) {
   const stale = staleSources(projection)
   const { approximations } = projection.valueFormat
   return (
@@ -35,7 +35,7 @@ export function ProjectionNotices({ projection, now }: { projection: ProjectionR
   )
 }
 
-function staleMessage(source: 'Sleeper' | 'FantasyCalc', p: ProjectionResponse, now?: number): string {
+function staleMessage(source: 'Sleeper' | 'FantasyCalc', p: SourcedResponse, now?: number): string {
   if (source === 'FantasyCalc') {
     return `Showing values from ${formatAge(currentAgeSeconds(p.sources.values, now))}; ${p.valueSource} is unavailable.`
   }

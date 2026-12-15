@@ -15,6 +15,10 @@ A dynasty fantasy football tool for Sleeper leagues. Enter your Sleeper username
 
 ![Window projector on desktop](docs/screenshots/projector-desktop.png)
 
+| Trade ideas | A trade card on a phone |
+|---|---|
+| ![Trade ideas on desktop](docs/screenshots/trades-desktop.png) | ![Trade card with details on a phone](docs/screenshots/trade-card-phone.png) |
+
 _Screenshots use the recorded fixture league (fake team and manager names). Regenerate with `cd web && npm run screenshots`._
 
 ## Architecture
@@ -60,6 +64,7 @@ docker compose up --build
 | `GET /api/users/{username}/leagues?season=` | A Sleeper user's leagues, dynasty leagues first (season defaults to the current one) |
 | `GET /api/leagues/{leagueId}` | League settings, teams with owners, pick ownership for the next three drafts, and the value format used |
 | `GET /api/leagues/{leagueId}/projection` | Every team's projected strength, rank and window label for this season and the next two, with optimal lineups, counted picks, reasons for each label, and data freshness per source |
+| `GET /api/leagues/{leagueId}/trades?rosterId=` | Win-win trade ideas for your roster: both sides, each team's window-weighted gain, fairness with the consolidation premium, plain-English reasons, plus every team's positional depth and manager trade profile |
 | `GET /api/data-sources` | When the player catalog and each value format last refreshed |
 
 ### Running services without Docker
@@ -119,8 +124,13 @@ _To be filled in as each phase lands._
   - *Platform features over libraries.* The team sheet is a small hand-written bottom sheet (drag to snap between half and full height, drag down to dismiss, Escape and focus return) that becomes a side panel on wide screens; the league card title morphs into the page title with the View Transitions API; `prefers-reduced-motion` turns off shimmer, draw-in and transitions.
   - *Tested against real API output.* The frontend fixtures in `web/src/test/fixtures` are written by `FrontendFixturesWriter`, which runs the real controllers on the recorded Sleeper and FantasyCalc responses, so a change to the API's JSON shows up as a frontend fixture diff. Vitest covers formatting, sorting and the pages; a Playwright smoke test runs picker to projector in Chromium at phone and desktop sizes with the API mocked in the browser.
   - *The projector loads on demand, without a waterfall.* Recharts is most of the JavaScript, so the projector route is code-split and the picker stays light. The picker prefetches that code once your leagues appear, and the route's loader starts the projection request while the code downloads rather than after the page renders. The API gzips JSON (`server.compression`), which shrinks a projection from about 220 KB to about 20 KB. Lighthouse (mobile, production build with compression, API stubbed with the fixtures): picker 99 performance / 100 accessibility, projector deep link 90 / 100.
-- **Consolidation premium:** _phase 5_
-- **Trade scoring:** _phase 5_
+- **Win-win first:** a trade is only suggested if it raises *both* teams' window-weighted strength by at least 0.25%. Both rosters are re-scored with the projector's own lineup optimizer, age curves, bench weight and pick weight for all three seasons, so a trade is judged the same way the standings are. Both sides can gain at once because value isn't the same everywhere: a 7,000 WR on your bench counts 0.2, but in a thin team's empty FLEX it counts 1.0, and a 28-year-old RB is worth more to a contender's next season than to a rebuilder's third.
+- **Window-weighted strength:** each team weights this season and the next two by its window tier (`trades.yml`): Contender 0.6 / 0.3 / 0.1, Fringe 0.45 / 0.35 / 0.2, Retool 0.25 / 0.4 / 0.35, Rebuild 0.1 / 0.35 / 0.55. Because picks only count from their draft season and young players hold value on the age curves, these weights are what make rebuilders value picks and youth and contenders value proven veterans. On top of that, a *window fit* score (-1 to 1) rewards trades that send picks and players 24 or younger to rebuild and retool teams and players past 24 to contenders, and penalizes the reverse.
+- **Positional depth decides who trades with whom:** for QB, RB, WR and TE, each team's dedicated starters are compared with the league median at each slot (your RB2 against the median RB2), and a *startable backup* is a bench player worth at least 60% of the median last starter at that position. A group is THIN when its starters fall 10% or more short of the medians or it has no startable backup, and DEEP with two or more startable backups. Candidate pools only offer what a team can spare (players benched now or in its window season, or starters where it is deep) and never at a position where the other team is already deep. Two hard rules follow: a team already deep at a position can't take on more players there than it sends, and no trade can leave a team with fewer than one startable backup at a position (or fewer than it had). Partners are ranked by *complementarity*: your need at each position times their depth there, plus the reverse, so if you're thin at QB and deep at WR/RB, a partner deep at QB and thin at WR/RB scores highest.
+- **Candidate generation without brute force:** each side's pool is capped at its 8 most valuable spare players and 3 best picks, then 1-for-1, 2-for-1, 1-for-2 and 2-for-2 combinations are formed (throw-ins under 20% of their partner asset are skipped). A cheap value-range check (fairness ≥ 0.80 after the premium) runs before any lineup is re-optimized, and partners are searched in parallel. On the recorded 12-team league this takes about 0.6 s per request. Among a partner's trades, one that only adds a filler to a better-scoring trade is dropped, and the same package is shown to at most two partners.
+- **Consolidation premium:** summed values treat 4,000 + 4,000 as equal to 8,000, but managers don't, because roster spots are limited and only one player fills a lineup slot. The side sending the best asset in the deal is credited `premium = maxPremium x min(1, gap / fullPremiumGap) x best`, where `gap` is how far the best asset stands above the best piece coming back. With the defaults (15%, full at a 40% gap) an 8,000 star for two 4,000s earns +1,200, 8,000 for 6,000 + 2,000 earns +750, and an even swap earns nothing. Fairness is the smaller adjusted side over the larger. The worked examples are unit tests (`ConsolidationPremiumTest`).
+- **Trade scoring:** `score = 0.5 x your gain % + 0.3 x min(acceptance, 2) + 0.2 x fairness points + 0.15 x complementarity`, where `acceptance = partner gain % + window fit + trade-history nudge` stands in for how likely they are to say yes, and fairness points run from 0 at the 0.80 floor to 5 at an even trade. Acceptance is capped because once a partner gains comfortably, more of their gain doesn't make the deal better for you; without the cap the top ideas were lopsided gifts. Every suggestion carries reasons, for example "They're rebuilding and thin at RB (RB2 below the league median); Dylan Sampson is spare on your roster."
+- **Manager trade profiles:** Sleeper starts a new league ID each season and links it with `previous_league_id`, so the trade service walks that chain (up to 10 seasons), reads every week's transactions, and attributes each trade to the Sleeper *user* who owned the roster that season. A manager's history follows them, and an orphan takeover starts clean. Profiles record only counts and ages at the time of the trade (trade frequency, picks bought vs. sold, positions bought and sold, average age in vs. out), never values: FantasyCalc only knows today's prices, and judging a 2023 trade by 2026 values measures hindsight, not the manager. The profile is a light nudge, capped at ±0.75 acceptance points and requiring at least two trades behind any tendency, and it shows up in reasons such as "They've traded for 4 picks before." Finished seasons never change, so their transactions are cached for 7 days; if any part of the history can't be loaded, the walk stops, suggestions still return, and the UI says the history is partial. A trained acceptance model replaces this nudge in phase 7.
 - **Caching and resilience:** each upstream gets its own `ResilientHttpClient` with connect and read timeouts, and retries with exponential backoff (300 ms, then 600 ms) for timeouts, connection errors, 429 and 5xx only. A 404 or bad request fails fast. Data is cached in Postgres at two levels:
   - *Daily datasets* (the ~5 MB Sleeper player catalog, and FantasyCalc values per format) are fetched at most once a day, stored in typed tables, and kept in memory. Page loads never call FantasyCalc directly.
   - *League data* (rosters, owners, traded picks, transactions) is cached as raw JSON with short TTLs (15 minutes for rosters and picks, 1 hour for the rest), since it changes during the season.
@@ -138,6 +148,9 @@ _To be filled in as each phase lands._
 - Taxi and reserve players are treated like any other rostered player, since they can be promoted.
 - The projector finds "your" team by Sleeper owner ID, so a co-owner who isn't the roster's primary owner sees the league without a pinned team.
 - The frontend's cache lives in memory, so a full page reload refetches (the API's own cache makes that quick).
+- Trades are judged with today's pick tiers: a trade doesn't move anyone's projected finish enough to re-tier picks, so the engine keeps them fixed. Picks beyond the third projected season aren't offered.
+- In 1QB leagues few teams carry two startable backup QBs, so few are "deep" at QB; QB trades there mostly come from teams with surplus QBs on the bench, within the one-backup rule.
+- The history walk reads transaction weeks 1 to 18 of each season. Sleeper's docs don't say which week offseason trades are filed under; if it turns out to be week 0, that's a one-line change in `SleeperLeagueProvider`.
 - FantasyCalc's values endpoint is unofficial and undocumented, so it could change without notice. The provider is isolated behind `ValueProvider`, and an empty or malformed response keeps the previous snapshot instead of wiping values.
 
 ## Roadmap
@@ -148,7 +161,7 @@ _To be filled in as each phase lands._
 - [x] 2. Sleeper and FantasyCalc providers with caching
 - [x] 3. Window projector: lineup optimizer, age curves, pick valuation, labels, API endpoint
 - [x] 4. Frontend: league picker and window projector chart
-- [ ] 5. Trade suggestion engine, API endpoint, and UI
+- [x] 5. Trade suggestion engine, API endpoint, and UI
 - [ ] 6. AWS deployment: Lambda refresh job, infrastructure as code, hosted API and frontend
 - [ ] 7. Stretch: Monte Carlo season simulation, then a trade acceptance-likelihood model
 
@@ -156,7 +169,7 @@ _To be filled in as each phase lands._
 
 - Age curves fitted from historical data: estimate year-over-year fantasy production by age and position from past seasons (a Python notebook in `analytics/`), then write the fitted multipliers into `projector.yml` in place of today's hand-set defaults
 - Rising and falling player values from daily snapshots, with buy-low and sell-high signals
-- League-mate profiles: trade frequency, positional tendencies, activity
+- Fuller league-mate profiles: activity and roster-move tendencies beyond the trade signals the engine uses today
 - Roster cut and taxi squad advisor
 - Position scarcity map across the league
 - Trade review: grading past league trades at today's values

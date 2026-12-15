@@ -66,7 +66,7 @@ class ProjectionServiceFixtureTest {
                 new CachedFetcher(sleeperClient, new InMemoryStores.Responses(), clock), new InMemoryStores.Players(),
                 new InMemoryStores.Refreshes(), json,
                 new SleeperProperties(sleeperUrl, Duration.ofSeconds(5), Duration.ofHours(24), Duration.ofHours(24),
-                        Duration.ofHours(1), Duration.ofMinutes(15)),
+                        Duration.ofHours(1), Duration.ofMinutes(15), Duration.ofDays(7)),
                 clock);
         FantasyCalcValueProvider values = new FantasyCalcValueProvider(
                 new ResilientHttpClient("FantasyCalc", upstream.baseUrl(), TestHttp.SETTINGS, clock),

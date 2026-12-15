@@ -22,6 +22,7 @@ export function createQueryClient(): QueryClient {
 export const queryKeys = {
   userLeagues: (username: string) => ['userLeagues', username.toLowerCase()] as const,
   projection: (leagueId: string) => ['projection', leagueId] as const,
+  trades: (leagueId: string, rosterId: number) => ['trades', leagueId, rosterId] as const,
 }
 
 export function useUserLeagues(username: string | null) {
@@ -39,4 +40,13 @@ export const projectionQuery = (leagueId: string) => ({
 
 export function useProjection(leagueId: string) {
   return useQuery(projectionQuery(leagueId))
+}
+
+/** Trade suggestions for one roster. Waits until the roster is known (it comes from the projection). */
+export function useTrades(leagueId: string, rosterId: number | undefined) {
+  return useQuery({
+    queryKey: queryKeys.trades(leagueId, rosterId ?? -1),
+    queryFn: ({ signal }) => api.trades(leagueId, rosterId!, signal),
+    enabled: rosterId !== undefined,
+  })
 }

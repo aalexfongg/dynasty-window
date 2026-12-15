@@ -24,12 +24,20 @@ import com.dynastywindow.provider.sleeper.SleeperDtos.StateDto;
 import com.dynastywindow.provider.sleeper.SleeperDtos.TradedPickDto;
 import com.dynastywindow.provider.sleeper.SleeperDtos.TransactionDto;
 import com.dynastywindow.provider.sleeper.SleeperDtos.UserDto;
+import com.dynastywindow.domain.LeagueStatus;
 import java.time.Clock;
+import java.time.Duration;
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.json.JsonMapper;
 
@@ -43,6 +51,10 @@ import tools.jackson.databind.json.JsonMapper;
 public class SleeperLeagueProvider implements LeagueProvider {
 
     public static final String PLAYERS_SOURCE = "sleeper_players";
+
+    /** Regular season plus playoffs; Sleeper has no transaction legs past 18. */
+    static final int MAX_LEG = 18;
+    private static final int HISTORY_PARALLELISM = 4;
 
     private static final TypeReference<List<LeagueDto>> LEAGUES = new TypeReference<>() {};
     private static final TypeReference<List<LeagueUserDto>> USERS = new TypeReference<>() {};
@@ -111,6 +123,55 @@ public class SleeperLeagueProvider implements LeagueProvider {
         return parse(fetcher.fetch("sleeper:transactions:%s:%d".formatted(leagueId, week), props.leagueTtl(),
                 "No Sleeper league " + leagueId, "/league/{leagueId}/transactions/{week}", leagueId, week), TRANSACTIONS)
                 .map(SleeperMapper::trades);
+    }
+
+    @Override
+    public Cached<List<Trade>> seasonTrades(League league) {
+        Duration ttl = league.status() == LeagueStatus.COMPLETE ? props.historyTtl() : props.leagueTtl();
+        // Sleeper groups transactions by "leg" (week); offseason trades land in leg 1. Weeks are fetched a few at a
+        // time to stay well under Sleeper's rate limit while keeping a first, uncached load quick.
+        try (ExecutorService pool = Executors.newFixedThreadPool(HISTORY_PARALLELISM, Thread.ofVirtual().factory())) {
+            List<Future<Cached<List<Trade>>>> weeks = new ArrayList<>();
+            for (int week = 1; week <= MAX_LEG; week++) {
+                int w = week;
+                weeks.add(pool.submit(() -> parse(fetcher.fetch(
+                        "sleeper:transactions:%s:%d".formatted(league.leagueId(), w), ttl,
+                        "No Sleeper league " + league.leagueId(), "/league/{leagueId}/transactions/{week}",
+                        league.leagueId(), w), TRANSACTIONS).map(SleeperMapper::trades)));
+            }
+            Cached<List<Trade>> all = null;
+            for (Future<Cached<List<Trade>>> f : weeks) {
+                Cached<List<Trade>> week = await(f);
+                all = all == null ? week : all.combine(week, SleeperLeagueProvider::concat);
+            }
+            return all.map(SleeperLeagueProvider::dedupe);
+        }
+    }
+
+    private static <T> T await(Future<T> future) {
+        try {
+            return future.get();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new IllegalStateException("Interrupted while loading trades", e);
+        } catch (ExecutionException e) {
+            if (e.getCause() instanceof RuntimeException re) {
+                throw re;
+            }
+            throw new IllegalStateException(e.getCause());
+        }
+    }
+
+    private static List<Trade> concat(List<Trade> a, List<Trade> b) {
+        List<Trade> out = new ArrayList<>(a);
+        out.addAll(b);
+        return out;
+    }
+
+    private static List<Trade> dedupe(List<Trade> trades) {
+        Map<String, Trade> byId = new LinkedHashMap<>();
+        trades.forEach(t -> byId.putIfAbsent(t.transactionId(), t));
+        return List.copyOf(byId.values());
     }
 
     @Override

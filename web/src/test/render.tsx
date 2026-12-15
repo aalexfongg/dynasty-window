@@ -2,14 +2,17 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { render } from '@testing-library/react'
 import { RouterProvider, createMemoryRouter } from 'react-router'
 import { vi } from 'vitest'
-import type { ProjectionResponse, UserLeaguesResponse } from '../api/types'
+import type { ProjectionResponse, TradesResponse, UserLeaguesResponse } from '../api/types'
 import { createRoutes } from '../routes'
 import projectionJson from './fixtures/projection.json'
+import tradesJson from './fixtures/trades.json'
 import userLeaguesJson from './fixtures/user-leagues.json'
 
 /** The recorded fixture league: 12 teams, 1QB, 2026 in season. manager1 owns "Team 1" (9th, Retool). */
 export const fixtureProjection = projectionJson as unknown as ProjectionResponse
 export const fixtureUserLeagues = userLeaguesJson as unknown as UserLeaguesResponse
+/** Trade ideas for Team 1 in the fixture league, from the real trade engine. */
+export const fixtureTrades = tradesJson as unknown as TradesResponse
 export const FIXTURE_USER_ID = fixtureUserLeagues.user.userId
 export const FIXTURE_LEAGUE_ID = fixtureProjection.leagueId
 

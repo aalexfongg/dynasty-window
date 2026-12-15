@@ -22,6 +22,15 @@ export const createRoutes = (queryClient: QueryClient): RouteObject[] => [
           return null
         },
       },
+      {
+        path: 'leagues/:leagueId/trades',
+        lazy: async () => ({ Component: (await import('./pages/TradesPage')).default }),
+        // The trades request needs your roster, which comes from the projection: start that fetch right away.
+        loader: ({ params }) => {
+          if (params.leagueId) void queryClient.prefetchQuery(projectionQuery(params.leagueId))
+          return null
+        },
+      },
       { path: '*', element: <NotFound /> },
     ],
   },

@@ -1,4 +1,4 @@
-import type { ProblemDetail, ProjectionResponse, UserLeaguesResponse } from './types'
+import type { ProblemDetail, ProjectionResponse, TradesResponse, UserLeaguesResponse } from './types'
 
 /** An API failure with a message that is safe to show as-is. */
 export class ApiError extends Error {
@@ -49,4 +49,6 @@ export const api = {
     getJson<UserLeaguesResponse>(`/api/users/${encodeURIComponent(username)}/leagues`, { signal }),
   projection: (leagueId: string, signal?: AbortSignal) =>
     getJson<ProjectionResponse>(`/api/leagues/${encodeURIComponent(leagueId)}/projection`, { signal }),
+  trades: (leagueId: string, rosterId: number, signal?: AbortSignal) =>
+    getJson<TradesResponse>(`/api/leagues/${encodeURIComponent(leagueId)}/trades?rosterId=${rosterId}`, { signal }),
 }

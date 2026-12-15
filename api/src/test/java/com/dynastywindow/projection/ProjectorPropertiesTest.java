@@ -13,9 +13,9 @@ import org.springframework.boot.env.YamlPropertySourceLoader;
 import org.springframework.core.io.ClassPathResource;
 
 /** The shipped projector.yml binds, and its default curves match what the README promises. */
-class ProjectorPropertiesTest {
+public class ProjectorPropertiesTest {
 
-    static ProjectorProperties shipped() throws IOException {
+    public static ProjectorProperties shipped() throws IOException {
         var sources = new YamlPropertySourceLoader().load("projector", new ClassPathResource("projector.yml"));
         return new Binder(ConfigurationPropertySources.from(sources)).bind("projector", ProjectorProperties.class).get();
     }

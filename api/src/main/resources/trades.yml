@@ -1,0 +1,77 @@
+# Trade suggestion tuning. Every value can be overridden with an environment variable,
+# e.g. TRADES_FAIRNESS_MIN_FAIRNESS=0.8. The README's design decisions explain the defaults.
+trades:
+  # How much each projected season counts toward a team's "window-weighted strength", by the team's window tier
+  # this season. Contenders care about now; rebuilders care about two years out. Each list is this season, next
+  # season, the one after, and must sum to 1. Because young players and picks hold or gain value on the age curves
+  # and picks only count once drafted, these weights are what make rebuilders value youth and picks and contenders
+  # value proven veterans.
+  window-weights:
+    contender: [0.60, 0.30, 0.10]
+    fringe:    [0.45, 0.35, 0.20]
+    retool:    [0.25, 0.40, 0.35]
+    rebuild:   [0.10, 0.35, 0.55]
+
+  # Positional depth. A player is "startable" when their value this season is at least startable-fraction of the
+  # league median for the last dedicated starter at their position (e.g. the median RB2 in a 2-RB league).
+  depth:
+    startable-fraction: 0.6
+    # A position is a need when the team's dedicated starters fall short of the league medians by at least this
+    # fraction of the medians' total.
+    need-shortfall: 0.10
+    # A team with at least this many startable backups at a position is deep there and can sell.
+    deep-backups: 2
+    # A trade may not leave a team with fewer startable backups than this at a position (or fewer than it had).
+    min-backups-kept: 1
+
+  fairness:
+    # Trades whose adjusted values are further apart than this ratio are never suggested.
+    min-fairness: 0.80
+    # Consolidation premium: the side with the best single asset gets max-premium x that asset's value when it is
+    # at least full-premium-gap better than the best piece coming back, scaling linearly from 0 at an even swap.
+    max-premium: 0.15
+    full-premium-gap: 0.40
+
+  # Each team must gain at least this much window-weighted strength, in percent, for a trade to be win-win.
+  min-gain-pct: 0.25
+
+  # Window fit: how well the incoming assets match what a team at that stage wants. Rebuild and retool teams want
+  # picks and young players; contenders want proven veterans. A player counts as young at or under young-age and as
+  # a veteran at or over veteran-age.
+  window-fit:
+    young-age: 24.5
+    veteran-age: 27
+    weight: 1.0          # percentage points of acceptance at a perfect fit
+
+  # Manager trade profiles from every past season of the league. A light nudge, never the deciding factor.
+  profile:
+    max-seasons: 10
+    min-events: 2        # a tendency needs at least this many trades behind it before it counts
+    activity-weight: 0.3
+    pick-weight: 0.4
+    position-weight: 0.3
+    age-weight: 0.25
+    max-nudge: 0.75      # cap on the total, in percentage points of acceptance
+
+  # Final ranking: score = mine x my gain %
+  #                        + partner x min(acceptance, acceptance-cap)
+  #                            where acceptance = partner gain % + window fit + profile nudge
+  #                        + fairness x fairness points (0 at min-fairness, 5 at an even trade)
+  #                        + fit x positional complementarity of the two teams (0 to about 2)
+  # Acceptance is capped because once a partner gains comfortably, more of their gain doesn't make the deal
+  # better for you; without the cap the top suggestions were lopsided gifts.
+  score-weights:
+    mine: 0.50
+    partner: 0.30
+    fairness: 0.20
+    fit: 0.15
+    acceptance-cap: 2.0
+
+  # Candidate pools and output size. Pools keep generation from brute-forcing every roster combination.
+  search:
+    max-players-per-side: 8
+    max-picks-per-side: 3
+    min-asset-value: 300
+    min-second-asset: 0.2  # in a two-asset side, the lesser must be worth at least this fraction of the greater
+    max-per-partner: 5
+    max-results: 60

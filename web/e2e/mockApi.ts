@@ -1,6 +1,7 @@
 import type { Page } from '@playwright/test'
 import league from '../src/test/fixtures/league.json' with { type: 'json' }
 import projectionJson from '../src/test/fixtures/projection.json' with { type: 'json' }
+import tradesJson from '../src/test/fixtures/trades.json' with { type: 'json' }
 import userLeagues from '../src/test/fixtures/user-leagues.json' with { type: 'json' }
 import type { ProjectionResponse } from '../src/api/types.ts'
 
@@ -60,6 +61,10 @@ export async function mockApi(page: Page, options: MockOptions = {}) {
     const projectionMatch = url.pathname.match(/^\/api\/leagues\/([^/]+)\/projection$/)
     if (projectionMatch) {
       return json(options.degraded ? degraded(projection) : fresh({ ...projection, leagueId: projectionMatch[1] }))
+    }
+    if (/^\/api\/leagues\/[^/]+\/trades$/.test(url.pathname)) {
+      const stamp = { asOf: now, ageSeconds: 0, stale: false }
+      return json({ ...tradesJson, freshness: stamp, sources: { league: stamp, players: stamp, values: stamp } })
     }
     if (/^\/api\/leagues\/[^/]+$/.test(url.pathname)) return json(league)
     return json({ title: 'Not found', status: 404 }, 404)
