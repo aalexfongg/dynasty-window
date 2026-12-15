@@ -18,7 +18,29 @@ export interface MockOptions {
   degraded?: boolean
   /** Delay before each response, to capture skeleton loaders. */
   delayMs?: number
+  /** Turn the trade assistant on, answering every question with a canned, streamed answer. */
+  assistant?: boolean
 }
+
+/** A canned assistant answer, in the server-sent event format the analytics service streams. */
+export const ASSISTANT_ANSWER = [
+  { type: 'tool_call', id: 't1', name: 'find_players', input: { query: 'Rhamondre Stevenson' } },
+  { type: 'tool_call', id: 't2', name: 'trade_ideas', input: { player: 'Stevenson' } },
+  { type: 'tool_result', id: 't1', name: 'find_players', ok: true, summary: '1 match' },
+  { type: 'tool_result', id: 't2', name: 'trade_ideas', ok: true, summary: '13 of 32 trades' },
+  {
+    type: 'text',
+    text:
+      "**Team 10** is the best fit. They're contending with the 10th-best RB room, and Stevenson (28) is spare " +
+      "on your roster while you're retooling.\n\n" +
+      '- **Team 10:** Stevenson + A.J. Brown for their 2027 1st (Late) and 2027 2nd (Late). Your window-weighted ' +
+      'strength rises 2.0%, theirs 1.0%.\n' +
+      '- **Team 8:** Stevenson + Woody Marks for Xavier Worthy and their 2027 1st (Late). It also helps your thin WR2 ' +
+      'spot: you gain 0.6%, they gain 0.9%.\n\n' +
+      'Values can lag the news, so check his status before you send an offer.',
+  },
+  { type: 'done', model: 'claude-opus-5-5', costUsd: 0.0284, usage: {}, toolCalls: [] },
+]
 
 export async function mockApi(page: Page, options: MockOptions = {}) {
   const leagues = options.extraLeagues
@@ -47,6 +69,20 @@ export async function mockApi(page: Page, options: MockOptions = {}) {
       sources: { league: stamp, players: stamp, values: old },
     }
   }
+
+  await page.route('**/assistant/**', async (route) => {
+    const url = new URL(route.request().url())
+    if (url.pathname === '/assistant/status') {
+      const status = options.assistant
+        ? { enabled: true, model: 'claude-opus-5-5', rateLimit: { requests: 10, windowSeconds: 600 } }
+        : { enabled: false, model: null, rateLimit: { requests: 0, windowSeconds: 0 } }
+      return route.fulfill({ contentType: 'application/json', body: JSON.stringify(status) })
+    }
+    return route.fulfill({
+      contentType: 'text/event-stream',
+      body: ASSISTANT_ANSWER.map((e) => `data: ${JSON.stringify(e)}\n\n`).join(''),
+    })
+  })
 
   await page.route('**/api/**', async (route) => {
     const url = new URL(route.request().url())

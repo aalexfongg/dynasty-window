@@ -67,3 +67,17 @@ test('explains an unknown username inline', async ({ page }) => {
   await page.getByRole('button', { name: 'Find leagues' }).click()
   await expect(page.getByRole('alert')).toContainText('No Sleeper user named')
 })
+
+test('asks the trade assistant about a player', async ({ page }) => {
+  await mockApi(page, { assistant: true })
+  await page.goto('/leagues/1354612949834035200?user=900000000000000001')
+  await page.getByRole('button', { name: /Ask the assistant/ }).click()
+  const chat = page.getByRole('dialog', { name: 'Trade assistant' })
+  await chat.getByLabel('Ask the assistant').fill('Who should I trade Rhamondre Stevenson to?')
+  await chat.getByRole('button', { name: 'Ask', exact: true }).click()
+  await expect(chat.getByText('Searched trade ideas')).toBeVisible()
+  await expect(chat.locator('.chat-text li', { hasText: 'Team 8:' })).toBeVisible()
+  await expect(chat.getByText(/Cost of this answer/)).toBeVisible()
+  // The input stays on screen on phones too.
+  await expect(chat.getByLabel('Ask the assistant')).toBeInViewport()
+})

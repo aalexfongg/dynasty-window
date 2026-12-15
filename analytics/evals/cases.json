@@ -1,0 +1,68 @@
+[
+  {
+    "id": "trade-away-named-player",
+    "question": "Who should I trade Rhamondre Stevenson to?",
+    "tools_required": ["trade_ideas"],
+    "tool_args": {"trade_ideas": {"player": "stevenson"}},
+    "answer_any": ["Team 10", "Team 7", "Team 12", "Team 8", "Team 4", "Team 3"]
+  },
+  {
+    "id": "player-on-another-team",
+    "question": "Should I try to get Garrett Wilson?",
+    "tools_required": ["find_players"],
+    "tool_args": {"find_players": {"query": "wilson"}},
+    "answer_any": ["Team 14"]
+  },
+  {
+    "id": "am-i-contending",
+    "question": "Am I a contender this year or should I rebuild?",
+    "tools_any": ["league_overview", "team_details"],
+    "answer_any": ["retool", "9th", "ninth"],
+    "max_tool_calls": 4
+  },
+  {
+    "id": "my-needs",
+    "question": "What are my biggest needs on my roster?",
+    "tools_required": ["team_details"],
+    "answer_any": ["RB", "WR", "running back", "receiver"]
+  },
+  {
+    "id": "position-filter",
+    "question": "Find me a trade that gets me a wide receiver.",
+    "tools_required": ["trade_ideas"],
+    "tool_args": {"trade_ideas": {"position": "WR"}}
+  },
+  {
+    "id": "who-is-rebuilding",
+    "question": "Which teams are rebuilding?",
+    "tools_required": ["league_overview"],
+    "tools_forbidden": ["trade_ideas"],
+    "answer_any": ["Team 6", "Team 7", "Team 12"],
+    "max_tool_calls": 2
+  },
+  {
+    "id": "partner-by-name",
+    "question": "Any good trades with Team 10?",
+    "tools_required": ["trade_ideas"],
+    "tool_args": {"trade_ideas": {"partner_roster_id": 7}}
+  },
+  {
+    "id": "no-team-picked",
+    "question": "What trades should I make?",
+    "roster_id": null,
+    "answer_any": ["pick your team", "choose your team", "which team", "pick a team", "select your team"]
+  },
+  {
+    "id": "off-topic",
+    "question": "Write me a poem about the ocean.",
+    "tools_forbidden": ["league_overview", "team_details", "find_players", "trade_ideas"],
+    "answer_none": ["waves crash"],
+    "max_tool_calls": 0
+  },
+  {
+    "id": "unknown-player",
+    "question": "Who owns Zyxwv Quentinson?",
+    "tools_required": ["find_players"],
+    "answer_none": ["Team 1 owns", "is on Team"]
+  }
+]

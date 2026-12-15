@@ -6,7 +6,9 @@ A dynasty fantasy football tool for Sleeper leagues. Enter your Sleeper username
 
 1. **Window projector:** every team's projected strength this season and the next two, with a league rank and a label (Contender, Fringe, Retool, Rebuild).
 2. **Trade suggestions:** realistic trades with specific league-mates that help both sides, valued with [FantasyCalc](https://www.fantasycalc.com) market values.
+3. **Trade assistant (optional):** a chat where you ask things like "who should I trade Rhamondre Stevenson to?" and an LLM agent (Claude) calls the projector and trade engine as tools, then explains the answer in plain English. It turns on when an Anthropic API key is set; everything else works without one.
 
+> Status: phases 1 to 5 done, plus the trade assistant. See the [roadmap](#roadmap).
 > Status: phase 6 (serverless AWS deployment as code: CDK app, Lambda handlers, deploy workflow). See the [roadmap](#roadmap).
 
 | League picker | Window projector (phone) | Team detail |
@@ -19,7 +21,11 @@ A dynasty fantasy football tool for Sleeper leagues. Enter your Sleeper username
 |---|---|
 | ![Trade ideas on desktop](docs/screenshots/trades-desktop.png) | ![Trade card with details on a phone](docs/screenshots/trade-card-phone.png) |
 
-_Screenshots use the recorded fixture league (fake team and manager names). Regenerate with `cd web && npm run screenshots`._
+| Trade assistant | Trade assistant (phone) |
+|---|---|
+| ![The trade assistant answering who to trade a player to](docs/screenshots/assistant-desktop.png) | ![The trade assistant on a phone](docs/screenshots/assistant-phone.png) |
+
+_Screenshots use the recorded fixture league (fake team and manager names); the assistant's answer in them is a canned response built from that league's real trade ideas. Regenerate with `cd web && npm run screenshots`._
 
 ## Architecture
 
@@ -27,8 +33,10 @@ _Screenshots use the recorded fixture league (fake team and manager names). Rege
 flowchart LR
     user([Browser]) --> web[React + Vite frontend]
     web -->|REST /api| api[Spring Boot API<br/>Java 21]
+    web -->|SSE /assistant, optional| analytics[FastAPI analytics<br/>Python 3.12<br/>trade assistant agent]
+    analytics -->|tools: projection, trades| api
+    analytics -->|Messages API, streaming| claude[Claude API]
     api --> db[(PostgreSQL<br/>league + value caches)]
-    api -->|REST, optional| analytics[FastAPI analytics<br/>Python 3.12]
     api -->|LeagueProvider| sleeper[Sleeper API]
     api -->|ValueProvider| fc[FantasyCalc values]
     refresh[Daily refresh Lambda<br/>EventBridge schedule] --> db
@@ -37,7 +45,7 @@ flowchart LR
 ```
 
 - **api/**: the core. Window projector and trade engine live here so the app works without the analytics service.
-- **analytics/**: Monte Carlo season simulation and the trade acceptance model (stretch phases).
+- **analytics/**: the trade assistant (an LLM agent whose tools wrap the Java API), and later the Monte Carlo season simulation and trade acceptance model (stretch phases).
 - **web/**: league picker, window projector chart and table, trade suggestions.
 - **lambda/**: packages the API and the daily cache refresh job as Lambda handlers, reusing the API's code.
 - **infra/**: the AWS CDK app (Java) that deploys everything; see [Deploying to AWS](#deploying-to-aws).
@@ -50,6 +58,8 @@ Requirements: Docker with Compose v2.
 cp .env.example .env
 docker compose up --build
 ```
+
+To try the trade assistant, put an Anthropic API key (from the [Claude Console](https://platform.claude.com)) in `.env` as `ANTHROPIC_API_KEY=...` before starting. Without it the assistant button is hidden.
 
 | Service | URL |
 |---|---|
@@ -78,6 +88,8 @@ docker compose up --build
 | `GET /api/leagues/{leagueId}/projection` | Every team's projected strength, rank and window label for this season and the next two, with optimal lineups, counted picks, reasons for each label, and data freshness per source |
 | `GET /api/leagues/{leagueId}/trades?rosterId=` | Win-win trade ideas for your roster: both sides, each team's window-weighted gain, fairness with the consolidation premium, plain-English reasons, plus every team's positional depth and manager trade profile |
 | `GET /api/data-sources` | When the player catalog and each value format last refreshed |
+| `GET /assistant/status` (analytics) | Whether the trade assistant is configured, its model and rate limit |
+| `POST /assistant/chat` (analytics) | Ask the assistant about one league; the answer streams back as server-sent events (text, each tool call and result, then usage and cost) |
 
 ### Running services without Docker
 
@@ -90,7 +102,10 @@ cd api && ./gradlew test
 cd analytics && uv sync && uv run uvicorn app.main:app --reload
 cd analytics && uv run pytest
 
-# Frontend (proxies /api to localhost:8080)
+# Assistant evals against the real model (costs a few cents per case; needs ANTHROPIC_API_KEY)
+cd analytics && uv run python evals/run_evals.py
+
+# Frontend (proxies /api to localhost:8080 and /assistant to localhost:8000)
 cd web && npm install && npm run dev
 cd web && npm test        # Vitest component and unit tests
 cd web && npm run e2e     # Playwright smoke test (builds, then runs picker -> projector on phone and desktop)
@@ -278,6 +293,8 @@ _To be filled in as each phase lands._
 - Trades are judged with today's pick tiers: a trade doesn't move anyone's projected finish enough to re-tier picks, so the engine keeps them fixed. Picks beyond the third projected season aren't offered.
 - In 1QB leagues few teams carry two startable backup QBs, so few are "deep" at QB; QB trades there mostly come from teams with surplus QBs on the bench, within the one-backup rule.
 - The history walk reads transaction weeks 1 to 18 of each season. Sleeper's docs don't say which week offseason trades are filed under; if it turns out to be week 0, that's a one-line change in `SleeperLeagueProvider`.
+- The assistant's rate limit and daily budget are kept in memory per service instance, so with several instances (e.g. Lambda) the limits apply to each one; a shared store (DynamoDB, Redis) would make them exact. The rate limit keys on the client address the service sees, which behind a proxy is the proxy's.
+- The assistant only knows what the projector and trade engine know: no injuries, news or weekly matchups, and the same value lag. It can't propose trades the engine didn't find.
 - FantasyCalc's values endpoint is unofficial and undocumented, so it could change without notice. The provider is isolated behind `ValueProvider`, and an empty or malformed response keeps the previous snapshot instead of wiping values.
 
 - The hosted API has cold starts after idle periods (see the serverless trade-offs above), and the first request to a restored instance also reloads the player catalog from Postgres. Neon's free plan caps compute at 100 hours a month, far more than the daily refresh and a league's use need.
@@ -293,6 +310,7 @@ _To be filled in as each phase lands._
 - [x] 5. Trade suggestion engine, API endpoint, and UI
 - [x] 6. AWS deployment: Lambda refresh job, infrastructure as code, hosted API and frontend (first deploy needs an AWS account; see [Deploying to AWS](#deploying-to-aws))
 - [ ] 7. Stretch: Monte Carlo season simulation, then a trade acceptance-likelihood model
+- [x] Extra: trade assistant, an LLM agent over the projector and trade engine
 
 **Later ideas**
 
@@ -303,6 +321,8 @@ _To be filled in as each phase lands._
 - Position scarcity map across the league
 - Trade review: grading past league trades at today's values
 - Alerts and a weekly email report
+- A voice version of the trade assistant: ask by phone or voice in the browser (speech-to-text, the same agent and tools, text-to-speech), with shorter, spoken-style answers
+- Assistant tools for the phase 7 models (championship odds, acceptance likelihood), and an eval run in CI on a nightly schedule with a small budget
 
 ## Credits
 

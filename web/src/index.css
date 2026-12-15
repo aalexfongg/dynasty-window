@@ -1869,3 +1869,180 @@ button {
 .trade-seasons th:first-child {
   text-align: left;
 }
+
+/* Trade assistant */
+
+.assistant-fab {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 40;
+  box-shadow: var(--shadow);
+}
+
+/* Chat text runs long, so the panel is nearly opaque instead of glass. */
+.sheet.glass.sheet-chat {
+  background: rgb(22 26 35 / 0.99);
+}
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 100%;
+}
+
+.chat-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chat-intro p {
+  margin: 0;
+}
+
+.chat-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chat-suggestion {
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.chat-suggestion:hover {
+  border-color: var(--accent);
+}
+
+.chat-log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chat-message p,
+.chat-message ul {
+  margin: 0 0 8px;
+}
+
+.chat-message > :last-child,
+.chat-text > :last-child {
+  margin-bottom: 0;
+}
+
+.chat-text ul {
+  padding-left: 20px;
+}
+
+.chat-user {
+  align-self: flex-end;
+  max-width: 85%;
+  padding: 10px 14px;
+  border-radius: 18px 18px 4px 18px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.chat-assistant {
+  align-self: stretch;
+  padding: 12px 14px;
+  border-radius: 18px 18px 18px 4px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.chat-steps {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chat-steps li {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.chat-steps li.is-running::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: 999px;
+  background: var(--accent);
+  vertical-align: middle;
+  animation: chat-pulse 1s ease-in-out infinite alternate;
+}
+
+.chat-steps li.is-done::before {
+  content: '✓ ';
+  color: var(--up);
+}
+
+.chat-steps li.is-failed {
+  color: var(--down);
+}
+
+.chat-thinking {
+  animation: chat-pulse 1s ease-in-out infinite alternate;
+}
+
+.chat-form {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 8px;
+  background: linear-gradient(transparent, rgb(22 26 35) 30%);
+}
+
+.chat-form .text-input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.chat-form .button {
+  min-height: 48px;
+}
+
+.chat-note {
+  margin: 0;
+}
+
+.chat-cost {
+  margin-top: 4px;
+}
+
+@keyframes chat-pulse {
+  from {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-thinking,
+  .chat-steps li.is-running::before {
+    animation: none;
+  }
+}

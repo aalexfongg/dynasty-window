@@ -4,6 +4,7 @@ import { ApiError } from '../api/client'
 import { useProjection } from '../api/queries'
 import type { TeamProjection } from '../api/types'
 import { DataFooter, ProjectionNotices } from '../components/DataStatus'
+import { AssistantLauncher } from '../components/Assistant'
 import { LeagueTabs } from '../components/LeagueTabs'
 import { Notice, Pill, Skeleton } from '../components/ui'
 import { describeFormat } from '../lib/format'
@@ -100,6 +101,7 @@ export default function ProjectorPage() {
                 isYou={!!openTeam && openTeam.rosterId === you?.rosterId}
                 onClose={() => setOpenTeam(null)}
               />
+              <AssistantLauncher leagueId={leagueId} rosterId={you?.rosterId} />
             </>
           )
         })()}
