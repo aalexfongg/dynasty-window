@@ -79,6 +79,67 @@ jobs:
           name: web-playwright-report
           path: web/playwright-report
 
+  lambda:
+    name: Refresh Lambda (Java 21)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lambda
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v6
+      # Runs the job end to end against Postgres (Testcontainers) and recorded responses, then builds the zip.
+      - run: ./gradlew build --no-daemon
+      - name: Upload test reports
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lambda-test-reports
+          path: lambda/build/reports/tests
+
+  infra:
+    name: Infrastructure (AWS CDK, Java)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: |
+            web/package-lock.json
+            infra/package-lock.json
+      - name: CDK assertion tests
+        working-directory: infra
+        run: ./gradlew test --no-daemon
+      # cdk synth packages the real build outputs, so build them first (tests run in the lambda and web jobs).
+      - name: Build Lambda zip
+        working-directory: lambda
+        run: ./gradlew lambdaZip --no-daemon
+      - name: Build frontend
+        working-directory: web
+        run: npm ci && npm run build
+      - name: cdk synth
+        working-directory: infra
+        run: |
+          npm ci
+          npx cdk synth --quiet --no-notices
+      - name: Upload test reports
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: infra-test-reports
+          path: infra/build/reports/tests
+
   docker:
     name: Docker images + stack smoke test
     runs-on: ubuntu-latest

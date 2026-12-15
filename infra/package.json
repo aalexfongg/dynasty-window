@@ -1,0 +1,12 @@
+{
+  "name": "dynasty-window-infra",
+  "private": true,
+  "description": "Pins the AWS CDK CLI used to synth and deploy the Java CDK app",
+  "scripts": {
+    "cdk": "cdk",
+    "synth": "cdk synth --all --quiet"
+  },
+  "devDependencies": {
+    "aws-cdk": "2.1150.0"
+  }
+}

@@ -7,7 +7,7 @@ A dynasty fantasy football tool for Sleeper leagues. Enter your Sleeper username
 1. **Window projector:** every team's projected strength this season and the next two, with a league rank and a label (Contender, Fringe, Retool, Rebuild).
 2. **Trade suggestions:** realistic trades with specific league-mates that help both sides, valued with [FantasyCalc](https://www.fantasycalc.com) market values.
 
-> Status: phase 4 (league picker and window projector UI). See the [roadmap](#roadmap).
+> Status: phase 6 (AWS deployment as code: CDK app, refresh Lambda, deploy workflow). See the [roadmap](#roadmap).
 
 | League picker | Window projector (phone) | Team detail |
 |---|---|---|
@@ -39,7 +39,8 @@ flowchart LR
 - **api/**: the core. Window projector and trade engine live here so the app works without the analytics service.
 - **analytics/**: Monte Carlo season simulation and the trade acceptance model (stretch phases).
 - **web/**: league picker, window projector chart and table, trade suggestions.
-- **infra/**, **lambda/**: AWS CDK (Java) and the daily cache refresh job (phase 6).
+- **lambda/**: the daily cache refresh job, which reuses the API's providers and stores.
+- **infra/**: the AWS CDK app (Java) that deploys everything; see [Deploying to AWS](#deploying-to-aws).
 
 ## Quickstart
 
@@ -93,7 +94,110 @@ cd analytics && uv run pytest
 cd web && npm install && npm run dev
 cd web && npm test        # Vitest component and unit tests
 cd web && npm run e2e     # Playwright smoke test (builds, then runs picker -> projector on phone and desktop)
+
+# Refresh Lambda (tests use Testcontainers; DB_URL etc. to run against your local Postgres)
+cd lambda && ./gradlew build
+
+# Infrastructure (no AWS account needed for tests or synth)
+cd infra && ./gradlew test
+cd infra && npm ci && npx cdk synth --quiet   # after building lambda and web
 ```
+
+## Deploying to AWS
+
+Everything is defined in a Java CDK app in [`infra/`](infra/). CI synthesizes it and runs assertion tests on the
+templates on every push; nothing is deployed until you run the "Deploy to AWS" workflow (or `cdk deploy`) yourself.
+
+```mermaid
+flowchart LR
+    user([Browser]) --> cf[CloudFront]
+    cf -->|/*| s3[(S3<br/>React build)]
+    cf -->|/api/*| apigw[API Gateway<br/>HTTP API]
+    apigw -->|VPC link +<br/>Cloud Map| api[ECS Fargate<br/>Spring Boot API]
+    subgraph VPC
+      api
+      lambda[Refresh Lambda<br/>Java 21]
+      nat[NAT instance<br/>t4g.nano]
+      rds[(RDS PostgreSQL<br/>db.t4g.micro)]
+    end
+    eb[EventBridge<br/>daily 10:00 UTC] --> lambda
+    api --> rds
+    lambda --> rds
+    api --> nat
+    lambda --> nat
+    nat --> ext[Sleeper + FantasyCalc]
+    sm[Secrets Manager<br/>DB credentials] -.-> api
+    sm -.-> lambda
+```
+
+### What you need
+
+1. **An AWS account** and a region (the steps assume `us-east-1`). New accounts get up to $200 in credits. If you
+   signed up on the *Free plan*, consider upgrading to the *Paid plan*: the credits still apply, and the Free plan
+   can limit which services and settings you can use. Either way, create a monthly budget alert in the Billing
+   console first.
+2. **AWS CLI access as an administrator, once**, for the bootstrap step below (IAM Identity Center or a temporary
+   admin user; delete any access keys afterwards).
+3. **Node.js 22 and Java 21** locally for the one-time steps. Docker is only needed if you deploy from your laptop
+   instead of from GitHub Actions.
+
+### One-time setup
+
+```bash
+cd infra && npm ci
+# Creates the CDK staging bucket, ECR repository and deploy roles in your account.
+npx cdk bootstrap aws://<ACCOUNT_ID>/us-east-1
+# Creates the GitHub OIDC provider and a deploy role that only this repo's production environment can assume.
+# (If your account already has a GitHub OIDC provider, add -c existingGithubOidcProviderArn=<its ARN>.)
+npx cdk deploy DynastyWindow-GitHubDeployRole
+```
+
+Then in GitHub, under **Settings > Environments**, create an environment named `production` (optionally with
+yourself as a required reviewer) and add these environment variables:
+
+| Variable | Value |
+|---|---|
+| `AWS_DEPLOY_ROLE_ARN` | The `DeployRoleArn` output of the stack above |
+| `AWS_REGION` | `us-east-1` (or your region) |
+| `ALERT_EMAIL` | Optional: where refresh failures are emailed (confirm the subscription email AWS sends) |
+
+No AWS keys are stored in GitHub: the workflow exchanges a short-lived GitHub OIDC token for credentials of that
+role, and the role can only assume the CDK bootstrap roles.
+
+### Deploy
+
+Run **Actions > Deploy to AWS > Run workflow**. It builds the Lambda zip and the frontend, then `cdk deploy`
+builds the API image (on an arm64 runner, to match Graviton), pushes it to ECR, and creates or updates the stack.
+The first deploy takes about 15 to 20 minutes, mostly RDS and CloudFront. The site URL is the `SiteUrl` output
+and is in the run's summary.
+
+From a laptop instead: build `lambda` (`./gradlew lambdaZip`) and `web` (`npm run build`), then
+`cd infra && npx cdk deploy DynastyWindow`. On an x86 machine Docker needs arm64 emulation (Docker Desktop has it).
+
+To refresh the caches right away instead of waiting for 10:00 UTC:
+`aws lambda invoke --function-name <RefreshFunctionName output> out.json && cat out.json`.
+
+### Cost
+
+Approximate us-east-1 list prices for the always-on pieces, before credits:
+
+| Resource | Monthly |
+|---|---|
+| RDS PostgreSQL db.t4g.micro, single-AZ, 20 GB gp3 | ~$14 |
+| Fargate, 1 task, 0.25 vCPU / 1 GB, Graviton | ~$8.50 |
+| NAT instance (t4g.nano) and its public IPv4 address | ~$7.50 |
+| Secrets Manager (1 secret), CloudWatch logs and alarm | ~$1 |
+| HTTP API, CloudFront, S3, Lambda, EventBridge | ~$0 at portfolio traffic (per-request pricing and free allowances) |
+| **Total** | **~$31** |
+
+$200 of credits covers roughly six months. To spend less:
+
+- **Pause the API** with `-c apiDesiredCount=0` on the next deploy (saves the Fargate cost; the site shows an error
+  until you scale back to 1).
+- **Stop the database** from the RDS console when you're not demoing. AWS restarts it automatically after 7 days.
+- **Tear it all down** with `npx cdk destroy DynastyWindow`. RDS keeps a final snapshot (delete it in the console
+  if you don't want it); everything else is removed. Old API images pile up in the CDK ECR repository; `npx cdk gc`
+  cleans them up.
 
 ## Repository layout
 
@@ -101,8 +205,8 @@ cd web && npm run e2e     # Playwright smoke test (builds, then runs picker -> p
 api/         Spring Boot 4 REST API (Gradle, Flyway, springdoc-openapi)
 analytics/   FastAPI service (uv, pytest, ruff)
 web/         React + TypeScript (Vite, TanStack Query, Recharts, Vitest, Playwright, oxlint)
-infra/       AWS CDK app (phase 6)
-lambda/      Daily cache refresh job (phase 6)
+infra/       AWS CDK app in Java (VPC, RDS, Fargate, Lambda, CloudFront) with assertion tests
+lambda/      Daily cache refresh Lambda (Java 21, Gradle composite build on api/)
 .github/     CI workflow
 ```
 
@@ -150,6 +254,15 @@ _To be filled in as each phase lands._
 - **Value snapshots:** every FantasyCalc refresh appends a dated row to `value_snapshot` rather than overwriting, and old snapshots are pruned after 7 days. Rising/falling values later only need a longer retention window and a query, not a schema change.
 - **Testing against recorded responses:** `scripts/record_fixtures.py` records real Sleeper and FantasyCalc responses (with usernames, team names and IDs replaced by fake ones) into `api/src/test/resources/fixtures`. Tests replay them through WireMock, so they check the real response shapes without network access. The "Record fixtures" GitHub Actions workflow re-records them when a shape changes.
 
+- **Deployment shape (phase 6):** the API runs as one Fargate task, not on App Runner (closed to new customers in April 2026) or Lambda (a Spring Boot app that keeps the player catalog in memory suits a long-running process). Choices made for a low fixed cost, each a deliberate trade-off:
+  - *HTTP API + VPC link instead of a load balancer.* An ALB costs about $16/month before any traffic. API Gateway's HTTP API reaches the task's private IP through Cloud Map (SRV records) and a VPC link and costs per request, so the task has no public IP and the API has no idle cost. The price is a 30-second request timeout (requests take under a second) and no load-balancer health checks; ECS restarts the task when its container health check (`/actuator/health/liveness`) fails. At higher traffic or with several tasks, an ALB is the better fit.
+  - *A NAT instance instead of NAT gateways.* The task and the Lambda need outbound internet for Sleeper and FantasyCalc. A t4g.nano NAT instance costs about $7.50/month with its IP, against about $33/month for one managed NAT gateway. It's a single point of failure for outbound calls only, and the app already serves cached data with its age when an upstream can't be reached.
+  - *One small, single-AZ database.* Postgres only holds caches that can be refetched, so one day of backups and no standby are acceptable.
+  - *Same-origin frontend.* CloudFront serves the React build from a private S3 bucket (origin access control) and forwards `/api/*` and the Swagger UI to the HTTP API, so the browser calls `/api` exactly as in development: no CORS and no API URL baked into the build. A CloudFront Function rewrites client-side routes like `/leagues/123` to `index.html` (a custom 404 error page would also rewrite the API's own 404s). Fingerprinted assets are cached for a year; `index.html` is revalidated, and each deploy invalidates the CDN.
+- **No secrets in code or config:** RDS generates the database password into Secrets Manager. ECS injects it into the API container at start (`DB_USERNAME`/`DB_PASSWORD` from the secret, never in the task definition), and the Lambda reads the secret with its IAM role. GitHub Actions signs in with OIDC to a role that only this repository's `production` environment can assume. A CDK test fails if any password-like property in the template is a literal.
+- **The refresh Lambda reuses the API's code:** a Gradle composite build gives the Lambda the API's providers, stores and Flyway migrations, wired by a small Spring context without the web server (about a second to start, 21 MB zip). There is one implementation of "fetch, validate, store, prune, log" instead of two that could drift. It refreshes the player catalog, the default value formats, and any format a league loaded in the last 30 days. On the API side, `DailyDataset` checks Postgres before calling an upstream whenever its in-memory copy expires, so it picks up the Lambda's copy and page loads don't wait on Sleeper or FantasyCalc. If the Lambda fails, the API still refreshes on demand, as it does locally.
+- **Infrastructure tests:** `infra/` has JUnit tests that synthesize the stacks and assert the properties that matter (no public database, credentials only from secrets, the daily schedule and its retries, no public IP on the task, uncached API paths in CloudFront, the OIDC trust scoped to this repository), so a refactor of the CDK code can't quietly open something up. CI also runs `cdk synth` on the real build outputs.
+
 ## Known limitations
 
 - Market values lag behind news by up to a day: values refresh daily, and FantasyCalc's own values follow trades, which follow news.
@@ -164,6 +277,8 @@ _To be filled in as each phase lands._
 - The history walk reads transaction weeks 1 to 18 of each season. Sleeper's docs don't say which week offseason trades are filed under; if it turns out to be week 0, that's a one-line change in `SleeperLeagueProvider`.
 - FantasyCalc's values endpoint is unofficial and undocumented, so it could change without notice. The provider is isolated behind `ValueProvider`, and an empty or malformed response keeps the previous snapshot instead of wiping values.
 
+- The hosted API is one Fargate task: a deploy briefly runs two, but a crash means about a minute of errors while ECS replaces it. The HTTP API is public at its `execute-api` URL as well as through CloudFront; it only serves public Sleeper data and is rate-limited, but a custom domain with the default endpoint disabled would close that path.
+
 ## Roadmap
 
 **Build phases**
@@ -173,7 +288,7 @@ _To be filled in as each phase lands._
 - [x] 3. Window projector: lineup optimizer, age curves, pick valuation, labels, API endpoint
 - [x] 4. Frontend: league picker and window projector chart
 - [x] 5. Trade suggestion engine, API endpoint, and UI
-- [ ] 6. AWS deployment: Lambda refresh job, infrastructure as code, hosted API and frontend
+- [x] 6. AWS deployment: Lambda refresh job, infrastructure as code, hosted API and frontend (first deploy needs an AWS account; see [Deploying to AWS](#deploying-to-aws))
 - [ ] 7. Stretch: Monte Carlo season simulation, then a trade acceptance-likelihood model
 
 **Later ideas**

@@ -110,6 +110,28 @@ class FantasyCalcValueProviderTest {
     }
 
     @Test
+    void picksUpSnapshotStoredByTheRefreshJob() {
+        stubValues();
+        provider.values(ONE_QB_12_TEAM_STANDARD);
+
+        // The daily refresh Lambda runs its own provider against the same database.
+        clock.advance(Duration.ofHours(20));
+        ResilientHttpClient jobClient = new ResilientHttpClient("FantasyCalc", fantasyCalc.baseUrl(), TestHttp.SETTINGS, clock);
+        FantasyCalcProperties props = new FantasyCalcProperties(fantasyCalc.baseUrl(), Duration.ofHours(24),
+                Duration.ofDays(7), List.of(10, 12, 14));
+        new FantasyCalcValueProvider(jobClient, snapshots, refreshLog, JsonMapper.builder().build(), props, clock)
+                .refresh(ONE_QB_12_TEAM_STANDARD);
+
+        // When the API's in-memory copy expires, it reads the job's copy instead of calling FantasyCalc.
+        clock.advance(Duration.ofHours(5));
+        Cached<ValueSnapshot> result = provider.values(ONE_QB_12_TEAM_STANDARD);
+
+        assertThat(result.stale()).isFalse();
+        assertThat(result.asOf()).isEqualTo(Instant.parse("2026-12-15T08:00:00Z"));
+        fantasyCalc.verify(2, getRequestedFor(urlPathEqualTo(VALUES_PATH)));
+    }
+
+    @Test
     void retriesTransientFailuresWithBackoff() {
         fantasyCalc.stubFor(get(urlPathEqualTo(VALUES_PATH)).inScenario("flaky").whenScenarioStateIs(Scenario.STARTED)
                 .willReturn(aResponse().withStatus(503)).willSetStateTo("recovering"));
