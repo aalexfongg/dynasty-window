@@ -157,7 +157,8 @@ aws ssm put-parameter --region us-west-2 --name /dynasty-window/database-url --t
   --value 'postgresql://<user>:<password>@<host>/<db>?sslmode=require&channel_binding=require'
 
 cd infra && npm ci
-# Creates the CDK staging bucket and deploy roles in your account.
+# Creates the CDK staging bucket and deploy roles in your account. Bootstrap and the deploy-role stack below don't
+# need anything built; only the DynastyWindow stack does (see "Deploy").
 npx cdk bootstrap aws://<ACCOUNT_ID>/us-west-2
 # Creates the GitHub OIDC provider and a deploy role that only this repo's production environment can assume.
 # (If your account already has a GitHub OIDC provider, add -c existingGithubOidcProviderArn=<its ARN>.)
@@ -184,8 +185,16 @@ first deploy takes about 10 minutes, mostly CloudFront. Publishing the API versi
 SnapStart starts Spring Boot (and runs the Flyway migrations against Neon) to take its snapshot. The site URL is the
 `SiteUrl` output and is in the run's summary.
 
-From a laptop instead: build `lambda` (`./gradlew lambdaZip`) and `web` (`npm run build`), then
-`cd infra && npx cdk deploy DynastyWindow -c alertEmail=you@example.com`.
+From a laptop instead, from the repository root (needs Java 21 and Node.js 22):
+
+```bash
+(cd lambda && ./gradlew lambdaZip)            # lambda/build/distributions/dynasty-window-lambda.zip
+(cd web && npm ci && npm run build)           # web/dist
+cd infra && npx cdk deploy DynastyWindow -c alertEmail=you@example.com
+```
+
+Without those two builds, the CDK app prints which one is missing and leaves the `DynastyWindow` stack out, so
+`cdk deploy DynastyWindow` reports that no stack matches.
 
 To fill the caches right away instead of waiting for 10:00 UTC:
 `aws lambda invoke --function-name <RefreshFunctionName output> out.json && cat out.json`.
