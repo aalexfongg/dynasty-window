@@ -9,6 +9,13 @@ projector:
   # A rookie might start or might sit, so a pick is treated as somewhere between a starter and a bench player.
   pick-weight: 0.5
 
+  # The current season blends FantasyCalc's redraft value (what a player is worth for this season alone) with the
+  # dynasty value: 0.5 x dynasty + 0.5 x redraft, with redraft values rescaled so both sum to the same league-wide
+  # total. Dynasty values price in future years, which understates a productive 29-year-old this season and
+  # overstates a stashed rookie. Later seasons stay dynasty value x age curve. Applied to every team, so a season
+  # is always scored on one scale; contenders feel it most because they weight this season most.
+  redraft-weight: 0.5
+
   # Value level by age for each position, with 1.0 at the peak. Ages between points are interpolated,
   # ages outside the range use the nearest end. Only the ratio matters: a 26-year-old RB's value two years
   # out is today's value x level(28) / level(26). Positions without a curve (K, DEF, IDP) keep their value.

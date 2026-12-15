@@ -123,7 +123,7 @@ export interface ProblemDetail {
 
 // ---- Trade suggestions (TradeController.TradesResponse) ----
 
-export type DepthStatus = 'THIN' | 'SOLID' | 'DEEP'
+export type DepthStatus = 'THIN' | 'SOLID' | 'STRONG' | 'DEEP'
 
 /** One team's depth at a position group this season. */
 export interface PositionDepth {
@@ -139,6 +139,10 @@ export interface PositionDepth {
   backupValue: number
   needScore: number
   depthScore: number
+  /** Everyone starting at the position (FLEX included) plus half the two best startable backups. */
+  roomValue: number
+  /** Where the room ranks in the league, 1 = best. */
+  leagueRank: number
 }
 
 /** A manager's trading tendencies across every season of the league (counts and ages, never re-priced). */

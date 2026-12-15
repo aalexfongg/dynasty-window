@@ -493,16 +493,24 @@ final class TradeFinder {
     }
 
     private static String why(PositionDepth d) {
+        String room = ordinalRoom(d);
         if (d.weakestSlot() != null) {
-            return d.weakestSlot() + " below the league median";
+            return d.weakestSlot() + " below the league median, " + room;
         }
-        return "no startable backup";
+        return room;
+    }
+
+    /** "the 2nd-best WR room" / "the best WR room" / "the 10th-best RB room". */
+    private static String ordinalRoom(PositionDepth d) {
+        String rank = d.leagueRank() == 1 ? "best" : com.dynastywindow.projection.PickValuer.ordinal(d.leagueRank()) + "-best";
+        return "the " + rank + " " + d.position() + " room";
     }
 
     private static String myDepthPhrase(PositionDepth mine, List<LeagueModel.Asset> give, Position p) {
         String name = give.stream().filter(a -> p == a.position()).map(a -> a.view().name()).findFirst().orElse("a player");
         if (mine != null && mine.status() == DepthStatus.DEEP) {
-            return "you're deep there with %d startable backups, so %s is spare".formatted(mine.startableBackups(), name);
+            return "you have %s with %d startable %s, so %s is spare".formatted(ordinalRoom(mine),
+                    mine.startableBackups(), mine.startableBackups() == 1 ? "backup" : "backups", name);
         }
         return "%s is spare on your roster".formatted(name);
     }
@@ -510,7 +518,8 @@ final class TradeFinder {
     private static String theirDepthPhrase(PositionDepth theirs, List<LeagueModel.Asset> get, Position p) {
         String name = get.stream().filter(a -> p == a.position()).map(a -> a.view().name()).findFirst().orElse("a player");
         if (theirs != null && theirs.status() == DepthStatus.DEEP) {
-            return "they're deep there with %d startable backups, so they can spare %s".formatted(theirs.startableBackups(), name);
+            return "they have %s with %d startable %s, so they can spare %s".formatted(ordinalRoom(theirs),
+                    theirs.startableBackups(), theirs.startableBackups() == 1 ? "backup" : "backups", name);
         }
         return "they can spare %s".formatted(name);
     }

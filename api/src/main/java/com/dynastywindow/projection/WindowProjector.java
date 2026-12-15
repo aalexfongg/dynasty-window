@@ -33,7 +33,8 @@ import java.util.stream.IntStream;
  *
  * <p>For each team and season:
  * <ol>
- *   <li>Each rostered player's market value is adjusted by their position's {@link AgeCurve} for that season.</li>
+ *   <li>This season, each player is worth a blend of dynasty and redraft value ({@link RedraftBlend}); in later
+ *       seasons, their dynasty value adjusted by their position's {@link AgeCurve}.</li>
  *   <li>The {@link LineupOptimizer} picks the best legal starting lineup from those projected values.</li>
  *   <li>Strength = starters at full value + bench x bench weight + owned picks x pick weight. A pick counts from the
  *       season of its draft onward, because the rookie it becomes is on the roster from then on.</li>
@@ -68,6 +69,7 @@ public final class WindowProjector {
         int first = firstSeason(league);
         List<Integer> seasons = IntStream.range(0, SEASONS).mapToObj(k -> first + k).toList();
         Map<String, PlayerValue> valueById = values.byPlayerId();
+        RedraftBlend blend = new RedraftBlend(props.redraftWeight(), values.players());
         int n = teams.size();
 
         // 1. Player-only lineups for every team and season.
@@ -75,7 +77,7 @@ public final class WindowProjector {
         for (Team team : teams) {
             List<SeasonLineup> perSeason = new ArrayList<>();
             for (int k = 0; k < SEASONS; k++) {
-                perSeason.add(lineup(league, team, k, catalog, valueById, today));
+                perSeason.add(lineup(league, team, k, catalog, valueById, blend, today));
             }
             lineups.put(team.rosterId(), perSeason);
         }
@@ -129,14 +131,18 @@ public final class WindowProjector {
                 List<ValuedPick> counted = countedPicks(owned, seasons.get(k));
                 int rank = rankBySeason.get(k).get(id);
                 ranks.add(rank);
+                // Rounded parts, and strength as their sum, so the displayed numbers always add up.
+                int starterValue = (int) Math.round(lineup.starterValue());
+                int benchValue = (int) Math.round(lineup.benchValue() * props.benchWeight());
+                int pickValue = (int) Math.round(counted.stream().mapToInt(ValuedPick::value).sum() * props.pickWeight());
                 seasonProjections.add(new SeasonProjection(
                         seasons.get(k), k,
-                        (int) Math.round(strengthBySeason.get(k).get(id)),
+                        starterValue + benchValue + pickValue,
                         rank,
                         labeler.tier(rank, n),
-                        (int) Math.round(lineup.starterValue()),
-                        (int) Math.round(lineup.benchValue() * props.benchWeight()),
-                        (int) Math.round(counted.stream().mapToInt(ValuedPick::value).sum() * props.pickWeight()),
+                        starterValue,
+                        benchValue,
+                        pickValue,
                         roundAge(lineup.averageStarterAge()),
                         lineup.starters(),
                         lineup.bench(),
@@ -152,7 +158,7 @@ public final class WindowProjector {
     }
 
     private SeasonLineup lineup(League league, Team team, int yearsAhead, PlayerCatalog catalog,
-            Map<String, PlayerValue> valueById, LocalDate today) {
+            Map<String, PlayerValue> valueById, RedraftBlend blend, LocalDate today) {
         Map<String, ProjectedPlayer> byId = new HashMap<>();
         List<LineupOptimizer.Candidate> candidates = new ArrayList<>();
         for (String playerId : team.playerIds()) {
@@ -162,7 +168,10 @@ public final class WindowProjector {
             String name = player != null ? player.fullName() : value != null ? value.name() : playerId;
             Double ageNow = player != null ? player.ageOn(today) : null;
             int market = value != null ? value.value() : 0;
-            double projected = market * curves.getOrDefault(position, AgeCurve.FLAT).multiplier(ageNow, yearsAhead);
+            // This season blends in redraft value; later seasons are dynasty value carried forward by the age curve.
+            double projected = yearsAhead == 0
+                    ? blend.currentSeason(value)
+                    : market * curves.getOrDefault(position, AgeCurve.FLAT).multiplier(ageNow, yearsAhead);
             Double ageThen = ageNow == null ? null : roundAge(ageNow + yearsAhead);
             byId.put(playerId, new ProjectedPlayer(playerId, name, position, player != null ? player.team() : null,
                     ageThen, market, (int) Math.round(projected)));

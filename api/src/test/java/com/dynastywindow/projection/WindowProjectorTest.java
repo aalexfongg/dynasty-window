@@ -46,7 +46,7 @@ class WindowProjectorTest {
     private static final List<RosterSlot> SLOTS = List.of(RosterSlot.QB, RosterSlot.RB, RosterSlot.WR, RosterSlot.FLEX,
             RosterSlot.BENCH, RosterSlot.BENCH);
 
-    private static final ProjectorProperties PROPS = new ProjectorProperties(0.2, 0.5,
+    private static final ProjectorProperties PROPS = new ProjectorProperties(0.2, 0.5, 0.0,
             Map.of(Position.RB, Map.of(26.0, 1.0, 27.0, 0.6, 28.0, 0.3)),
             new ProjectorProperties.Labels(0.25, 0.5, 0.75, 0.5));
 

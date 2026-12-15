@@ -44,10 +44,10 @@ describe('ProjectorPage', () => {
     expect(rows[0]).toHaveTextContent('You')
     expect(rows[1]).toHaveTextContent('Team 14')
     expect(rows[1]).toHaveTextContent('Contender')
-    // Rank deltas: Team 11 drops from 6th to 9th in 2027.
+    // Rank deltas: Team 11 drops from 5th to 9th in 2027.
     const team11 = rows.find((r) => r.textContent?.includes('Team 11'))!
     expect(within(team11).getByText('Fringe (trending down)')).toBeInTheDocument()
-    expect(team11).toHaveTextContent('9th▼3 spots down')
+    expect(team11).toHaveTextContent('9th▼4 spots down')
   })
 
   it('sorts the table by a column header', async () => {
