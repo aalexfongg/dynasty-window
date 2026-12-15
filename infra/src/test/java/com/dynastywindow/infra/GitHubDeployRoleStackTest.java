@@ -20,8 +20,10 @@ class GitHubDeployRoleStackTest {
                         "Action", "sts:AssumeRoleWithWebIdentity",
                         "Condition", Map.of("StringEquals", Map.of(
                                 "token.actions.githubusercontent.com:aud", "sts.amazonaws.com",
-                                "token.actions.githubusercontent.com:sub",
-                                "repo:aalexfongg/dynasty-window:environment:production"))))))))));
+                                "token.actions.githubusercontent.com:sub", List.of(
+                                        "repo:aalexfongg/dynasty-window:environment:production",
+                                        // Immutable-ID subject, the default for repositories created after July 15, 2026.
+                                        "repo:aalexfongg@141688105/dynasty-window@1495929255:environment:production")))))))))));
     }
 
     @Test

@@ -45,8 +45,7 @@ public class GitHubDeployRoleStack extends Stack {
                 .assumedBy(new WebIdentityPrincipal(provider.getOidcProviderArn(), Map.of(
                         "StringEquals", Map.of(
                                 "token.actions.githubusercontent.com:aud", "sts.amazonaws.com",
-                                "token.actions.githubusercontent.com:sub",
-                                "repo:" + settings.githubRepo() + ":environment:" + ENVIRONMENT))))
+                                "token.actions.githubusercontent.com:sub", settings.githubSubjects(ENVIRONMENT)))))
                 .build();
         role.addToPolicy(PolicyStatement.Builder.create()
                 .effect(Effect.ALLOW)

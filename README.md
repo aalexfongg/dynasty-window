@@ -175,7 +175,10 @@ yourself as a required reviewer) and add these environment variables:
 | `ALERT_EMAIL` | Where the $5 budget alert and refresh failures are emailed (confirm the SNS subscription email AWS sends) |
 
 No AWS keys are stored in GitHub: the workflow exchanges a short-lived GitHub OIDC token for credentials of that
-role, and the role can only assume the CDK bootstrap roles. No database password is stored anywhere but Parameter
+role, and the role can only assume the CDK bootstrap roles. The role trusts both forms of GitHub's subject claim: the classic
+`repo:owner/name:environment:production`, and the immutable-ID form (`repo:owner@<ownerId>/name@<repoId>:...`) that
+GitHub sends by default for repositories created after July 15, 2026. For a fork, set `githubRepo` and `githubRepoIds`
+(from `gh api repos/<owner>/<name> --jq '"\(.owner.id)/\(.id)"'`) in `infra/cdk.json`. No database password is stored anywhere but Parameter
 Store.
 
 ### Deploy
