@@ -31,12 +31,12 @@ export const ASSISTANT_ANSWER = [
   {
     type: 'text',
     text:
-      "**Team 10** is the best fit. They're contending and thin at RB2, and Stevenson (28) helps them win now " +
-      "while you're retooling.\n\n" +
-      '- **Team 10:** Stevenson + Woody Marks for their 2028 1st and 2027 2nd (Late). Your window-weighted strength ' +
-      'rises 1.2%, theirs 0.8%, and the values are within 3%.\n' +
-      "- **Team 7:** Stevenson for Michael Mayer and Wan'Dale Robinson. A smaller gain for you (0.5%), but they gain " +
-      '2.7%, so they are likely to say yes.\n\n' +
+      "**Team 10** is the best fit. They're contending with the 10th-best RB room, and Stevenson (28) is spare " +
+      "on your roster while you're retooling.\n\n" +
+      '- **Team 10:** Stevenson + A.J. Brown for their 2027 1st (Late) and 2027 2nd (Late). Your window-weighted ' +
+      'strength rises 2.0%, theirs 1.0%.\n' +
+      '- **Team 8:** Stevenson + Woody Marks for Xavier Worthy and their 2027 1st (Late). It also helps your thin WR2 ' +
+      'spot: you gain 0.6%, they gain 0.9%.\n\n' +
       'Values can lag the news, so check his status before you send an offer.',
   },
   { type: 'done', model: 'claude-opus-5-5', costUsd: 0.0284, usage: {}, toolCalls: [] },

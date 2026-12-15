@@ -42,7 +42,7 @@ def test_runs_parallel_tools_then_answers():
     assert [m["role"] for m in second] == ["user", "assistant", "user"]
     results = second[2]["content"]
     assert [r["tool_use_id"] for r in results] == ["t1", "t2"]
-    assert '"matching":13' in results[1]["content"]
+    assert '"matching":0' not in results[1]["content"]
 
     done = events[-1]
     assert done["usage"]["modelCalls"] == 2

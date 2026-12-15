@@ -302,6 +302,7 @@ def team_details(
                 "weakestSlot": d.get("weakestSlot"),
                 "starterValue": d.get("starterValue"),
                 "leagueMedian": d.get("medianStarterValue"),
+                "leagueRank": d.get("leagueRank"),
                 "startableBackups": d.get("startableBackups"),
             }
             for d in outlook.get("depth", [])

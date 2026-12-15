@@ -6,6 +6,14 @@ from app.assistant.league_api import LeagueApiError
 from app.assistant.tools import TOOLS, TradeIdeasInput, run_tool, trade_ideas
 
 league = FixtureLeague()
+# Expectations come from the recorded responses, so re-recording fixtures doesn't break them.
+PROJECTION = asyncio.run(league.projection(league.league_id))
+TRADES = asyncio.run(league.trades(league.league_id, 1))
+SUGGESTIONS = TRADES["suggestions"]
+
+
+def suggestions_with(name):
+    return [s for s in SUGGESTIONS if name in [a["name"] for a in s["give"] + s["get"]]]
 
 
 def call(name, you=1, **args):
@@ -28,8 +36,9 @@ def test_league_overview_lists_every_team_and_marks_yours():
     assert len(result["teams"]) == 12
     mine = [t for t in result["teams"] if t.get("you")]
     assert [t["team"] for t in mine] == ["Team 1"]
-    assert mine[0]["window"] == "Retool"
-    assert mine[0]["rank"] == [9, 10, 9]
+    team1 = next(t for t in PROJECTION["teams"] if t["rosterId"] == 1)
+    assert mine[0]["window"] == team1["window"]["label"]
+    assert mine[0]["rank"] == [s["rank"] for s in team1["seasons"]]
     assert result["seasons"] == [2026, 2027, 2028]
 
 
@@ -51,7 +60,10 @@ def test_team_details_defaults_to_your_team_with_depth():
     }
     assert all(s.get("position") not in ("K", "DEF") for s in result["starters"])
     depth = {d["position"]: d for d in result["depth"]}
-    assert depth["RB"]["status"] == "THIN" and depth["RB"]["weakestSlot"] == "RB2"
+    mine = next(t for t in TRADES["teams"] if t["rosterId"] == 1)
+    for d in mine["depth"]:
+        assert depth[d["position"]]["status"] == d["status"]
+        assert depth[d["position"]]["weakestSlot"] == d["weakestSlot"]
     assert len(result["bench"]) <= 10
 
 
@@ -71,7 +83,16 @@ def test_find_players_by_full_name_partial_name_and_typo():
     _, result = call("find_players", query="Garrett Wilson")
     top = result["matches"][0]
     assert top["name"] == "Garrett Wilson" and top["team"] == "Team 14"
-    assert top["startsThisSeason"] is None, "he's on Team 14's bench"
+    owner = next(t for t in PROJECTION["teams"] if t["teamName"] == "Team 14")
+    slot = next(
+        (
+            sp["slot"]
+            for sp in owner["seasons"][0]["starters"]
+            if (sp["player"] or {}).get("name") == "Garrett Wilson"
+        ),
+        None,
+    )
+    assert top["startsThisSeason"] == slot
     assert len(top["projectedValue"]) == 3
 
     _, result = call("find_players", query="mcbride")
@@ -90,27 +111,36 @@ def test_find_players_without_a_match_says_so():
 
 def test_trade_ideas_filters_by_player_partner_and_position():
     _, everything = call("trade_ideas", limit=8)
-    assert everything["totalSuggestions"] == 32 and len(everything["trades"]) == 8
+    assert everything["totalSuggestions"] == len(SUGGESTIONS)
+    assert len(everything["trades"]) == min(8, len(SUGGESTIONS))
+    assert [t["id"] for t in everything["trades"]] == [s["id"] for s in SUGGESTIONS[:8]], (
+        "best first"
+    )
 
     _, by_player = call("trade_ideas", player="rhamondre", limit=8)
-    assert by_player["matching"] == 13
+    assert by_player["matching"] == len(suggestions_with("Rhamondre Stevenson")) > 0
     for t in by_player["trades"]:
         names = [a.get("name") for a in t["youGive"] + t["youGet"]]
         assert "Rhamondre Stevenson" in names
 
     _, by_partner = call("trade_ideas", partner_roster_id=7)
-    assert by_partner["matching"] == 5
+    assert by_partner["matching"] == sum(s["partnerRosterId"] == 7 for s in SUGGESTIONS) > 0
     assert {t["partner"]["team"] for t in by_partner["trades"]} == {"Team 10"}
 
     _, by_position = call("trade_ideas", position="WR")
-    assert by_position["matching"] > 0
+    assert by_position["matching"] == sum("WR" in s["positions"] for s in SUGGESTIONS) > 0
 
 
 def test_trade_ideas_are_compact_and_keep_the_reasons():
     _, result = call("trade_ideas", limit=1)
     t = result["trades"][0]
-    assert t["reasons"] and t["partner"]["team"]
-    assert t["youGet"][0] == {"pick": "2028 1st", "value": 2290}
+    best = SUGGESTIONS[0]
+    assert t["reasons"] == best["reasons"] and t["partner"]["team"] == best["partnerTeamName"]
+    first = best["get"][0]
+    if first["kind"] == "PICK":
+        assert t["youGet"][0] == {"pick": first["name"], "value": first["marketValue"]}
+    else:
+        assert t["youGet"][0]["name"] == first["name"]
     assert set(t) >= {"yourStrengthChangePct", "theirStrengthChangePct", "fairnessRatio"}
 
 

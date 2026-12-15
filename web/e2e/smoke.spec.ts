@@ -76,7 +76,7 @@ test('asks the trade assistant about a player', async ({ page }) => {
   await chat.getByLabel('Ask the assistant').fill('Who should I trade Rhamondre Stevenson to?')
   await chat.getByRole('button', { name: 'Ask', exact: true }).click()
   await expect(chat.getByText('Searched trade ideas')).toBeVisible()
-  await expect(chat.locator('.chat-text li', { hasText: 'Team 7:' })).toBeVisible()
+  await expect(chat.locator('.chat-text li', { hasText: 'Team 8:' })).toBeVisible()
   await expect(chat.getByText(/Cost of this answer/)).toBeVisible()
   // The input stays on screen on phones too.
   await expect(chat.getByLabel('Ask the assistant')).toBeInViewport()
