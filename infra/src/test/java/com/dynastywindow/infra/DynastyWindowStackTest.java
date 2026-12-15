@@ -167,6 +167,12 @@ class DynastyWindowStackTest {
         }
     }
 
+    @Test
+    void deploysToOregonByDefault() {
+        DeploySettings defaults = DeploySettings.fromContext(StackFixture.newApp().getNode(), tmp);
+        assertThat(defaults.region()).isEqualTo("us-west-2");
+    }
+
     @Nested
     class Budget {
 

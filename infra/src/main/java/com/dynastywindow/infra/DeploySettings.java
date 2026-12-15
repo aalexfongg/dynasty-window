@@ -7,6 +7,8 @@ import software.constructs.Node;
  * Everything that varies between deployments, read from CDK context ({@code cdk.json} or {@code -c key=value}).
  * Nothing here is secret: the database connection string lives in SSM Parameter Store and is only referenced by name.
  *
+ * @param region where everything deploys (us-west-2, Oregon, by default: closest to the users and the Neon database).
+ *     A future custom domain's ACM certificate is the exception: CloudFront requires it in us-east-1.
  * @param databaseUrlParameter name of the SecureString parameter holding the Postgres connection string
  * @param alertEmail where budget and refresh-failure alerts are emailed; blank for none
  * @param monthlyBudgetUsd the AWS Budget's monthly limit in US dollars
@@ -16,6 +18,7 @@ import software.constructs.Node;
  * @param webDist the frontend's production build
  */
 public record DeploySettings(
+        String region,
         String databaseUrlParameter,
         String alertEmail,
         int monthlyBudgetUsd,
@@ -26,6 +29,7 @@ public record DeploySettings(
 
     public static DeploySettings fromContext(Node node, Path repoRoot) {
         return new DeploySettings(
+                string(node, "region", "us-west-2"),
                 string(node, "databaseUrlParameter", "/dynasty-window/database-url"),
                 string(node, "alertEmail", ""),
                 Integer.parseInt(string(node, "monthlyBudgetUsd", "5")),

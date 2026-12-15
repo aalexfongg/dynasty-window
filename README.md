@@ -126,9 +126,9 @@ flowchart LR
 
 ### What you need
 
-1. **An AWS account** and a region (the steps assume `us-east-1`).
+1. **An AWS account.** Everything deploys to `us-west-2` (Oregon), the closest AWS region to California, set by `region` in `infra/cdk.json`. CloudFront serves the frontend from edge locations near each user either way.
 2. **A Neon project** on the free plan at [neon.com](https://neon.com), in the same region as your AWS resources
-   (AWS US East 1). Copy its connection string from the dashboard (Connect > Connection string). Use the direct
+   (AWS US West 2, Oregon), so the API and the database sit next to each other. Copy its connection string from the dashboard (Connect > Connection string). Use the direct
    one, not the `-pooler` one, because Flyway's migration lock needs a session connection.
 3. **AWS CLI access as an administrator, once**, for the setup below (IAM Identity Center or a temporary admin user;
    delete any access keys afterwards).
@@ -138,12 +138,12 @@ flowchart LR
 
 ```bash
 # Store the Neon connection string as a SecureString (free standard tier). Paste it exactly as Neon shows it.
-aws ssm put-parameter --region us-east-1 --name /dynasty-window/database-url --type SecureString \
+aws ssm put-parameter --region us-west-2 --name /dynasty-window/database-url --type SecureString \
   --value 'postgresql://<user>:<password>@<host>/<db>?sslmode=require&channel_binding=require'
 
 cd infra && npm ci
 # Creates the CDK staging bucket and deploy roles in your account.
-npx cdk bootstrap aws://<ACCOUNT_ID>/us-east-1
+npx cdk bootstrap aws://<ACCOUNT_ID>/us-west-2
 # Creates the GitHub OIDC provider and a deploy role that only this repo's production environment can assume.
 # (If your account already has a GitHub OIDC provider, add -c existingGithubOidcProviderArn=<its ARN>.)
 npx cdk deploy DynastyWindow-GitHubDeployRole
@@ -155,7 +155,7 @@ yourself as a required reviewer) and add these environment variables:
 | Variable | Value |
 |---|---|
 | `AWS_DEPLOY_ROLE_ARN` | The `DeployRoleArn` output of the stack above |
-| `AWS_REGION` | `us-east-1` (or your region) |
+| `AWS_REGION` | `us-west-2` (must match `region` in `infra/cdk.json`) |
 | `ALERT_EMAIL` | Where the $5 budget alert and refresh failures are emailed (confirm the SNS subscription email AWS sends) |
 
 No AWS keys are stored in GitHub: the workflow exchanges a short-lived GitHub OIDC token for credentials of that
@@ -189,7 +189,7 @@ For one league's worth of users (a few thousand requests a month):
 
 A $5 monthly budget (`monthlyBudgetUsd` in `cdk.json`) emails `ALERT_EMAIL` when actual spend passes $4 or the
 forecast passes $5. An optional custom domain adds about $12 a year for the name plus $0.50 a month for a Route 53
-hosted zone; without one, the app is at its free `*.cloudfront.net` address. `npx cdk destroy DynastyWindow`
+hosted zone; without one, the app is at its free `*.cloudfront.net` address. CloudFront only accepts certificates from `us-east-1`, so a custom domain's ACM certificate would be the one resource created there (a small separate stack), while everything else stays in `us-west-2`. `npx cdk destroy DynastyWindow`
 removes everything except the Parameter Store entry and the Neon project.
 
 ## Repository layout

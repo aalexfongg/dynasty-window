@@ -6,6 +6,7 @@
     ]
   },
   "context": {
+    "region": "us-west-2",
     "databaseUrlParameter": "/dynasty-window/database-url",
     "alertEmail": "",
     "monthlyBudgetUsd": "5",

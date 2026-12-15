@@ -6,8 +6,8 @@ import software.amazon.awscdk.Environment;
 import software.amazon.awscdk.StackProps;
 
 /**
- * CDK entry point. Account and region come from the AWS credentials in use (or {@code CDK_DEFAULT_ACCOUNT} and
- * {@code CDK_DEFAULT_REGION}); nothing account-specific is committed.
+ * CDK entry point. The account comes from the AWS credentials in use ({@code CDK_DEFAULT_ACCOUNT}), so nothing
+ * account-specific is committed; the region is the {@code region} context value (us-west-2 by default).
  */
 public final class DynastyWindowApp {
 
@@ -21,7 +21,7 @@ public final class DynastyWindowApp {
         StackProps props = StackProps.builder()
                 .env(Environment.builder()
                         .account(System.getenv("CDK_DEFAULT_ACCOUNT"))
-                        .region(System.getenv("CDK_DEFAULT_REGION"))
+                        .region(settings.region())
                         .build())
                 .description("Dynasty Window: dynasty fantasy football window projector and trade finder")
                 .build();

@@ -20,7 +20,7 @@ final class StackFixture {
             Path zip = Files.writeString(tmp.resolve("dynasty-window-lambda.zip"), "placeholder");
             Path dist = Files.createDirectories(tmp.resolve("dist"));
             Files.writeString(dist.resolve("index.html"), "<!doctype html>");
-            return new DeploySettings("/dynasty-window/database-url", alertEmail, 5, "aalexfongg/dynasty-window",
+            return new DeploySettings("us-west-2", "/dynasty-window/database-url", alertEmail, 5, "aalexfongg/dynasty-window",
                     existingOidcArn, zip, dist);
         } catch (IOException e) {
             throw new UncheckedIOException(e);

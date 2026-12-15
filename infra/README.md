@@ -21,5 +21,5 @@ npx cdk diff DynastyWindow     # against a deployed account
 ```
 
 Settings live in `cdk.json` under `context` and can be overridden per command with `-c key=value`:
-`databaseUrlParameter`, `alertEmail`, `monthlyBudgetUsd`, `githubRepo`, and `existingGithubOidcProviderArn` (if
+`region` (default `us-west-2`), `databaseUrlParameter`, `alertEmail`, `monthlyBudgetUsd`, `githubRepo`, and `existingGithubOidcProviderArn` (if
 the account already has a GitHub OIDC provider).

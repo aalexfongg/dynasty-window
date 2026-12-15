@@ -31,7 +31,7 @@ import software.constructs.Construct;
  * Sleeper player catalog and FantasyCalc values into Postgres, plus an alarm when a run fails. It ships in the same
  * zip as the API (a different handler), so both always run the same provider and schema code.
  *
- * <p>It runs at 10:00 UTC (5 or 6 AM US Eastern), after FantasyCalc's overnight update and before most people open
+ * <p>It runs at 10:00 UTC (2 or 3 AM Pacific), after FantasyCalc's overnight update and before most people open
  * the app. EventBridge retries a failed run twice within two hours.
  */
 public class RefreshJob extends Construct {

@@ -7,7 +7,7 @@ Packages the app for AWS Lambda: one zip (`build/distributions/dynasty-window-la
   turns Lambda Function URL events into servlet requests. Tomcat is excluded. Spring starts during Lambda's init
   phase, so SnapStart snapshots a started app; `org.crac` on the classpath makes Spring close and reopen the
   Hikari pool around the snapshot.
-- **`com.dynastywindow.refresh.RefreshHandler`**: the daily cache refresh, invoked by EventBridge at 10:00 UTC. It
+- **`com.dynastywindow.refresh.RefreshHandler`**: the daily cache refresh, invoked by EventBridge at 10:00 UTC (2 or 3 AM Pacific). It
   refreshes Sleeper's player catalog and FantasyCalc's dynasty values (the default formats, plus every format a
   league loaded in the last 30 days) and records each result in `data_refresh`. It runs the API's own providers,
   JDBC stores and Flyway migrations in a small Spring context without the web server.
