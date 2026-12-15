@@ -104,7 +104,7 @@ class TradeFinderTest {
         assertThat(best.give()).extracting(TradeAsset::position).allMatch(p -> p == Position.RB || p == Position.WR);
         assertThat(best.mine().changePct()).isPositive();
         assertThat(best.partner().changePct()).isPositive();
-        assertThat(best.reasons()).anyMatch(r -> r.startsWith("You're thin at QB (QB below the league median)"));
+        assertThat(best.reasons()).anyMatch(r -> r.startsWith("You're thin at QB (QB below the league median, the 4th-best QB room)"));
         assertThat(best.reasons()).anyMatch(r -> r.startsWith("They're rebuilding and thin at"));
     }
 

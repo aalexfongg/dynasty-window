@@ -47,7 +47,7 @@ public final class PickValuer {
         };
     }
 
-    static String ordinal(int n) {
+    public static String ordinal(int n) {
         int mod100 = n % 100;
         String suffix = (mod100 >= 11 && mod100 <= 13) ? "th" : switch (n % 10) {
             case 1 -> "st";

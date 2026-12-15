@@ -47,7 +47,7 @@ public final class TradeFixtureLeague {
     static final List<RosterSlot> SLOTS = List.of(RosterSlot.QB, RosterSlot.RB, RosterSlot.RB, RosterSlot.WR,
             RosterSlot.WR, RosterSlot.FLEX, RosterSlot.BENCH, RosterSlot.BENCH, RosterSlot.BENCH, RosterSlot.BENCH,
             RosterSlot.BENCH, RosterSlot.BENCH);
-    static final ProjectorProperties PROJECTOR = new ProjectorProperties(0.2, 0.5, Map.of(),
+    static final ProjectorProperties PROJECTOR = new ProjectorProperties(0.2, 0.5, 0.0, Map.of(),
             new ProjectorProperties.Labels(0.25, 0.5, 0.75, 0.5));
 
     private final Map<String, Player> players = new HashMap<>();

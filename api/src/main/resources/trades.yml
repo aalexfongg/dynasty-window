@@ -12,15 +12,22 @@ trades:
     retool:    [0.25, 0.40, 0.35]
     rebuild:   [0.10, 0.35, 0.55]
 
-  # Positional depth. A player is "startable" when their value this season is at least startable-fraction of the
-  # league median for the last dedicated starter at their position (e.g. the median RB2 in a 2-RB league).
+  # Positional strength and depth, for QB, RB, WR and TE. A team's "room" at a position is everyone who starts there
+  # this season (FLEX and superflex included) plus backup-weight x its two best startable backups, and rooms are
+  # ranked across the league. A player is "startable" when worth at least startable-fraction of the league median
+  # for the last dedicated starter at their position (e.g. the median RB2 in a 2-RB league).
+  #   THIN:   dedicated starters short of the league medians by at least need-shortfall, and the room ranks outside
+  #           the top thin-bottom of the league. A top room is never thin, whatever its bench looks like.
+  #   DEEP:   at least deep-backups startable backups, or a top strong-top room with at least one. Deep teams sell.
+  #   STRONG: a top strong-top room without spare depth.
+  #   SOLID:  everything else.
   depth:
     startable-fraction: 0.6
-    # A position is a need when the team's dedicated starters fall short of the league medians by at least this
-    # fraction of the medians' total.
     need-shortfall: 0.10
-    # A team with at least this many startable backups at a position is deep there and can sell.
     deep-backups: 2
+    strong-top: 0.34      # 4 of 12 teams
+    thin-bottom: 0.5      # only the bottom half can be thin
+    backup-weight: 0.5
     # A trade may not leave a team with fewer startable backups than this at a position (or fewer than it had).
     min-backups-kept: 1
 

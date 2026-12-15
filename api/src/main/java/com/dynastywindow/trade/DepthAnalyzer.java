@@ -13,25 +13,30 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Positional depth for every team this season: where a team is thin (a buyer) and where it is deep (a seller).
+ * Positional strength and depth for every team this season: where a team is thin (a buyer), strong, or deep (a
+ * seller).
  *
  * <p>For each position group with dedicated starting slots (QB, RB, WR, TE; superflex counts as a second QB slot):
  * <ul>
- *   <li><b>Starters vs the league.</b> A team's best player at the position is compared with the league median best
- *       player, its second best with the median second best, and so on for each dedicated slot. The total shortfall
+ *   <li><b>Room rank.</b> Everyone who starts at the position in the optimal lineup (FLEX included) plus
+ *       {@code backup-weight} x the two best startable backups, ranked across the league. This is the headline:
+ *       a top-third room is never thin.</li>
+ *   <li><b>Starters vs the league.</b> A team's best player at the position against the league median best player,
+ *       its second best against the median second best, and so on for each dedicated slot. The total shortfall
  *       over the medians' total is the need. "RB2" is reported when the second slot is furthest below.</li>
- *   <li><b>Startable backups.</b> Players outside the optimal lineup whose value is at least
- *       {@code startable-fraction} of the median last dedicated starter (the median RB2 in a 2-RB league). A FLEX
- *       starter is in the lineup, so isn't a backup.</li>
+ *   <li><b>Startable backups.</b> Bench players worth at least {@code startable-fraction} of the median last
+ *       dedicated starter (the median RB2 in a 2-RB league).</li>
  * </ul>
- * THIN means starters below the medians by at least {@code need-shortfall}, or no startable backup at all. DEEP means
- * at least {@code deep-backups} startable backups and no shortfall need.
+ * THIN needs a starter shortfall of at least {@code need-shortfall} and a bottom-half room. DEEP is at least
+ * {@code deep-backups} startable backups, or a top-third room with one. STRONG is a top-third room with nothing to
+ * spare. Lacking a backup alone no longer makes a group thin: that used to label a team with three elite starting
+ * WRs and an empty bench "thin at WR".
  */
 final class DepthAnalyzer {
 
     static final List<Position> GROUPS = List.of(Position.QB, Position.RB, Position.WR, Position.TE);
-    /** Need added for having no startable backup: a real gap, but smaller than a weak starter. */
-    static final double NO_BACKUP_NEED = 0.10;
+    /** Need added for a bottom-half room with no startable backup: a real gap, but smaller than a weak starter. */
+    static final double NO_BACKUP_NEED = 0.05;
 
     private final TradeProperties.Depth props;
     private final LeagueModel model;
@@ -60,9 +65,7 @@ final class DepthAnalyzer {
             medians.put(p, med);
             startableBar.put(p, props.startableFraction() * med[slots - 1]);
         }
-        for (LeagueModel.TeamModel team : model.teams()) {
-            byTeam.put(team.rosterId(), analyze(team));
-        }
+        byTeam.putAll(analyzeAll());
     }
 
     Map<Position, PositionDepth> depth(int rosterId) {
@@ -115,46 +118,96 @@ final class DepthAnalyzer {
         return total;
     }
 
-    private Map<Position, PositionDepth> analyze(LeagueModel.TeamModel team) {
-        Map<Position, PositionDepth> result = new EnumMap<>(Position.class);
-        List<LineupOptimizer.Candidate> bench = team.current().benchNow();
-        for (Map.Entry<Position, Integer> e : dedicated.entrySet()) {
-            Position p = e.getKey();
-            int slots = e.getValue();
-            int[] med = medians.get(p);
-            int starterValue = 0;
-            int medianTotal = 0;
-            int shortfall = 0;
-            int worstGap = 0;
-            String weakest = null;
-            for (int r = 0; r < slots; r++) {
-                int v = nthBest(team.players(), p, r);
-                starterValue += v;
-                medianTotal += med[r];
-                int gap = med[r] - v;
-                if (gap > 0) {
-                    shortfall += gap;
-                    if (gap > worstGap) {
-                        worstGap = gap;
-                        weakest = slots == 1 ? p.name() : p.name() + (r + 1);
-                    }
-                }
+    /** First pass: everything that doesn't depend on other teams' rooms. */
+    private record Raw(Position position, int slots, int starterValue, int medianTotal, int shortfall, String weakest,
+            List<LineupOptimizer.Candidate> backups, int roomValue) {}
+
+    private Map<Integer, Map<Position, PositionDepth>> analyzeAll() {
+        Map<Integer, Map<Position, Raw>> raw = new HashMap<>();
+        for (LeagueModel.TeamModel team : model.teams()) {
+            Map<Position, Raw> perPosition = new EnumMap<>(Position.class);
+            for (Map.Entry<Position, Integer> e : dedicated.entrySet()) {
+                perPosition.put(e.getKey(), raw(team, e.getKey(), e.getValue()));
             }
-            double bar = startableBar.get(p);
-            List<LineupOptimizer.Candidate> backups = bench.stream()
-                    .filter(c -> c.position() == p && c.value() >= bar && c.value() > 0).toList();
-            int backupValue = (int) Math.round(backups.stream().mapToDouble(LineupOptimizer.Candidate::value).sum());
-            double shortfallRatio = medianTotal == 0 ? 0 : shortfall / (double) medianTotal;
-            boolean starterNeed = shortfallRatio >= props.needShortfall();
-            double need = (starterNeed ? shortfallRatio : 0) + (backups.isEmpty() ? NO_BACKUP_NEED : 0);
-            double avgMedian = medianTotal / (double) slots;
-            double depthScore = avgMedian == 0 ? 0 : backupValue / avgMedian;
-            DepthStatus status = starterNeed || backups.isEmpty() ? DepthStatus.THIN
-                    : backups.size() >= props.deepBackups() ? DepthStatus.DEEP : DepthStatus.SOLID;
-            result.put(p, new PositionDepth(p, status, slots, starterValue, medianTotal, shortfall,
-                    starterNeed ? weakest : null, backups.size(), backupValue, round2(need), round2(depthScore)));
+            raw.put(team.rosterId(), perPosition);
+        }
+        int teams = raw.size();
+        int strongCutoff = Math.max(1, (int) Math.round(props.strongTop() * teams));
+        int thinCutoff = (int) Math.round(props.thinBottom() * teams);
+        Map<Integer, Map<Position, PositionDepth>> result = new HashMap<>();
+        raw.keySet().forEach(id -> result.put(id, new EnumMap<>(Position.class)));
+        for (Position p : dedicated.keySet()) {
+            // Rank rooms, best first; ties broken by roster ID so results are stable.
+            List<Integer> order = raw.keySet().stream()
+                    .sorted(java.util.Comparator.comparingInt((Integer id) -> -raw.get(id).get(p).roomValue())
+                            .thenComparingInt(id -> id))
+                    .toList();
+            for (int i = 0; i < order.size(); i++) {
+                int rosterId = order.get(i);
+                int rank = i + 1;
+                result.get(rosterId).put(p, classify(raw.get(rosterId).get(p), rank, strongCutoff, thinCutoff));
+            }
         }
         return result;
+    }
+
+    private Raw raw(LeagueModel.TeamModel team, Position p, int slots) {
+        int[] med = medians.get(p);
+        int starterValue = 0;
+        int medianTotal = 0;
+        int shortfall = 0;
+        int worstGap = 0;
+        String weakest = null;
+        for (int r = 0; r < slots; r++) {
+            int v = nthBest(team.players(), p, r);
+            starterValue += v;
+            medianTotal += med[r];
+            int gap = med[r] - v;
+            if (gap > 0) {
+                shortfall += gap;
+                if (gap > worstGap) {
+                    worstGap = gap;
+                    weakest = slots == 1 ? p.name() : p.name() + (r + 1);
+                }
+            }
+        }
+        double bar = startableBar.get(p);
+        List<LineupOptimizer.Candidate> backups = team.current().benchNow().stream()
+                .filter(c -> c.position() == p && c.value() >= bar && c.value() > 0)
+                .sorted(java.util.Comparator.comparingDouble(LineupOptimizer.Candidate::value).reversed())
+                .toList();
+        // The room: everyone starting at the position (FLEX and superflex included), plus part of the best backups.
+        double starting = team.current().startersNow().stream().filter(c -> c.position() == p)
+                .mapToDouble(LineupOptimizer.Candidate::value).sum();
+        double cover = backups.stream().limit(2).mapToDouble(LineupOptimizer.Candidate::value).sum();
+        int roomValue = (int) Math.round(starting + props.backupWeight() * cover);
+        return new Raw(p, slots, starterValue, medianTotal, shortfall, weakest, backups, roomValue);
+    }
+
+    private PositionDepth classify(Raw r, int rank, int strongCutoff, int thinCutoff) {
+        int backupValue = (int) Math.round(r.backups().stream().mapToDouble(LineupOptimizer.Candidate::value).sum());
+        double shortfallRatio = r.medianTotal() == 0 ? 0 : r.shortfall() / (double) r.medianTotal();
+        boolean bottom = rank > thinCutoff;
+        boolean top = rank <= strongCutoff;
+        boolean starterNeed = bottom && shortfallRatio >= props.needShortfall();
+        int backups = r.backups().size();
+        DepthStatus status;
+        if (starterNeed) {
+            status = DepthStatus.THIN;
+        } else if (backups >= props.deepBackups() || (top && backups >= 1)) {
+            status = DepthStatus.DEEP;
+        } else if (top) {
+            status = DepthStatus.STRONG;
+        } else {
+            status = DepthStatus.SOLID;
+        }
+        // Need: how far starters fall short, for a bottom-half room; a little more with no cover at all.
+        double need = (starterNeed ? shortfallRatio : 0) + (bottom && backups == 0 ? NO_BACKUP_NEED : 0);
+        double avgMedian = r.medianTotal() / (double) r.slots();
+        double depthScore = avgMedian == 0 ? 0 : backupValue / avgMedian;
+        return new PositionDepth(r.position(), status, r.slots(), r.starterValue(), r.medianTotal(), r.shortfall(),
+                starterNeed ? r.weakest() : null, backups, backupValue, round2(need), round2(depthScore),
+                r.roomValue(), rank);
     }
 
     /** This season's projected value of the team's (r+1)-th best player at a position, or 0 if it has fewer. */

@@ -12,6 +12,9 @@ package com.dynastywindow.domain;
  * @param backupValue projected value of those backups
  * @param needScore shortfall as a fraction of the medians, plus a small amount for having no startable backup
  * @param depthScore backup value as a fraction of the median starter at the position
+ * @param roomValue everyone who starts at the position this season (FLEX included) plus half of the two best
+ *     startable backups: the number teams are ranked on
+ * @param leagueRank where the room ranks in the league, 1 = best
  */
 public record PositionDepth(
         Position position,
@@ -24,4 +27,6 @@ public record PositionDepth(
         int startableBackups,
         int backupValue,
         double needScore,
-        double depthScore) {}
+        double depthScore,
+        int roomValue,
+        int leagueRank) {}
