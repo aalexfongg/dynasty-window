@@ -133,6 +133,8 @@ jobs:
         run: |
           npm ci
           npx cdk synth --quiet --no-notices
+          # The app skips its main stack when build outputs are missing; make sure it really synthesized.
+          test -f cdk.out/DynastyWindow.template.json
       - name: Upload test reports
         if: failure()
         uses: actions/upload-artifact@v7

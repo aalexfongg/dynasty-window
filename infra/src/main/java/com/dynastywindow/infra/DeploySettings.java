@@ -1,6 +1,9 @@
 package com.dynastywindow.infra;
 
+import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
+import java.util.stream.Stream;
 import software.constructs.Node;
 
 /**
@@ -42,5 +45,10 @@ public record DeploySettings(
     private static String string(Node node, String key, String fallback) {
         Object value = node.tryGetContext(key);
         return value == null ? fallback : value.toString().trim();
+    }
+
+    /** The Lambda zip and the web build, if either hasn't been built yet. */
+    public List<Path> missingBuildOutputs() {
+        return Stream.of(lambdaZip, webDist.resolve("index.html")).filter(p -> !Files.exists(p)).toList();
     }
 }

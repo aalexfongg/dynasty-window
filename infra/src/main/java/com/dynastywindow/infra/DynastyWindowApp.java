@@ -1,6 +1,8 @@
 package com.dynastywindow.infra;
 
 import java.nio.file.Path;
+import java.util.List;
+import java.util.stream.Collectors;
 import software.amazon.awscdk.App;
 import software.amazon.awscdk.Environment;
 import software.amazon.awscdk.StackProps;
@@ -25,8 +27,18 @@ public final class DynastyWindowApp {
                         .build())
                 .description("Dynasty Window: dynasty fantasy football window projector and trade finder")
                 .build();
-        new DynastyWindowStack(app, "DynastyWindow", props, settings);
+        // The deploy role needs no build outputs, so cdk bootstrap and its one-time deploy work on a fresh clone.
         new GitHubDeployRoleStack(app, "DynastyWindow-GitHubDeployRole", props, settings);
+        List<Path> missing = settings.missingBuildOutputs();
+        if (missing.isEmpty()) {
+            new DynastyWindowStack(app, "DynastyWindow", props, settings);
+        } else {
+            System.err.println("""
+                    Skipping the DynastyWindow stack: build outputs are missing (%s).
+                    To synth or deploy it, build them first, from the repository root:
+                      (cd lambda && ./gradlew lambdaZip) && (cd web && npm ci && npm run build)
+                    """.formatted(missing.stream().map(Path::toString).collect(Collectors.joining(", "))));
+        }
         app.synth();
     }
 }

@@ -173,6 +173,13 @@ class DynastyWindowStackTest {
         assertThat(defaults.region()).isEqualTo("us-west-2");
     }
 
+    @Test
+    void reportsMissingBuildOutputsSoBootstrapCanSkipTheAppStack(@TempDir Path empty) {
+        DeploySettings fresh = DeploySettings.fromContext(StackFixture.newApp().getNode(), empty);
+        assertThat(fresh.missingBuildOutputs()).hasSize(2);
+        assertThat(StackFixture.settings(empty, "", "").missingBuildOutputs()).isEmpty();
+    }
+
     @Nested
     class Budget {
 
