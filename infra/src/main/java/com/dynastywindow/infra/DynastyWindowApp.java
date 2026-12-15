@@ -4,9 +4,6 @@ import java.nio.file.Path;
 import software.amazon.awscdk.App;
 import software.amazon.awscdk.Environment;
 import software.amazon.awscdk.StackProps;
-import software.amazon.awscdk.services.ecr.assets.Platform;
-import software.amazon.awscdk.services.ecs.AssetImageProps;
-import software.amazon.awscdk.services.ecs.ContainerImage;
 
 /**
  * CDK entry point. Account and region come from the AWS credentials in use (or {@code CDK_DEFAULT_ACCOUNT} and
@@ -28,11 +25,7 @@ public final class DynastyWindowApp {
                         .build())
                 .description("Dynasty Window: dynasty fantasy football window projector and trade finder")
                 .build();
-
-        // Built from api/Dockerfile and pushed to the bootstrap ECR repository during cdk deploy (not during synth).
-        ContainerImage apiImage = ContainerImage.fromAsset(settings.apiDockerContext().toString(),
-                AssetImageProps.builder().platform(Platform.LINUX_ARM64).build());
-        new DynastyWindowStack(app, "DynastyWindow", props, settings, apiImage);
+        new DynastyWindowStack(app, "DynastyWindow", props, settings);
         new GitHubDeployRoleStack(app, "DynastyWindow-GitHubDeployRole", props, settings);
         app.synth();
     }

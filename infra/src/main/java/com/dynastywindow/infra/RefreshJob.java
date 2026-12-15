@@ -28,7 +28,8 @@ import software.constructs.Construct;
 
 /**
  * The daily cache refresh: a Java 21 Lambda (see {@code lambda/}) on an EventBridge schedule that refreshes the
- * Sleeper player catalog and FantasyCalc values into RDS, plus an alarm when a run fails.
+ * Sleeper player catalog and FantasyCalc values into Postgres, plus an alarm when a run fails. It ships in the same
+ * zip as the API (a different handler), so both always run the same provider and schema code.
  *
  * <p>It runs at 10:00 UTC (5 or 6 AM US Eastern), after FantasyCalc's overnight update and before most people open
  * the app. EventBridge retries a failed run twice within two hours.
@@ -36,25 +37,24 @@ import software.constructs.Construct;
 public class RefreshJob extends Construct {
 
     public static final String SCHEDULE_HOUR_UTC = "10";
+    public static final String HANDLER = "com.dynastywindow.refresh.RefreshHandler::handleRequest";
 
     private final Function function;
     private final Topic alarmTopic;
 
-    public RefreshJob(Construct scope, String id, Network network, Database database, Path lambdaZip, String alertEmail) {
+    public RefreshJob(Construct scope, String id, DatabaseConnection database, Path lambdaZip, String alertEmail) {
         super(scope, id);
         function = Function.Builder.create(this, "Function")
-                .description("Daily refresh of the Sleeper player catalog and FantasyCalc values into RDS")
+                .description("Daily refresh of the Sleeper player catalog and FantasyCalc values into Postgres")
                 .runtime(Runtime.JAVA_21)
                 .architecture(Architecture.ARM_64)
-                .handler("com.dynastywindow.refresh.RefreshHandler::handleRequest")
+                .handler(HANDLER)
                 .code(Code.fromAsset(lambdaZip.toString()))
                 // Memory also buys CPU; parsing the ~5 MB player catalog is the heavy part.
                 .memorySize(1024)
                 .timeout(Duration.minutes(5))
-                .vpc(network.vpc())
-                .vpcSubnets(network.appSubnets())
                 .environment(new TreeMap<>(Map.of(
-                        "DB_SECRET_ARN", database.secret().getSecretArn(),
+                        DatabaseConnection.ENV_VARIABLE, database.parameterName(),
                         // A short job: skip the JIT's slower optimizing tier.
                         "JAVA_TOOL_OPTIONS", "-XX:+TieredCompilation -XX:TieredStopAtLevel=1")))
                 .logGroup(LogGroup.Builder.create(this, "Logs")
@@ -64,8 +64,7 @@ public class RefreshJob extends Construct {
                 // Retries come from the EventBridge target, so a failed run isn't retried twice over.
                 .retryAttempts(0)
                 .build();
-        database.secret().grantRead(function);
-        database.instance().getConnections().allowDefaultPortFrom(function, "Refresh Lambda");
+        database.grantRead(function);
 
         Rule.Builder.create(this, "DailySchedule")
                 .description("Runs the cache refresh once a day")

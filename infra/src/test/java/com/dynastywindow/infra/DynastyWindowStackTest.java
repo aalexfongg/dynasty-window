@@ -25,50 +25,78 @@ class DynastyWindowStackTest {
     }
 
     @Nested
-    class Networking {
+    class NothingBillsWhileIdle {
 
         @Test
-        void usesOneNatInstanceInsteadOfManagedNatGateways() {
-            template.resourceCountIs("AWS::EC2::NatGateway", 0);
-            template.resourceCountIs("AWS::EC2::Instance", 1);
-            template.hasResourceProperties("AWS::EC2::Instance", Map.of("InstanceType", "t4g.nano"));
+        void hasNoNetworkDatabaseOrContainerResources() {
+            for (String type : List.of("AWS::EC2::VPC", "AWS::EC2::NatGateway", "AWS::EC2::Instance", "AWS::RDS::DBInstance",
+                    "AWS::ECS::Service", "AWS::ElasticLoadBalancingV2::LoadBalancer", "AWS::SecretsManager::Secret",
+                    "AWS::ApiGatewayV2::Api")) {
+                template.resourceCountIs(type, 0);
+            }
         }
 
         @Test
-        void hasNoLoadBalancer() {
-            template.resourceCountIs("AWS::ElasticLoadBalancingV2::LoadBalancer", 0);
+        void functionsRunOutsideAnyVpc() {
+            template.allResourcesProperties("AWS::Lambda::Function", Match.objectLike(Map.of("VpcConfig", Match.absent())));
         }
     }
 
     @Nested
-    class DatabaseInstance {
+    class Api {
 
         @Test
-        void isSmallPrivateAndEncrypted() {
-            template.hasResourceProperties("AWS::RDS::DBInstance", Map.of(
-                    "DBInstanceClass", "db.t4g.micro",
-                    "Engine", "postgres",
-                    "PubliclyAccessible", false,
-                    "StorageEncrypted", true,
-                    "MultiAZ", false,
-                    "AllocatedStorage", "20"));
+        void isAJava21SnapStartFunctionThatReadsTheDatabaseUrlFromParameterStore() {
+            template.hasResourceProperties("AWS::Lambda::Function", Match.objectLike(Map.of(
+                    "Handler", ApiFunction.HANDLER,
+                    "Runtime", "java21",
+                    "Architectures", List.of("arm64"),
+                    "MemorySize", 2048,
+                    "SnapStart", Map.of("ApplyOn", "PublishedVersions"),
+                    "Environment", Map.of("Variables", Match.objectLike(Map.of(
+                            "DB_URL_PARAMETER", "/dynasty-window/database-url",
+                            "SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE", "4"))))));
         }
 
         @Test
-        void getsItsPasswordFromAGeneratedSecret() {
-            template.resourceCountIs("AWS::SecretsManager::Secret", 1);
-            template.hasResourceProperties("AWS::RDS::DBInstance", Map.of(
-                    "MasterUserPassword", Match.objectLike(Map.of("Fn::Join", Match.arrayWith(List.of(
-                            Match.arrayWith(List.of(Match.stringLikeRegexp("resolve:secretsmanager:")))))))));
+        void isServedFromALiveAliasThroughAnIamProtectedFunctionUrl() {
+            template.hasResourceProperties("AWS::Lambda::Alias", Match.objectLike(Map.of("Name", "live")));
+            template.hasResourceProperties("AWS::Lambda::Url", Match.objectLike(Map.of(
+                    "AuthType", "AWS_IAM",
+                    "TargetFunctionArn", Match.anyValue(),
+                    "Qualifier", "live")));
+            template.hasResourceProperties("AWS::CloudFront::OriginAccessControl", Match.objectLike(Map.of(
+                    "OriginAccessControlConfig", Match.objectLike(Map.of("OriginAccessControlOriginType", "lambda")))));
         }
 
         @Test
-        void acceptsConnectionsOnlyFromTheApiAndTheRefreshJob() {
-            Map<String, Map<String, Object>> rules = template.findResources("AWS::EC2::SecurityGroupIngress");
-            assertThat(rules.values()).extracting(rule -> properties(rule).get("Description"))
-                    .contains("Refresh Lambda", "API tasks");
-            assertThat(rules.values()).allSatisfy(rule ->
-                    assertThat(properties(rule)).containsKey("SourceSecurityGroupId").doesNotContainKey("CidrIp"));
+        void onlyCloudFrontMayInvokeTheUrl() {
+            template.hasResourceProperties("AWS::Lambda::Permission", Match.objectLike(Map.of(
+                    "Action", "lambda:InvokeFunctionUrl",
+                    "Principal", "cloudfront.amazonaws.com")));
+            Map<String, Map<String, Object>> permissions = template.findResources("AWS::Lambda::Permission");
+            assertThat(permissions.values()).extracting(p -> properties(p).get("Principal"))
+                    .doesNotContain("*");
+        }
+    }
+
+    @Nested
+    class Secrets {
+
+        @Test
+        void bothFunctionsMayReadOnlyTheConnectionStringParameter() {
+            Map<String, Map<String, Object>> policies = template.findResources("AWS::IAM::Policy",
+                    Match.objectLike(Map.of("Properties", Match.objectLike(Map.of("PolicyDocument", Match.objectLike(Map.of(
+                            "Statement", Match.arrayWith(List.of(Match.objectLike(Map.of(
+                                    "Action", Match.arrayWith(List.of("ssm:GetParameter")))))))))))));
+            assertThat(policies).hasSize(2);
+            assertThat(template.toJSON().toString()).contains(":parameter/dynasty-window/database-url");
+        }
+
+        @Test
+        void templateContainsNoPlaintextCredentials() {
+            assertNoLiteralPasswords(template.toJSON(), "template");
+            assertThat(template.toJSON().toString()).doesNotContain("postgresql://").doesNotContain("DB_PASSWORD");
         }
     }
 
@@ -76,17 +104,12 @@ class DynastyWindowStackTest {
     class Refresh {
 
         @Test
-        void isAJava21LambdaInTheVpcThatReadsCredentialsFromSecretsManager() {
-            template.hasResourceProperties("AWS::Lambda::Function", Match.objectLike(Map.of(
-                    "Runtime", "java21",
-                    "Architectures", List.of("arm64"),
-                    "Handler", "com.dynastywindow.refresh.RefreshHandler::handleRequest",
-                    "VpcConfig", Match.anyValue(),
-                    "Environment", Map.of("Variables", Match.objectLike(Map.of("DB_SECRET_ARN", Match.anyValue()))))));
-        }
-
-        @Test
         void runsDailyAndRetriesFailedRuns() {
+            template.hasResourceProperties("AWS::Lambda::Function", Match.objectLike(Map.of(
+                    "Handler", RefreshJob.HANDLER,
+                    "Timeout", 300,
+                    "Environment", Map.of("Variables", Match.objectLike(Map.of(
+                            "DB_URL_PARAMETER", "/dynasty-window/database-url"))))));
             template.hasResourceProperties("AWS::Events::Rule", Match.objectLike(Map.of(
                     "ScheduleExpression", "cron(0 10 * * ? *)",
                     "Targets", List.of(Match.objectLike(Map.of(
@@ -104,46 +127,6 @@ class DynastyWindowStackTest {
     }
 
     @Nested
-    class Api {
-
-        @Test
-        void runsOneGravitonTaskWithoutAPublicIp() {
-            template.hasResourceProperties("AWS::ECS::TaskDefinition", Match.objectLike(Map.of(
-                    "Cpu", "256",
-                    "Memory", "1024",
-                    "RuntimePlatform", Map.of("CpuArchitecture", "ARM64", "OperatingSystemFamily", "LINUX"))));
-            template.hasResourceProperties("AWS::ECS::Service", Match.objectLike(Map.of(
-                    "DesiredCount", 1,
-                    "LaunchType", "FARGATE",
-                    "NetworkConfiguration", Map.of("AwsvpcConfiguration", Match.objectLike(Map.of("AssignPublicIp", "DISABLED"))))));
-        }
-
-        @Test
-        void injectsDatabaseCredentialsAsSecretsNotPlainEnvironment() {
-            template.hasResourceProperties("AWS::ECS::TaskDefinition", Match.objectLike(Map.of(
-                    "ContainerDefinitions", List.of(Match.objectLike(Map.of(
-                            "Secrets", Match.arrayWith(List.of(
-                                    Match.objectLike(Map.of("Name", "DB_PASSWORD")),
-                                    Match.objectLike(Map.of("Name", "DB_USERNAME")))),
-                            "Environment", Match.not(Match.arrayWith(List.of(
-                                    Match.objectLike(Map.of("Name", "DB_PASSWORD")))))))))));
-        }
-
-        @Test
-        void isReachedThroughAThrottledHttpApiAndVpcLink() {
-            template.hasResourceProperties("AWS::ApiGatewayV2::Integration", Match.objectLike(Map.of(
-                    "IntegrationType", "HTTP_PROXY",
-                    "ConnectionType", "VPC_LINK")));
-            template.hasResourceProperties("AWS::ApiGatewayV2::Stage", Match.objectLike(Map.of(
-                    "StageName", "$default",
-                    "DefaultRouteSettings", Match.objectLike(Map.of(
-                            "ThrottlingRateLimit", 25, "ThrottlingBurstLimit", 50)))));
-            template.hasResourceProperties("AWS::ServiceDiscovery::Service", Match.objectLike(Map.of(
-                    "DnsConfig", Match.objectLike(Map.of("DnsRecords", List.of(Map.of("TTL", 10, "Type", "SRV")))))));
-        }
-    }
-
-    @Nested
     class Site {
 
         @Test
@@ -152,24 +135,28 @@ class DynastyWindowStackTest {
                     "PublicAccessBlockConfiguration", Map.of(
                             "BlockPublicAcls", true, "BlockPublicPolicy", true,
                             "IgnorePublicAcls", true, "RestrictPublicBuckets", true))));
-            template.resourceCountIs("AWS::CloudFront::OriginAccessControl", 1);
+            template.hasResourceProperties("AWS::CloudFront::OriginAccessControl", Match.objectLike(Map.of(
+                    "OriginAccessControlConfig", Match.objectLike(Map.of("OriginAccessControlOriginType", "s3")))));
         }
 
         @Test
-        void forwardsApiPathsUncachedAndServesTheAppForEverythingElse() {
-            Map<String, Map<String, Object>> distributions = template.findResources("AWS::CloudFront::Distribution");
-            assertThat(distributions).hasSize(1);
+        void forwardsApiPathsUncachedButCompressed() {
             @SuppressWarnings("unchecked")
-            Map<String, Object> config = (Map<String, Object>) properties(distributions.values().iterator().next())
-                    .get("DistributionConfig");
+            Map<String, Object> config = (Map<String, Object>) properties(
+                    template.findResources("AWS::CloudFront::Distribution").values().iterator().next()).get("DistributionConfig");
             @SuppressWarnings("unchecked")
             List<Map<String, Object>> behaviors = (List<Map<String, Object>>) config.get("CacheBehaviors");
             assertThat(behaviors).extracting(b -> b.get("PathPattern"))
                     .containsExactlyInAnyOrder("/api/*", "/swagger-ui*", "/v3/api-docs*");
-            // Managed CachingDisabled policy.
-            assertThat(behaviors).allSatisfy(b ->
-                    assertThat(b.get("CachePolicyId")).isEqualTo("4135ea2d-6df8-44a3-9df3-4b5a84be39ad"));
+            assertThat(behaviors).allSatisfy(b -> assertThat(b.get("Compress")).isEqualTo(true));
             assertThat(config.get("DefaultRootObject")).isEqualTo("index.html");
+
+            template.hasResourceProperties("AWS::CloudFront::CachePolicy", Match.objectLike(Map.of(
+                    "CachePolicyConfig", Match.objectLike(Map.of(
+                            "DefaultTTL", 0,
+                            "ParametersInCacheKeyAndForwardedToOrigin", Match.objectLike(Map.of(
+                                    "EnableAcceptEncodingGzip", true,
+                                    "QueryStringsConfig", Map.of("QueryStringBehavior", "all"))))))));
         }
 
         @Test
@@ -180,18 +167,38 @@ class DynastyWindowStackTest {
         }
     }
 
-    @Test
-    void templateContainsNoPlaintextCredentials() {
-        assertNoLiteralPasswords(template.toJSON(), "template");
+    @Nested
+    class Budget {
+
+        @Test
+        void capsTheMonthAtFiveDollars() {
+            template.hasResourceProperties("AWS::Budgets::Budget", Match.objectLike(Map.of(
+                    "Budget", Match.objectLike(Map.of(
+                            "BudgetType", "COST",
+                            "TimeUnit", "MONTHLY",
+                            "BudgetLimit", Map.of("Amount", 5, "Unit", "USD"))))));
+        }
+
+        @Test
+        void emailsActualAndForecastOverrunsWhenAnAddressIsConfigured(@TempDir Path dir) {
+            Template withEmail = StackFixture.app(StackFixture.settings(dir, "me@example.com", ""));
+            withEmail.hasResourceProperties("AWS::Budgets::Budget", Match.objectLike(Map.of(
+                    "NotificationsWithSubscribers", List.of(
+                            Match.objectLike(Map.of("Notification", Match.objectLike(Map.of(
+                                    "NotificationType", "ACTUAL", "Threshold", 80)))),
+                            Match.objectLike(Map.of("Notification", Match.objectLike(Map.of(
+                                    "NotificationType", "FORECASTED", "Threshold", 100))))))));
+            withEmail.hasResourceProperties("AWS::SNS::Subscription", Map.of(
+                    "Protocol", "email", "Endpoint", "me@example.com", "TopicArn", Match.anyValue()));
+        }
     }
 
-    /** Every property whose name mentions a password must be a reference (resolve:secretsmanager), never a string. */
-    @SuppressWarnings("unchecked")
+    /** Every property whose name mentions a password must be a reference, never a string. */
     private static void assertNoLiteralPasswords(Object node, String path) {
         if (node instanceof Map<?, ?> map) {
             map.forEach((key, value) -> {
                 String name = String.valueOf(key);
-                if (name.toLowerCase().contains("password") && !name.toLowerCase().contains("generate")) {
+                if (name.toLowerCase().contains("password")) {
                     assertThat(value).as(path + "." + name).isNotInstanceOf(String.class);
                 }
                 assertNoLiteralPasswords(value, path + "." + name);
@@ -201,13 +208,6 @@ class DynastyWindowStackTest {
                 assertNoLiteralPasswords(list.get(i), path + "[" + i + "]");
             }
         }
-    }
-
-    @Test
-    void subscribesTheAlertEmailWhenOneIsConfigured(@TempDir Path dir) {
-        Template withEmail = StackFixture.app(StackFixture.settings(dir, "me@example.com", ""));
-        withEmail.hasResourceProperties("AWS::SNS::Subscription", Map.of(
-                "Protocol", "email", "Endpoint", "me@example.com", "TopicArn", Match.anyValue()));
     }
 
     @SuppressWarnings("unchecked")

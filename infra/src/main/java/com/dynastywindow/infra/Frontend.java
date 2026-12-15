@@ -8,21 +8,24 @@ import software.amazon.awscdk.Duration;
 import software.amazon.awscdk.RemovalPolicy;
 import software.amazon.awscdk.services.cloudfront.AllowedMethods;
 import software.amazon.awscdk.services.cloudfront.BehaviorOptions;
+import software.amazon.awscdk.services.cloudfront.CacheCookieBehavior;
+import software.amazon.awscdk.services.cloudfront.CacheHeaderBehavior;
 import software.amazon.awscdk.services.cloudfront.CachePolicy;
+import software.amazon.awscdk.services.cloudfront.CacheQueryStringBehavior;
 import software.amazon.awscdk.services.cloudfront.Distribution;
 import software.amazon.awscdk.services.cloudfront.FunctionAssociation;
 import software.amazon.awscdk.services.cloudfront.FunctionCode;
 import software.amazon.awscdk.services.cloudfront.FunctionEventType;
 import software.amazon.awscdk.services.cloudfront.FunctionRuntime;
 import software.amazon.awscdk.services.cloudfront.HttpVersion;
-import software.amazon.awscdk.services.cloudfront.OriginProtocolPolicy;
 import software.amazon.awscdk.services.cloudfront.OriginRequestPolicy;
 import software.amazon.awscdk.services.cloudfront.PriceClass;
 import software.amazon.awscdk.services.cloudfront.ResponseHeadersPolicy;
 import software.amazon.awscdk.services.cloudfront.ViewerProtocolPolicy;
-import software.amazon.awscdk.services.cloudfront.origins.HttpOrigin;
-import software.amazon.awscdk.services.cloudfront.origins.HttpOriginProps;
+import software.amazon.awscdk.services.cloudfront.origins.FunctionUrlOrigin;
+import software.amazon.awscdk.services.cloudfront.origins.FunctionUrlOriginWithOACProps;
 import software.amazon.awscdk.services.cloudfront.origins.S3BucketOrigin;
+import software.amazon.awscdk.services.lambda.IFunctionUrl;
 import software.amazon.awscdk.services.s3.BlockPublicAccess;
 import software.amazon.awscdk.services.s3.Bucket;
 import software.amazon.awscdk.services.s3.BucketEncryption;
@@ -33,7 +36,7 @@ import software.constructs.Construct;
 
 /**
  * The React app in a private S3 bucket behind CloudFront, with {@code /api/*} (and the Swagger UI) forwarded to the
- * HTTP API. Serving both from one domain means the frontend calls {@code /api} exactly as it does in development,
+ * API's Lambda Function URL. Serving both from one domain means the frontend calls {@code /api} exactly as it does in development,
  * with no CORS and no API URL baked into the build.
  */
 public class Frontend extends Construct {
@@ -53,7 +56,7 @@ public class Frontend extends Construct {
     private final Bucket bucket;
     private final Distribution distribution;
 
-    public Frontend(Construct scope, String id, Path webDist, String apiDomainName) {
+    public Frontend(Construct scope, String id, Path webDist, IFunctionUrl apiUrl) {
         super(scope, id);
         bucket = Bucket.Builder.create(this, "Site")
                 .blockPublicAccess(BlockPublicAccess.BLOCK_ALL)
@@ -64,16 +67,32 @@ public class Frontend extends Construct {
                 .autoDeleteObjects(true)
                 .build();
 
+        // Never cached (the API does its own caching and reports data age), but compressed at the edge: a projection
+        // is about 220 KB of JSON and 20 KB gzipped. CloudFront only compresses under a policy that allows caching,
+        // so this one honors the origin's Cache-Control (the API sends none) with a default TTL of zero.
+        CachePolicy apiPolicy = CachePolicy.Builder.create(this, "ApiCachePolicy")
+                .comment("Dynasty Window API: no caching, edge compression")
+                .defaultTtl(Duration.seconds(0))
+                .minTtl(Duration.seconds(0))
+                .maxTtl(Duration.seconds(1))
+                .queryStringBehavior(CacheQueryStringBehavior.all())
+                .headerBehavior(CacheHeaderBehavior.none())
+                .cookieBehavior(CacheCookieBehavior.none())
+                .enableAcceptEncodingGzip(true)
+                .enableAcceptEncodingBrotli(true)
+                .build();
         BehaviorOptions api = BehaviorOptions.builder()
-                .origin(new HttpOrigin(apiDomainName, HttpOriginProps.builder()
-                        .protocolPolicy(OriginProtocolPolicy.HTTPS_ONLY)
+                // Origin access control signs each request, so the Function URL (AWS_IAM auth) only answers CloudFront.
+                .origin(FunctionUrlOrigin.withOriginAccessControl(apiUrl, FunctionUrlOriginWithOACProps.builder()
                         .readTimeout(Duration.seconds(30))
                         .build()))
                 .viewerProtocolPolicy(ViewerProtocolPolicy.HTTPS_ONLY)
-                .allowedMethods(AllowedMethods.ALLOW_ALL)
-                // The API does its own caching (and says how fresh data is); responses are per league and user.
-                .cachePolicy(CachePolicy.CACHING_DISABLED)
+                // The API is read-only. GET and HEAD also keep origin access control simple: signed POSTs to a
+                // Function URL would need the client to send a body hash.
+                .allowedMethods(AllowedMethods.ALLOW_GET_HEAD_OPTIONS)
+                .cachePolicy(apiPolicy)
                 .originRequestPolicy(OriginRequestPolicy.ALL_VIEWER_EXCEPT_HOST_HEADER)
+                .compress(true)
                 .build();
 
         distribution = Distribution.Builder.create(this, "Cdn")

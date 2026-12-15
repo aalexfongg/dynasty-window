@@ -9,7 +9,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import software.amazon.awscdk.App;
 import software.amazon.awscdk.StackProps;
 import software.amazon.awscdk.assertions.Template;
-import software.amazon.awscdk.services.ecs.ContainerImage;
 
 /** Synthesizes the stacks with placeholder build outputs, so tests don't need the Lambda zip or the web build. */
 final class StackFixture {
@@ -18,11 +17,11 @@ final class StackFixture {
 
     static DeploySettings settings(Path tmp, String alertEmail, String existingOidcArn) {
         try {
-            Path zip = Files.writeString(tmp.resolve("refresh-lambda.zip"), "placeholder");
+            Path zip = Files.writeString(tmp.resolve("dynasty-window-lambda.zip"), "placeholder");
             Path dist = Files.createDirectories(tmp.resolve("dist"));
             Files.writeString(dist.resolve("index.html"), "<!doctype html>");
-            return new DeploySettings(1, alertEmail, false, "aalexfongg/dynasty-window", existingOidcArn,
-                    tmp, zip, dist);
+            return new DeploySettings("/dynasty-window/database-url", alertEmail, 5, "aalexfongg/dynasty-window",
+                    existingOidcArn, zip, dist);
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
@@ -41,8 +40,7 @@ final class StackFixture {
 
     static Template app(DeploySettings settings) {
         App app = newApp();
-        DynastyWindowStack stack = new DynastyWindowStack(app, "DynastyWindow", StackProps.builder().build(), settings,
-                ContainerImage.fromRegistry("public.ecr.aws/docker/library/eclipse-temurin:21-jre"));
+        DynastyWindowStack stack = new DynastyWindowStack(app, "DynastyWindow", StackProps.builder().build(), settings);
         return Template.fromStack(stack);
     }
 

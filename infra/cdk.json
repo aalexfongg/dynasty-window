@@ -6,9 +6,9 @@
     ]
   },
   "context": {
-    "apiDesiredCount": "1",
+    "databaseUrlParameter": "/dynasty-window/database-url",
     "alertEmail": "",
-    "databaseDeletionProtection": "false",
+    "monthlyBudgetUsd": "5",
     "githubRepo": "aalexfongg/dynasty-window",
     "existingGithubOidcProviderArn": "",
     "@aws-cdk/core:checkSecretUsage": true,

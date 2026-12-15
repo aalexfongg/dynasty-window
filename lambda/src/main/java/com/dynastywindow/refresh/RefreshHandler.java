@@ -2,6 +2,7 @@ package com.dynastywindow.refresh;
 
 import com.amazonaws.services.lambda.runtime.Context;
 import com.amazonaws.services.lambda.runtime.RequestStreamHandler;
+import com.dynastywindow.serverless.DatabaseSettings;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.Map;
@@ -20,16 +21,11 @@ import tools.jackson.databind.json.JsonMapper;
  */
 public class RefreshHandler implements RequestStreamHandler {
 
-    static {
-        // Spring Boot would otherwise configure java.util.logging; slf4j-simple already writes to CloudWatch.
-        System.setProperty("org.springframework.boot.logging.LoggingSystem", "none");
-    }
-
     private final JsonMapper json = JsonMapper.builder().build();
 
     @Override
     public void handleRequest(InputStream input, OutputStream output, Context context) {
-        RefreshReport report = run(System.getenv(), DatabaseSettings::readSecret);
+        RefreshReport report = run(System.getenv(), DatabaseSettings::readParameter);
         json.writeValue(output, report);
         if (!report.succeeded()) {
             throw new RefreshFailedException(report);
@@ -41,8 +37,8 @@ public class RefreshHandler implements RequestStreamHandler {
      *
      * @param args property overrides in command-line form ({@code --providers.sleeper.base-url=...}), for tests
      */
-    public static RefreshReport run(Map<String, String> env, Function<String, String> secretReader, String... args) {
-        DatabaseSettings db = DatabaseSettings.fromEnvironment(env, secretReader);
+    public static RefreshReport run(Map<String, String> env, Function<String, String> parameterReader, String... args) {
+        DatabaseSettings db = DatabaseSettings.fromEnvironment(env, parameterReader);
         try (ConfigurableApplicationContext context = new SpringApplicationBuilder(RefreshJobConfig.class)
                 .web(WebApplicationType.NONE)
                 .bannerMode(Banner.Mode.OFF)

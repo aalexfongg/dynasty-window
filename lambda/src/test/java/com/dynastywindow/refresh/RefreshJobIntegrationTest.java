@@ -106,7 +106,7 @@ class RefreshJobIntegrationTest {
         Map<String, String> env = Map.of("DB_URL", postgres.getJdbcUrl(), "DB_USERNAME", postgres.getUsername(),
                 "DB_PASSWORD", postgres.getPassword());
         return RefreshHandler.run(env, arn -> {
-            throw new AssertionError("no secret lookup without DB_SECRET_ARN");
+            throw new AssertionError("no parameter lookup without DB_URL_PARAMETER");
         }, "--providers.sleeper.base-url=" + sleeper.baseUrl(), "--providers.fantasycalc.base-url=" + fantasyCalc.baseUrl(),
                 "--providers.http.initial-backoff=10ms", "--providers.http.failure-cooldown=0s");
     }

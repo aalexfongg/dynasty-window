@@ -7,12 +7,12 @@ import com.dynastywindow.cache.JdbcValueSnapshotStore;
 import com.dynastywindow.config.ProviderConfig;
 import com.dynastywindow.provider.fantasycalc.FantasyCalcValueProvider;
 import com.dynastywindow.provider.sleeper.SleeperLeagueProvider;
+import com.dynastywindow.serverless.DatabaseSettings;
 import java.time.Clock;
 import javax.sql.DataSource;
 import org.flywaydb.core.Flyway;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
@@ -25,8 +25,11 @@ import tools.jackson.databind.json.JsonMapper;
  * A small Spring context for the refresh job: the API's {@link ProviderConfig}, its JDBC stores, and their
  * settings from the API's {@code application.yml}, without the web server or auto-configuration. Transactions are
  * enabled so a value snapshot is written all-or-nothing, as it is in the API. Starts in about a second.
+ *
+ * <p>Deliberately not annotated {@code @Configuration}: this module also packages the API, whose
+ * {@code @SpringBootApplication} scans {@code com.dynastywindow}, and the API must not pick this up. It is only
+ * ever registered explicitly, by {@link RefreshHandler}.
  */
-@Configuration(proxyBeanMethods = false)
 @EnableTransactionManagement
 @EnableConfigurationProperties(RefreshProperties.class)
 @Import({ProviderConfig.class, JdbcPlayerStore.class, JdbcValueSnapshotStore.class, JdbcRefreshLog.class,

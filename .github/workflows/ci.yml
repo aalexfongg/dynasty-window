@@ -80,7 +80,7 @@ jobs:
           path: web/playwright-report
 
   lambda:
-    name: Refresh Lambda (Java 21)
+    name: Lambda handlers (API + refresh, Java 21)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -92,7 +92,7 @@ jobs:
           distribution: temurin
           java-version: "21"
       - uses: gradle/actions/setup-gradle@v6
-      # Runs the job end to end against Postgres (Testcontainers) and recorded responses, then builds the zip.
+      # Runs both handlers end to end against Postgres (Testcontainers) and recorded responses, then builds the zip.
       - run: ./gradlew build --no-daemon
       - name: Upload test reports
         if: failure()
