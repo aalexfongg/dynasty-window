@@ -16,6 +16,8 @@ import software.constructs.Node;
  * @param alertEmail where budget and refresh-failure alerts are emailed; blank for none
  * @param monthlyBudgetUsd the AWS Budget's monthly limit in US dollars
  * @param githubRepo {@code owner/name} of the repository whose deploy workflow may assume the deploy role
+ * @param githubRepoIds {@code ownerId/repoId}: GitHub's numeric IDs for the owner and repository. Repositories
+ *     created after July 15, 2026 put them in the OIDC subject claim ({@code repo:owner@123/name@456:...}).
  * @param existingGithubOidcProviderArn reuse an account's existing GitHub OIDC provider (an account can only have one)
  * @param lambdaZip the zip built by {@code lambda/} with both handlers
  * @param webDist the frontend's production build
@@ -26,6 +28,7 @@ public record DeploySettings(
         String alertEmail,
         int monthlyBudgetUsd,
         String githubRepo,
+        String githubRepoIds,
         String existingGithubOidcProviderArn,
         Path lambdaZip,
         Path webDist) {
@@ -37,6 +40,7 @@ public record DeploySettings(
                 string(node, "alertEmail", ""),
                 Integer.parseInt(string(node, "monthlyBudgetUsd", "5")),
                 string(node, "githubRepo", "aalexfongg/dynasty-window"),
+                string(node, "githubRepoIds", "141688105/1495929255"),
                 string(node, "existingGithubOidcProviderArn", ""),
                 repoRoot.resolve("lambda/build/distributions/dynasty-window-lambda.zip"),
                 repoRoot.resolve("web/dist"));
@@ -50,5 +54,20 @@ public record DeploySettings(
     /** The Lambda zip and the web build, if either hasn't been built yet. */
     public List<Path> missingBuildOutputs() {
         return Stream.of(lambdaZip, webDist.resolve("index.html")).filter(p -> !Files.exists(p)).toList();
+    }
+
+    /**
+     * The OIDC subject claims GitHub may send for a job in {@code environment}: the classic
+     * {@code repo:owner/name:environment:x}, and the immutable-ID form that repositories created after July 15, 2026
+     * use by default ({@code repo:owner@ownerId/name@repoId:environment:x}).
+     */
+    public List<String> githubSubjects(String environment) {
+        String[] repo = githubRepo.split("/", 2);
+        List<String> subjects = new java.util.ArrayList<>(List.of("repo:" + githubRepo + ":environment:" + environment));
+        if (!githubRepoIds.isBlank()) {
+            String[] ids = githubRepoIds.split("/", 2);
+            subjects.add("repo:%s@%s/%s@%s:environment:%s".formatted(repo[0], ids[0], repo[1], ids[1], environment));
+        }
+        return subjects;
     }
 }

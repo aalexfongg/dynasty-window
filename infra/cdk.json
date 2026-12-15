@@ -11,6 +11,7 @@
     "alertEmail": "",
     "monthlyBudgetUsd": "5",
     "githubRepo": "aalexfongg/dynasty-window",
+    "githubRepoIds": "141688105/1495929255",
     "existingGithubOidcProviderArn": "",
     "@aws-cdk/core:checkSecretUsage": true,
     "@aws-cdk/core:target-partitions": [

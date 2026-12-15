@@ -21,7 +21,7 @@ final class StackFixture {
             Path dist = Files.createDirectories(tmp.resolve("dist"));
             Files.writeString(dist.resolve("index.html"), "<!doctype html>");
             return new DeploySettings("us-west-2", "/dynasty-window/database-url", alertEmail, 5, "aalexfongg/dynasty-window",
-                    existingOidcArn, zip, dist);
+                    "141688105/1495929255", existingOidcArn, zip, dist);
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
