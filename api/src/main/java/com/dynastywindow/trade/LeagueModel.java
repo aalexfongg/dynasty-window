@@ -62,9 +62,10 @@ final class LeagueModel {
     }
 
     /**
-     * A roster's strength in each season, its window-weighted strength, and who sits on the bench this season.
+     * A roster's strength in each season, its window-weighted strength, and who starts and who sits this season.
      */
-    record Evaluation(double[] strength, double windowStrength, List<LineupOptimizer.Candidate> benchNow) {}
+    record Evaluation(double[] strength, double windowStrength, List<LineupOptimizer.Candidate> startersNow,
+            List<LineupOptimizer.Candidate> benchNow) {}
 
     private final List<Integer> seasons;
     private final List<RosterSlot> slots;
@@ -111,6 +112,7 @@ final class LeagueModel {
         double[] strength = new double[seasons.size()];
         double window = 0;
         List<LineupOptimizer.Candidate> benchNow = List.of();
+        List<LineupOptimizer.Candidate> startersNow = List.of();
         for (int k = 0; k < seasons.size(); k++) {
             int kk = k;
             // Players worth nothing (kickers, defenses, unvalued players) never change a total, so they're skipped.
@@ -126,9 +128,11 @@ final class LeagueModel {
             window += weights.get(k) * strength[k];
             if (k == 0) {
                 benchNow = lineup.bench();
+                startersNow = lineup.starters().stream().map(LineupOptimizer.Assignment::player)
+                        .filter(Objects::nonNull).toList();
             }
         }
-        return new Evaluation(strength, window, benchNow);
+        return new Evaluation(strength, window, startersNow, benchNow);
     }
 
     /** The lineup a team would field if each player were valued by the team's window weights. */

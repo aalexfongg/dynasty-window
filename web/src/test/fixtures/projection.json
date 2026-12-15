@@ -29,13 +29,13 @@
     "seasons" : [ {
       "season" : 2026,
       "yearOffset" : 0,
-      "strength" : 45965,
+      "strength" : 46667,
       "rank" : 1,
       "tier" : "CONTENDER",
-      "starterValue" : 40981,
-      "benchValue" : 4984,
+      "starterValue" : 42305,
+      "benchValue" : 4362,
       "pickValue" : 0,
-      "averageStarterAge" : 26.1,
+      "averageStarterAge" : 26.3,
       "starters" : [ {
         "slot" : "QB",
         "player" : {
@@ -45,7 +45,7 @@
           "nflTeam" : "BUF",
           "age" : 30.6,
           "marketValue" : 5134,
-          "projectedValue" : 5134
+          "projectedValue" : 5493
         }
       }, {
         "slot" : "RB",
@@ -56,18 +56,18 @@
           "nflTeam" : "DET",
           "age" : 24.7,
           "marketValue" : 11805,
-          "projectedValue" : 11805
+          "projectedValue" : 11902
         }
       }, {
         "slot" : "RB",
         "player" : {
-          "playerId" : "13287",
-          "name" : "Jeremiyah Love",
+          "playerId" : "7588",
+          "name" : "Javonte Williams",
           "position" : "RB",
-          "nflTeam" : "ARI",
-          "age" : 21.5,
-          "marketValue" : 5634,
-          "projectedValue" : 5634
+          "nflTeam" : "DAL",
+          "age" : 26.6,
+          "marketValue" : 3721,
+          "projectedValue" : 4859
         }
       }, {
         "slot" : "WR",
@@ -78,7 +78,7 @@
           "nflTeam" : "ATL",
           "age" : 25.4,
           "marketValue" : 4966,
-          "projectedValue" : 4966
+          "projectedValue" : 5518
         }
       }, {
         "slot" : "WR",
@@ -89,7 +89,7 @@
           "nflTeam" : "CIN",
           "age" : 27.9,
           "marketValue" : 3849,
-          "projectedValue" : 3849
+          "projectedValue" : 5040
         }
       }, {
         "slot" : "TE",
@@ -100,29 +100,29 @@
           "nflTeam" : "BUF",
           "age" : 27.2,
           "marketValue" : 1769,
-          "projectedValue" : 1769
+          "projectedValue" : 1483
         }
       }, {
         "slot" : "FLEX",
         "player" : {
-          "playerId" : "9226",
-          "name" : "De'Von Achane",
+          "playerId" : "13287",
+          "name" : "Jeremiyah Love",
           "position" : "RB",
-          "nflTeam" : "MIA",
-          "age" : 25.2,
-          "marketValue" : 4103,
-          "projectedValue" : 4103
+          "nflTeam" : "ARI",
+          "age" : 21.5,
+          "marketValue" : 5634,
+          "projectedValue" : 4413
         }
       }, {
         "slot" : "FLEX",
         "player" : {
-          "playerId" : "7588",
-          "name" : "Javonte Williams",
-          "position" : "RB",
-          "nflTeam" : "DAL",
-          "age" : 26.6,
-          "marketValue" : 3721,
-          "projectedValue" : 3721
+          "playerId" : "8146",
+          "name" : "Garrett Wilson",
+          "position" : "WR",
+          "nflTeam" : "NYJ",
+          "age" : 26.4,
+          "marketValue" : 3437,
+          "projectedValue" : 3597
         }
       }, {
         "slot" : "K",
@@ -148,29 +148,13 @@
         }
       } ],
       "bench" : [ {
-        "playerId" : "8146",
-        "name" : "Garrett Wilson",
-        "position" : "WR",
-        "nflTeam" : "NYJ",
-        "age" : 26.4,
-        "marketValue" : 3437,
-        "projectedValue" : 3437
-      }, {
         "playerId" : "9753",
         "name" : "Zach Charbonnet",
         "position" : "RB",
         "nflTeam" : "SEA",
         "age" : 25.9,
         "marketValue" : 3008,
-        "projectedValue" : 3008
-      }, {
-        "playerId" : "12514",
-        "name" : "Emeka Egbuka",
-        "position" : "WR",
-        "nflTeam" : "TB",
-        "age" : 24.2,
-        "marketValue" : 2665,
-        "projectedValue" : 2665
+        "projectedValue" : 3472
       }, {
         "playerId" : "8228",
         "name" : "Jaylen Warren",
@@ -178,15 +162,15 @@
         "nflTeam" : "PIT",
         "age" : 28.1,
         "marketValue" : 2344,
-        "projectedValue" : 2344
+        "projectedValue" : 2793
       }, {
-        "playerId" : "13346",
-        "name" : "Denzel Boston",
+        "playerId" : "12514",
+        "name" : "Emeka Egbuka",
         "position" : "WR",
-        "nflTeam" : "CLE",
-        "age" : 23.0,
-        "marketValue" : 2299,
-        "projectedValue" : 2299
+        "nflTeam" : "TB",
+        "age" : 24.2,
+        "marketValue" : 2665,
+        "projectedValue" : 2420
       }, {
         "playerId" : "7543",
         "name" : "Travis Etienne Jr.",
@@ -194,7 +178,15 @@
         "nflTeam" : "NO",
         "age" : 27.9,
         "marketValue" : 2239,
-        "projectedValue" : 2239
+        "projectedValue" : 2300
+      }, {
+        "playerId" : "9226",
+        "name" : "De'Von Achane",
+        "position" : "RB",
+        "nflTeam" : "MIA",
+        "age" : 25.2,
+        "marketValue" : 4103,
+        "projectedValue" : 2052
       }, {
         "playerId" : "12522",
         "name" : "Cam Ward",
@@ -202,7 +194,15 @@
         "nflTeam" : "TEN",
         "age" : 24.6,
         "marketValue" : 2193,
-        "projectedValue" : 2193
+        "projectedValue" : 1808
+      }, {
+        "playerId" : "13346",
+        "name" : "Denzel Boston",
+        "position" : "WR",
+        "nflTeam" : "CLE",
+        "age" : 23.0,
+        "marketValue" : 2299,
+        "projectedValue" : 1669
       }, {
         "playerId" : "7526",
         "name" : "Jaylen Waddle",
@@ -210,7 +210,7 @@
         "nflTeam" : "DEN",
         "age" : 28.1,
         "marketValue" : 1743,
-        "projectedValue" : 1743
+        "projectedValue" : 1597
       }, {
         "playerId" : "8132",
         "name" : "Tyler Allgeier",
@@ -218,7 +218,7 @@
         "nflTeam" : "ARI",
         "age" : 26.7,
         "marketValue" : 1559,
-        "projectedValue" : 1559
+        "projectedValue" : 1483
       }, {
         "playerId" : "13305",
         "name" : "Mike Washington Jr.",
@@ -226,15 +226,7 @@
         "nflTeam" : "LV",
         "age" : 23.4,
         "marketValue" : 1446,
-        "projectedValue" : 1446
-      }, {
-        "playerId" : "421",
-        "name" : "Matthew Stafford",
-        "position" : "QB",
-        "nflTeam" : "LAR",
-        "age" : 38.9,
-        "marketValue" : 1043,
-        "projectedValue" : 1043
+        "projectedValue" : 761
       }, {
         "playerId" : "4147",
         "name" : "Samaje Perine",
@@ -242,7 +234,15 @@
         "nflTeam" : "CIN",
         "age" : 31.2,
         "marketValue" : 946,
-        "projectedValue" : 946
+        "projectedValue" : 735
+      }, {
+        "playerId" : "421",
+        "name" : "Matthew Stafford",
+        "position" : "QB",
+        "nflTeam" : "LAR",
+        "age" : 38.9,
+        "marketValue" : 1043,
+        "projectedValue" : 718
       }, {
         "playerId" : "SEA",
         "name" : "Seattle Seahawks",
@@ -504,7 +504,7 @@
     }, {
       "season" : 2028,
       "yearOffset" : 2,
-      "strength" : 47500,
+      "strength" : 47499,
       "rank" : 1,
       "tier" : "CONTENDER",
       "starterValue" : 38571,
@@ -785,11 +785,11 @@
     "seasons" : [ {
       "season" : 2026,
       "yearOffset" : 0,
-      "strength" : 42077,
+      "strength" : 44671,
       "rank" : 2,
       "tier" : "CONTENDER",
-      "starterValue" : 40039,
-      "benchValue" : 2038,
+      "starterValue" : 43379,
+      "benchValue" : 1292,
       "pickValue" : 0,
       "averageStarterAge" : 26.1,
       "starters" : [ {
@@ -801,7 +801,7 @@
           "nflTeam" : "NE",
           "age" : 24.3,
           "marketValue" : 3173,
-          "projectedValue" : 3173
+          "projectedValue" : 1587
         }
       }, {
         "slot" : "RB",
@@ -812,7 +812,7 @@
           "nflTeam" : "LAR",
           "age" : 26.3,
           "marketValue" : 2600,
-          "projectedValue" : 2600
+          "projectedValue" : 2908
         }
       }, {
         "slot" : "RB",
@@ -823,7 +823,7 @@
           "nflTeam" : "DEN",
           "age" : 25.9,
           "marketValue" : 1963,
-          "projectedValue" : 1963
+          "projectedValue" : 1766
         }
       }, {
         "slot" : "WR",
@@ -834,7 +834,7 @@
           "nflTeam" : "SEA",
           "age" : 24.8,
           "marketValue" : 9696,
-          "projectedValue" : 9696
+          "projectedValue" : 10695
         }
       }, {
         "slot" : "WR",
@@ -845,7 +845,7 @@
           "nflTeam" : "CIN",
           "age" : 26.8,
           "marketValue" : 9006,
-          "projectedValue" : 9006
+          "projectedValue" : 10021
         }
       }, {
         "slot" : "TE",
@@ -856,7 +856,7 @@
           "nflTeam" : "DET",
           "age" : 25.9,
           "marketValue" : 2671,
-          "projectedValue" : 2671
+          "projectedValue" : 2680
         }
       }, {
         "slot" : "FLEX",
@@ -867,7 +867,7 @@
           "nflTeam" : "DET",
           "age" : 27.1,
           "marketValue" : 7042,
-          "projectedValue" : 7042
+          "projectedValue" : 8540
         }
       }, {
         "slot" : "FLEX",
@@ -878,7 +878,7 @@
           "nflTeam" : "HOU",
           "age" : 27.7,
           "marketValue" : 3888,
-          "projectedValue" : 3888
+          "projectedValue" : 5181
         }
       }, {
         "slot" : "K",
@@ -910,7 +910,7 @@
         "nflTeam" : "MIA",
         "age" : 22.9,
         "marketValue" : 1849,
-        "projectedValue" : 1849
+        "projectedValue" : 1764
       }, {
         "playerId" : "13274",
         "name" : "Germie Bernard",
@@ -918,7 +918,7 @@
         "nflTeam" : "PIT",
         "age" : 23.0,
         "marketValue" : 1504,
-        "projectedValue" : 1504
+        "projectedValue" : 933
       }, {
         "playerId" : "11583",
         "name" : "Jonathon Brooks",
@@ -926,23 +926,7 @@
         "nflTeam" : "CAR",
         "age" : 23.4,
         "marketValue" : 1226,
-        "projectedValue" : 1226
-      }, {
-        "playerId" : "5927",
-        "name" : "Terry McLaurin",
-        "position" : "WR",
-        "nflTeam" : "WAS",
-        "age" : 31.2,
-        "marketValue" : 1101,
-        "projectedValue" : 1101
-      }, {
-        "playerId" : "13288",
-        "name" : "Nicholas Singleton",
-        "position" : "RB",
-        "nflTeam" : "TEN",
-        "age" : 22.9,
-        "marketValue" : 1062,
-        "projectedValue" : 1062
+        "projectedValue" : 655
       }, {
         "playerId" : "11557",
         "name" : "Joe Milton",
@@ -950,7 +934,23 @@
         "nflTeam" : "PHI",
         "age" : 26.8,
         "marketValue" : 799,
-        "projectedValue" : 799
+        "projectedValue" : 563
+      }, {
+        "playerId" : "5927",
+        "name" : "Terry McLaurin",
+        "position" : "WR",
+        "nflTeam" : "WAS",
+        "age" : 31.2,
+        "marketValue" : 1101,
+        "projectedValue" : 551
+      }, {
+        "playerId" : "13288",
+        "name" : "Nicholas Singleton",
+        "position" : "RB",
+        "nflTeam" : "TEN",
+        "age" : 22.9,
+        "marketValue" : 1062,
+        "projectedValue" : 531
       }, {
         "playerId" : "4035",
         "name" : "Alvin Kamara",
@@ -958,23 +958,7 @@
         "nflTeam" : "NO",
         "age" : 31.4,
         "marketValue" : 612,
-        "projectedValue" : 612
-      }, {
-        "playerId" : "9508",
-        "name" : "Tyjae Spears",
-        "position" : "RB",
-        "nflTeam" : "TEN",
-        "age" : 25.5,
-        "marketValue" : 543,
-        "projectedValue" : 543
-      }, {
-        "playerId" : "4039",
-        "name" : "Cooper Kupp",
-        "position" : "WR",
-        "nflTeam" : "SEA",
-        "age" : 33.5,
-        "marketValue" : 520,
-        "projectedValue" : 520
+        "projectedValue" : 364
       }, {
         "playerId" : "8136",
         "name" : "Rachaad White",
@@ -982,7 +966,23 @@
         "nflTeam" : "WAS",
         "age" : 27.9,
         "marketValue" : 477,
-        "projectedValue" : 477
+        "projectedValue" : 306
+      }, {
+        "playerId" : "4039",
+        "name" : "Cooper Kupp",
+        "position" : "WR",
+        "nflTeam" : "SEA",
+        "age" : 33.5,
+        "marketValue" : 520,
+        "projectedValue" : 274
+      }, {
+        "playerId" : "9508",
+        "name" : "Tyjae Spears",
+        "position" : "RB",
+        "nflTeam" : "TEN",
+        "age" : 25.5,
+        "marketValue" : 543,
+        "projectedValue" : 272
       }, {
         "playerId" : "4033",
         "name" : "David Njoku",
@@ -990,7 +990,7 @@
         "nflTeam" : "LAC",
         "age" : 30.4,
         "marketValue" : 359,
-        "projectedValue" : 359
+        "projectedValue" : 180
       }, {
         "playerId" : "11626",
         "name" : "Xavier Legette",
@@ -998,7 +998,7 @@
         "nflTeam" : "CAR",
         "age" : 25.9,
         "marketValue" : 136,
-        "projectedValue" : 136
+        "projectedValue" : 68
       } ],
       "picks" : [ ]
     }, {
@@ -1244,7 +1244,7 @@
     }, {
       "season" : 2028,
       "yearOffset" : 2,
-      "strength" : 45509,
+      "strength" : 45508,
       "rank" : 2,
       "tier" : "CONTENDER",
       "starterValue" : 38875,
@@ -1504,6 +1504,714 @@
       } ]
     } ]
   }, {
+    "rosterId" : 2,
+    "ownerId" : "900000000000000003",
+    "ownerName" : "manager3",
+    "teamName" : "Team 3",
+    "window" : {
+      "tier" : "CONTENDER",
+      "trend" : "STEADY",
+      "label" : "Contender",
+      "reasons" : [ "Projected 3rd of 12 in 2026, which is contender range.", "Stays close, at 5th by 2028.", "Starters average 28.6 years old, the oldest in the league." ]
+    },
+    "seasons" : [ {
+      "season" : 2026,
+      "yearOffset" : 0,
+      "strength" : 41538,
+      "rank" : 3,
+      "tier" : "CONTENDER",
+      "starterValue" : 39473,
+      "benchValue" : 2065,
+      "pickValue" : 0,
+      "averageStarterAge" : 28.6,
+      "starters" : [ {
+        "slot" : "QB",
+        "player" : {
+          "playerId" : "6804",
+          "name" : "Jordan Love",
+          "position" : "QB",
+          "nflTeam" : "GB",
+          "age" : 28.1,
+          "marketValue" : 2735,
+          "projectedValue" : 2615
+        }
+      }, {
+        "slot" : "RB",
+        "player" : {
+          "playerId" : "8151",
+          "name" : "Kenneth Walker III",
+          "position" : "RB",
+          "nflTeam" : "KC",
+          "age" : 26.1,
+          "marketValue" : 6489,
+          "projectedValue" : 8583
+        }
+      }, {
+        "slot" : "RB",
+        "player" : {
+          "playerId" : "8138",
+          "name" : "James Cook III",
+          "position" : "RB",
+          "nflTeam" : "BUF",
+          "age" : 27.2,
+          "marketValue" : 5745,
+          "projectedValue" : 7589
+        }
+      }, {
+        "slot" : "WR",
+        "player" : {
+          "playerId" : "6786",
+          "name" : "CeeDee Lamb",
+          "position" : "WR",
+          "nflTeam" : "DAL",
+          "age" : 27.7,
+          "marketValue" : 7134,
+          "projectedValue" : 8468
+        }
+      }, {
+        "slot" : "WR",
+        "player" : {
+          "playerId" : "9997",
+          "name" : "Zay Flowers",
+          "position" : "WR",
+          "nflTeam" : "BAL",
+          "age" : 26.3,
+          "marketValue" : 4388,
+          "projectedValue" : 5073
+        }
+      }, {
+        "slot" : "TE",
+        "player" : {
+          "playerId" : "1466",
+          "name" : "Travis Kelce",
+          "position" : "TE",
+          "nflTeam" : "KC",
+          "age" : 37.2,
+          "marketValue" : 1426,
+          "projectedValue" : 2054
+        }
+      }, {
+        "slot" : "FLEX",
+        "player" : {
+          "playerId" : "2216",
+          "name" : "Mike Evans",
+          "position" : "WR",
+          "nflTeam" : "SF",
+          "age" : 33.3,
+          "marketValue" : 1709,
+          "projectedValue" : 2565
+        }
+      }, {
+        "slot" : "FLEX",
+        "player" : {
+          "playerId" : "12512",
+          "name" : "Quinshon Judkins",
+          "position" : "RB",
+          "nflTeam" : "CLE",
+          "age" : 23.1,
+          "marketValue" : 2761,
+          "projectedValue" : 2527
+        }
+      }, {
+        "slot" : "K",
+        "player" : {
+          "playerId" : "13968",
+          "name" : "Drew Stevens",
+          "position" : "K",
+          "nflTeam" : "WAS",
+          "age" : 23.0,
+          "marketValue" : 0,
+          "projectedValue" : 0
+        }
+      }, {
+        "slot" : "DEF",
+        "player" : {
+          "playerId" : "PIT",
+          "name" : "Pittsburgh Steelers",
+          "position" : "DEF",
+          "nflTeam" : "PIT",
+          "age" : null,
+          "marketValue" : 0,
+          "projectedValue" : 0
+        }
+      } ],
+      "bench" : [ {
+        "playerId" : "13298",
+        "name" : "KC Concepcion Jr.",
+        "position" : "WR",
+        "nflTeam" : "CLE",
+        "age" : 22.2,
+        "marketValue" : 3040,
+        "projectedValue" : 2509
+      }, {
+        "playerId" : "12534",
+        "name" : "Kyle Monangai",
+        "position" : "RB",
+        "nflTeam" : "CHI",
+        "age" : 24.5,
+        "marketValue" : 2149,
+        "projectedValue" : 2129
+      }, {
+        "playerId" : "11646",
+        "name" : "Jalen Coker",
+        "position" : "WR",
+        "nflTeam" : "CAR",
+        "age" : 25.1,
+        "marketValue" : 1844,
+        "projectedValue" : 1737
+      }, {
+        "playerId" : "6797",
+        "name" : "Justin Herbert",
+        "position" : "QB",
+        "nflTeam" : "LAC",
+        "age" : 28.8,
+        "marketValue" : 1900,
+        "projectedValue" : 1068
+      }, {
+        "playerId" : "9502",
+        "name" : "Tank Dell",
+        "position" : "WR",
+        "nflTeam" : "HOU",
+        "age" : 27.1,
+        "marketValue" : 1057,
+        "projectedValue" : 716
+      }, {
+        "playerId" : "13311",
+        "name" : "Chris Bell",
+        "position" : "WR",
+        "nflTeam" : "MIA",
+        "age" : 22.5,
+        "marketValue" : 1202,
+        "projectedValue" : 601
+      }, {
+        "playerId" : "2505",
+        "name" : "Darren Waller",
+        "position" : "TE",
+        "nflTeam" : "CAR",
+        "age" : 34.3,
+        "marketValue" : 764,
+        "projectedValue" : 496
+      }, {
+        "playerId" : "12535",
+        "name" : "Isaac TeSlaa",
+        "position" : "WR",
+        "nflTeam" : "DET",
+        "age" : 24.8,
+        "marketValue" : 704,
+        "projectedValue" : 352
+      }, {
+        "playerId" : "4037",
+        "name" : "Chris Godwin Jr.",
+        "position" : "WR",
+        "nflTeam" : "TB",
+        "age" : 30.8,
+        "marketValue" : 636,
+        "projectedValue" : 350
+      }, {
+        "playerId" : "12497",
+        "name" : "Tory Horton",
+        "position" : "WR",
+        "nflTeam" : "SEA",
+        "age" : 24.0,
+        "marketValue" : 426,
+        "projectedValue" : 213
+      }, {
+        "playerId" : "13402",
+        "name" : "Skyler Bell",
+        "position" : "WR",
+        "nflTeam" : "BUF",
+        "age" : 24.4,
+        "marketValue" : 311,
+        "projectedValue" : 156
+      } ],
+      "picks" : [ ]
+    }, {
+      "season" : 2027,
+      "yearOffset" : 1,
+      "strength" : 36788,
+      "rank" : 5,
+      "tier" : "FRINGE",
+      "starterValue" : 31816,
+      "benchValue" : 2435,
+      "pickValue" : 2537,
+      "averageStarterAge" : 28.2,
+      "starters" : [ {
+        "slot" : "QB",
+        "player" : {
+          "playerId" : "6804",
+          "name" : "Jordan Love",
+          "position" : "QB",
+          "nflTeam" : "GB",
+          "age" : 29.1,
+          "marketValue" : 2735,
+          "projectedValue" : 2735
+        }
+      }, {
+        "slot" : "RB",
+        "player" : {
+          "playerId" : "8151",
+          "name" : "Kenneth Walker III",
+          "position" : "RB",
+          "nflTeam" : "KC",
+          "age" : 27.1,
+          "marketValue" : 6489,
+          "projectedValue" : 5493
+        }
+      }, {
+        "slot" : "RB",
+        "player" : {
+          "playerId" : "8138",
+          "name" : "James Cook III",
+          "position" : "RB",
+          "nflTeam" : "BUF",
+          "age" : 28.2,
+          "marketValue" : 5745,
+          "projectedValue" : 4690
+        }
+      }, {
+        "slot" : "WR",
+        "player" : {
+          "playerId" : "6786",
+          "name" : "CeeDee Lamb",
+          "position" : "WR",
+          "nflTeam" : "DAL",
+          "age" : 28.7,
+          "marketValue" : 7134,
+          "projectedValue" : 7134
+        }
+      }, {
+        "slot" : "WR",
+        "player" : {
+          "playerId" : "9997",
+          "name" : "Zay Flowers",
+          "position" : "WR",
+          "nflTeam" : "BAL",
+          "age" : 27.3,
+          "marketValue" : 4388,
+          "projectedValue" : 4388
+        }
+      }, {
+        "slot" : "TE",
+        "player" : {
+          "playerId" : "1466",
+          "name" : "Travis Kelce",
+          "position" : "TE",
+          "nflTeam" : "KC",
+          "age" : 38.2,
+          "marketValue" : 1426,
+          "projectedValue" : 1426
+        }
+      }, {
+        "slot" : "FLEX",
+        "player" : {
+          "playerId" : "13298",
+          "name" : "KC Concepcion Jr.",
+          "position" : "WR",
+          "nflTeam" : "CLE",
+          "age" : 23.2,
+          "marketValue" : 3040,
+          "projectedValue" : 3188
+        }
+      }, {
+        "slot" : "FLEX",
+        "player" : {
+          "playerId" : "12512",
+          "name" : "Quinshon Judkins",
+          "position" : "RB",
+          "nflTeam" : "CLE",
+          "age" : 24.1,
+          "marketValue" : 2761,
+          "projectedValue" : 2761
+        }
+      }, {
+        "slot" : "K",
+        "player" : {
+          "playerId" : "13968",
+          "name" : "Drew Stevens",
+          "position" : "K",
+          "nflTeam" : "WAS",
+          "age" : 24.0,
+          "marketValue" : 0,
+          "projectedValue" : 0
+        }
+      }, {
+        "slot" : "DEF",
+        "player" : {
+          "playerId" : "PIT",
+          "name" : "Pittsburgh Steelers",
+          "position" : "DEF",
+          "nflTeam" : "PIT",
+          "age" : null,
+          "marketValue" : 0,
+          "projectedValue" : 0
+        }
+      } ],
+      "bench" : [ {
+        "playerId" : "12534",
+        "name" : "Kyle Monangai",
+        "position" : "RB",
+        "nflTeam" : "CHI",
+        "age" : 25.5,
+        "marketValue" : 2149,
+        "projectedValue" : 2149
+      }, {
+        "playerId" : "6797",
+        "name" : "Justin Herbert",
+        "position" : "QB",
+        "nflTeam" : "LAC",
+        "age" : 29.8,
+        "marketValue" : 1900,
+        "projectedValue" : 1900
+      }, {
+        "playerId" : "11646",
+        "name" : "Jalen Coker",
+        "position" : "WR",
+        "nflTeam" : "CAR",
+        "age" : 26.1,
+        "marketValue" : 1844,
+        "projectedValue" : 1844
+      }, {
+        "playerId" : "2216",
+        "name" : "Mike Evans",
+        "position" : "WR",
+        "nflTeam" : "SF",
+        "age" : 34.3,
+        "marketValue" : 1709,
+        "projectedValue" : 1344
+      }, {
+        "playerId" : "13311",
+        "name" : "Chris Bell",
+        "position" : "WR",
+        "nflTeam" : "MIA",
+        "age" : 23.5,
+        "marketValue" : 1202,
+        "projectedValue" : 1250
+      }, {
+        "playerId" : "9502",
+        "name" : "Tank Dell",
+        "position" : "WR",
+        "nflTeam" : "HOU",
+        "age" : 28.1,
+        "marketValue" : 1057,
+        "projectedValue" : 1057
+      }, {
+        "playerId" : "12535",
+        "name" : "Isaac TeSlaa",
+        "position" : "WR",
+        "nflTeam" : "DET",
+        "age" : 25.8,
+        "marketValue" : 704,
+        "projectedValue" : 707
+      }, {
+        "playerId" : "2505",
+        "name" : "Darren Waller",
+        "position" : "TE",
+        "nflTeam" : "CAR",
+        "age" : 35.3,
+        "marketValue" : 764,
+        "projectedValue" : 643
+      }, {
+        "playerId" : "4037",
+        "name" : "Chris Godwin Jr.",
+        "position" : "WR",
+        "nflTeam" : "TB",
+        "age" : 31.8,
+        "marketValue" : 636,
+        "projectedValue" : 530
+      }, {
+        "playerId" : "12497",
+        "name" : "Tory Horton",
+        "position" : "WR",
+        "nflTeam" : "SEA",
+        "age" : 25.0,
+        "marketValue" : 426,
+        "projectedValue" : 436
+      }, {
+        "playerId" : "13402",
+        "name" : "Skyler Bell",
+        "position" : "WR",
+        "nflTeam" : "BUF",
+        "age" : 25.4,
+        "marketValue" : 311,
+        "projectedValue" : 315
+      } ],
+      "picks" : [ {
+        "season" : 2027,
+        "round" : 1,
+        "originalRosterId" : 2,
+        "tier" : "LATE",
+        "value" : 2572,
+        "label" : "2027 1st (Late)"
+      }, {
+        "season" : 2027,
+        "round" : 2,
+        "originalRosterId" : 2,
+        "tier" : "LATE",
+        "value" : 1490,
+        "label" : "2027 2nd (Late)"
+      }, {
+        "season" : 2027,
+        "round" : 3,
+        "originalRosterId" : 2,
+        "tier" : "LATE",
+        "value" : 1012,
+        "label" : "2027 3rd (Late)"
+      } ]
+    }, {
+      "season" : 2028,
+      "yearOffset" : 2,
+      "strength" : 36525,
+      "rank" : 5,
+      "tier" : "FRINGE",
+      "starterValue" : 29293,
+      "benchValue" : 2335,
+      "pickValue" : 4897,
+      "averageStarterAge" : 29.2,
+      "starters" : [ {
+        "slot" : "QB",
+        "player" : {
+          "playerId" : "6804",
+          "name" : "Jordan Love",
+          "position" : "QB",
+          "nflTeam" : "GB",
+          "age" : 30.1,
+          "marketValue" : 2735,
+          "projectedValue" : 2735
+        }
+      }, {
+        "slot" : "RB",
+        "player" : {
+          "playerId" : "8151",
+          "name" : "Kenneth Walker III",
+          "position" : "RB",
+          "nflTeam" : "KC",
+          "age" : 28.1,
+          "marketValue" : 6489,
+          "projectedValue" : 4498
+        }
+      }, {
+        "slot" : "RB",
+        "player" : {
+          "playerId" : "8138",
+          "name" : "James Cook III",
+          "position" : "RB",
+          "nflTeam" : "BUF",
+          "age" : 29.2,
+          "marketValue" : 5745,
+          "projectedValue" : 3666
+        }
+      }, {
+        "slot" : "WR",
+        "player" : {
+          "playerId" : "6786",
+          "name" : "CeeDee Lamb",
+          "position" : "WR",
+          "nflTeam" : "DAL",
+          "age" : 29.7,
+          "marketValue" : 7134,
+          "projectedValue" : 6547
+        }
+      }, {
+        "slot" : "WR",
+        "player" : {
+          "playerId" : "9997",
+          "name" : "Zay Flowers",
+          "position" : "WR",
+          "nflTeam" : "BAL",
+          "age" : 28.3,
+          "marketValue" : 4388,
+          "projectedValue" : 4388
+        }
+      }, {
+        "slot" : "TE",
+        "player" : {
+          "playerId" : "1466",
+          "name" : "Travis Kelce",
+          "position" : "TE",
+          "nflTeam" : "KC",
+          "age" : 39.2,
+          "marketValue" : 1426,
+          "projectedValue" : 1426
+        }
+      }, {
+        "slot" : "FLEX",
+        "player" : {
+          "playerId" : "13298",
+          "name" : "KC Concepcion Jr.",
+          "position" : "WR",
+          "nflTeam" : "CLE",
+          "age" : 24.2,
+          "marketValue" : 3040,
+          "projectedValue" : 3272
+        }
+      }, {
+        "slot" : "FLEX",
+        "player" : {
+          "playerId" : "12512",
+          "name" : "Quinshon Judkins",
+          "position" : "RB",
+          "nflTeam" : "CLE",
+          "age" : 25.1,
+          "marketValue" : 2761,
+          "projectedValue" : 2761
+        }
+      }, {
+        "slot" : "K",
+        "player" : {
+          "playerId" : "13968",
+          "name" : "Drew Stevens",
+          "position" : "K",
+          "nflTeam" : "WAS",
+          "age" : 25.0,
+          "marketValue" : 0,
+          "projectedValue" : 0
+        }
+      }, {
+        "slot" : "DEF",
+        "player" : {
+          "playerId" : "PIT",
+          "name" : "Pittsburgh Steelers",
+          "position" : "DEF",
+          "nflTeam" : "PIT",
+          "age" : null,
+          "marketValue" : 0,
+          "projectedValue" : 0
+        }
+      } ],
+      "bench" : [ {
+        "playerId" : "12534",
+        "name" : "Kyle Monangai",
+        "position" : "RB",
+        "nflTeam" : "CHI",
+        "age" : 26.5,
+        "marketValue" : 2149,
+        "projectedValue" : 1980
+      }, {
+        "playerId" : "6797",
+        "name" : "Justin Herbert",
+        "position" : "QB",
+        "nflTeam" : "LAC",
+        "age" : 30.8,
+        "marketValue" : 1900,
+        "projectedValue" : 1900
+      }, {
+        "playerId" : "11646",
+        "name" : "Jalen Coker",
+        "position" : "WR",
+        "nflTeam" : "CAR",
+        "age" : 27.1,
+        "marketValue" : 1844,
+        "projectedValue" : 1844
+      }, {
+        "playerId" : "13311",
+        "name" : "Chris Bell",
+        "position" : "WR",
+        "nflTeam" : "MIA",
+        "age" : 24.5,
+        "marketValue" : 1202,
+        "projectedValue" : 1283
+      }, {
+        "playerId" : "2216",
+        "name" : "Mike Evans",
+        "position" : "WR",
+        "nflTeam" : "SF",
+        "age" : 35.3,
+        "marketValue" : 1709,
+        "projectedValue" : 1094
+      }, {
+        "playerId" : "9502",
+        "name" : "Tank Dell",
+        "position" : "WR",
+        "nflTeam" : "HOU",
+        "age" : 29.1,
+        "marketValue" : 1057,
+        "projectedValue" : 1041
+      }, {
+        "playerId" : "12535",
+        "name" : "Isaac TeSlaa",
+        "position" : "WR",
+        "nflTeam" : "DET",
+        "age" : 26.8,
+        "marketValue" : 704,
+        "projectedValue" : 707
+      }, {
+        "playerId" : "2505",
+        "name" : "Darren Waller",
+        "position" : "TE",
+        "nflTeam" : "CAR",
+        "age" : 36.3,
+        "marketValue" : 764,
+        "projectedValue" : 643
+      }, {
+        "playerId" : "12497",
+        "name" : "Tory Horton",
+        "position" : "WR",
+        "nflTeam" : "SEA",
+        "age" : 26.0,
+        "marketValue" : 426,
+        "projectedValue" : 436
+      }, {
+        "playerId" : "4037",
+        "name" : "Chris Godwin Jr.",
+        "position" : "WR",
+        "nflTeam" : "TB",
+        "age" : 32.8,
+        "marketValue" : 636,
+        "projectedValue" : 430
+      }, {
+        "playerId" : "13402",
+        "name" : "Skyler Bell",
+        "position" : "WR",
+        "nflTeam" : "BUF",
+        "age" : 26.4,
+        "marketValue" : 311,
+        "projectedValue" : 315
+      } ],
+      "picks" : [ {
+        "season" : 2027,
+        "round" : 1,
+        "originalRosterId" : 2,
+        "tier" : "LATE",
+        "value" : 2572,
+        "label" : "2027 1st (Late)"
+      }, {
+        "season" : 2027,
+        "round" : 2,
+        "originalRosterId" : 2,
+        "tier" : "LATE",
+        "value" : 1490,
+        "label" : "2027 2nd (Late)"
+      }, {
+        "season" : 2027,
+        "round" : 3,
+        "originalRosterId" : 2,
+        "tier" : "LATE",
+        "value" : 1012,
+        "label" : "2027 3rd (Late)"
+      }, {
+        "season" : 2028,
+        "round" : 1,
+        "originalRosterId" : 2,
+        "tier" : "UNKNOWN",
+        "value" : 2290,
+        "label" : "2028 1st"
+      }, {
+        "season" : 2028,
+        "round" : 2,
+        "originalRosterId" : 2,
+        "tier" : "UNKNOWN",
+        "value" : 1437,
+        "label" : "2028 2nd"
+      }, {
+        "season" : 2028,
+        "round" : 3,
+        "originalRosterId" : 2,
+        "tier" : "UNKNOWN",
+        "value" : 993,
+        "label" : "2028 3rd"
+      } ]
+    } ]
+  }, {
     "rosterId" : 12,
     "ownerId" : "900000000000000008",
     "ownerName" : "manager8",
@@ -1512,16 +2220,16 @@
       "tier" : "CONTENDER",
       "trend" : "STEADY",
       "label" : "Contender",
-      "reasons" : [ "Projected 3rd of 12 in 2026, which is contender range.", "Stays close, at 4th by 2028.", "Starters average 25.5 years old, the 3rd youngest in the league." ]
+      "reasons" : [ "Projected 4th of 12 in 2026, which is contender range.", "Holds at 4th through 2028.", "Starters average 25.5 years old, the 3rd youngest in the league." ]
     },
     "seasons" : [ {
       "season" : 2026,
       "yearOffset" : 0,
-      "strength" : 36740,
-      "rank" : 3,
+      "strength" : 38099,
+      "rank" : 4,
       "tier" : "CONTENDER",
-      "starterValue" : 34108,
-      "benchValue" : 2632,
+      "starterValue" : 36313,
+      "benchValue" : 1786,
       "pickValue" : 0,
       "averageStarterAge" : 25.5,
       "starters" : [ {
@@ -1533,7 +2241,7 @@
           "nflTeam" : "WAS",
           "age" : 26.0,
           "marketValue" : 2556,
-          "projectedValue" : 2556
+          "projectedValue" : 2254
         }
       }, {
         "slot" : "RB",
@@ -1544,7 +2252,7 @@
           "nflTeam" : "ATL",
           "age" : 24.9,
           "marketValue" : 10055,
-          "projectedValue" : 10055
+          "projectedValue" : 10119
         }
       }, {
         "slot" : "RB",
@@ -1555,7 +2263,7 @@
           "nflTeam" : "IND",
           "age" : 27.9,
           "marketValue" : 4672,
-          "projectedValue" : 4672
+          "projectedValue" : 6143
         }
       }, {
         "slot" : "WR",
@@ -1566,7 +2274,7 @@
           "nflTeam" : "JAX",
           "age" : 24.7,
           "marketValue" : 4052,
-          "projectedValue" : 4052
+          "projectedValue" : 4548
         }
       }, {
         "slot" : "WR",
@@ -1577,7 +2285,7 @@
           "nflTeam" : "DAL",
           "age" : 25.8,
           "marketValue" : 3939,
-          "projectedValue" : 3939
+          "projectedValue" : 4451
         }
       }, {
         "slot" : "TE",
@@ -1588,7 +2296,7 @@
           "nflTeam" : "IND",
           "age" : 24.6,
           "marketValue" : 2928,
-          "projectedValue" : 2928
+          "projectedValue" : 2487
         }
       }, {
         "slot" : "FLEX",
@@ -1599,7 +2307,7 @@
           "nflTeam" : "JAX",
           "age" : 23.8,
           "marketValue" : 3626,
-          "projectedValue" : 3626
+          "projectedValue" : 4039
         }
       }, {
         "slot" : "FLEX",
@@ -1610,7 +2318,7 @@
           "nflTeam" : "KC",
           "age" : 26.6,
           "marketValue" : 2280,
-          "projectedValue" : 2280
+          "projectedValue" : 2271
         }
       }, {
         "slot" : "K",
@@ -1642,15 +2350,7 @@
         "nflTeam" : "LV",
         "age" : 23.2,
         "marketValue" : 2430,
-        "projectedValue" : 2430
-      }, {
-        "playerId" : "12492",
-        "name" : "Pat Bryant",
-        "position" : "WR",
-        "nflTeam" : "DEN",
-        "age" : 24.0,
-        "marketValue" : 1681,
-        "projectedValue" : 1681
+        "projectedValue" : 1480
       }, {
         "playerId" : "5947",
         "name" : "Jakobi Meyers",
@@ -1658,39 +2358,15 @@
         "nflTeam" : "JAX",
         "age" : 30.1,
         "marketValue" : 1407,
-        "projectedValue" : 1407
+        "projectedValue" : 1316
       }, {
-        "playerId" : "13317",
-        "name" : "Ted Hurst III",
+        "playerId" : "12492",
+        "name" : "Pat Bryant",
         "position" : "WR",
-        "nflTeam" : "TB",
-        "age" : 22.5,
-        "marketValue" : 1295,
-        "projectedValue" : 1295
-      }, {
-        "playerId" : "8121",
-        "name" : "Romeo Doubs",
-        "position" : "WR",
-        "nflTeam" : "NE",
-        "age" : 26.7,
-        "marketValue" : 1134,
-        "projectedValue" : 1134
-      }, {
-        "playerId" : "6803",
-        "name" : "Brandon Aiyuk",
-        "position" : "WR",
-        "nflTeam" : "WAS",
-        "age" : 28.7,
-        "marketValue" : 1063,
-        "projectedValue" : 1063
-      }, {
-        "playerId" : "11624",
-        "name" : "Xavier Worthy",
-        "position" : "WR",
-        "nflTeam" : "KC",
-        "age" : 23.6,
-        "marketValue" : 1047,
-        "projectedValue" : 1047
+        "nflTeam" : "DEN",
+        "age" : 24.0,
+        "marketValue" : 1681,
+        "projectedValue" : 1203
       }, {
         "playerId" : "1166",
         "name" : "Kirk Cousins",
@@ -1698,7 +2374,23 @@
         "nflTeam" : "MIN",
         "age" : 38.3,
         "marketValue" : 1039,
-        "projectedValue" : 1039
+        "projectedValue" : 1113
+      }, {
+        "playerId" : "6803",
+        "name" : "Brandon Aiyuk",
+        "position" : "WR",
+        "nflTeam" : "WAS",
+        "age" : 28.7,
+        "marketValue" : 1063,
+        "projectedValue" : 703
+      }, {
+        "playerId" : "13317",
+        "name" : "Ted Hurst III",
+        "position" : "WR",
+        "nflTeam" : "TB",
+        "age" : 22.5,
+        "marketValue" : 1295,
+        "projectedValue" : 653
       }, {
         "playerId" : "4993",
         "name" : "Mike Gesicki",
@@ -1706,7 +2398,23 @@
         "nflTeam" : "CIN",
         "age" : 31.2,
         "marketValue" : 832,
-        "projectedValue" : 832
+        "projectedValue" : 640
+      }, {
+        "playerId" : "8121",
+        "name" : "Romeo Doubs",
+        "position" : "WR",
+        "nflTeam" : "NE",
+        "age" : 26.7,
+        "marketValue" : 1134,
+        "projectedValue" : 610
+      }, {
+        "playerId" : "11624",
+        "name" : "Xavier Worthy",
+        "position" : "WR",
+        "nflTeam" : "KC",
+        "age" : 23.6,
+        "marketValue" : 1047,
+        "projectedValue" : 594
       }, {
         "playerId" : "13320",
         "name" : "Zachariah Branch",
@@ -1714,7 +2422,7 @@
         "nflTeam" : "ATL",
         "age" : 22.7,
         "marketValue" : 799,
-        "projectedValue" : 799
+        "projectedValue" : 400
       }, {
         "playerId" : "12520",
         "name" : "Xavier Restrepo",
@@ -1722,7 +2430,7 @@
         "nflTeam" : "TEN",
         "age" : 24.7,
         "marketValue" : 433,
-        "projectedValue" : 433
+        "projectedValue" : 217
       }, {
         "playerId" : "LAR",
         "name" : "Los Angeles Rams",
@@ -2236,1374 +2944,6 @@
       } ]
     } ]
   }, {
-    "rosterId" : 2,
-    "ownerId" : "900000000000000003",
-    "ownerName" : "manager3",
-    "teamName" : "Team 3",
-    "window" : {
-      "tier" : "CONTENDER",
-      "trend" : "STEADY",
-      "label" : "Contender",
-      "reasons" : [ "Projected 4th of 12 in 2026, which is contender range.", "Stays close, at 5th by 2028.", "Starters average 27.2 years old, the 3rd oldest in the league." ]
-    },
-    "seasons" : [ {
-      "season" : 2026,
-      "yearOffset" : 0,
-      "strength" : 36258,
-      "rank" : 4,
-      "tier" : "CONTENDER",
-      "starterValue" : 33718,
-      "benchValue" : 2540,
-      "pickValue" : 0,
-      "averageStarterAge" : 27.2,
-      "starters" : [ {
-        "slot" : "QB",
-        "player" : {
-          "playerId" : "6804",
-          "name" : "Jordan Love",
-          "position" : "QB",
-          "nflTeam" : "GB",
-          "age" : 28.1,
-          "marketValue" : 2735,
-          "projectedValue" : 2735
-        }
-      }, {
-        "slot" : "RB",
-        "player" : {
-          "playerId" : "8151",
-          "name" : "Kenneth Walker III",
-          "position" : "RB",
-          "nflTeam" : "KC",
-          "age" : 26.1,
-          "marketValue" : 6489,
-          "projectedValue" : 6489
-        }
-      }, {
-        "slot" : "RB",
-        "player" : {
-          "playerId" : "8138",
-          "name" : "James Cook III",
-          "position" : "RB",
-          "nflTeam" : "BUF",
-          "age" : 27.2,
-          "marketValue" : 5745,
-          "projectedValue" : 5745
-        }
-      }, {
-        "slot" : "WR",
-        "player" : {
-          "playerId" : "6786",
-          "name" : "CeeDee Lamb",
-          "position" : "WR",
-          "nflTeam" : "DAL",
-          "age" : 27.7,
-          "marketValue" : 7134,
-          "projectedValue" : 7134
-        }
-      }, {
-        "slot" : "WR",
-        "player" : {
-          "playerId" : "9997",
-          "name" : "Zay Flowers",
-          "position" : "WR",
-          "nflTeam" : "BAL",
-          "age" : 26.3,
-          "marketValue" : 4388,
-          "projectedValue" : 4388
-        }
-      }, {
-        "slot" : "TE",
-        "player" : {
-          "playerId" : "1466",
-          "name" : "Travis Kelce",
-          "position" : "TE",
-          "nflTeam" : "KC",
-          "age" : 37.2,
-          "marketValue" : 1426,
-          "projectedValue" : 1426
-        }
-      }, {
-        "slot" : "FLEX",
-        "player" : {
-          "playerId" : "13298",
-          "name" : "KC Concepcion Jr.",
-          "position" : "WR",
-          "nflTeam" : "CLE",
-          "age" : 22.2,
-          "marketValue" : 3040,
-          "projectedValue" : 3040
-        }
-      }, {
-        "slot" : "FLEX",
-        "player" : {
-          "playerId" : "12512",
-          "name" : "Quinshon Judkins",
-          "position" : "RB",
-          "nflTeam" : "CLE",
-          "age" : 23.1,
-          "marketValue" : 2761,
-          "projectedValue" : 2761
-        }
-      }, {
-        "slot" : "K",
-        "player" : {
-          "playerId" : "13968",
-          "name" : "Drew Stevens",
-          "position" : "K",
-          "nflTeam" : "WAS",
-          "age" : 23.0,
-          "marketValue" : 0,
-          "projectedValue" : 0
-        }
-      }, {
-        "slot" : "DEF",
-        "player" : {
-          "playerId" : "PIT",
-          "name" : "Pittsburgh Steelers",
-          "position" : "DEF",
-          "nflTeam" : "PIT",
-          "age" : null,
-          "marketValue" : 0,
-          "projectedValue" : 0
-        }
-      } ],
-      "bench" : [ {
-        "playerId" : "12534",
-        "name" : "Kyle Monangai",
-        "position" : "RB",
-        "nflTeam" : "CHI",
-        "age" : 24.5,
-        "marketValue" : 2149,
-        "projectedValue" : 2149
-      }, {
-        "playerId" : "6797",
-        "name" : "Justin Herbert",
-        "position" : "QB",
-        "nflTeam" : "LAC",
-        "age" : 28.8,
-        "marketValue" : 1900,
-        "projectedValue" : 1900
-      }, {
-        "playerId" : "11646",
-        "name" : "Jalen Coker",
-        "position" : "WR",
-        "nflTeam" : "CAR",
-        "age" : 25.1,
-        "marketValue" : 1844,
-        "projectedValue" : 1844
-      }, {
-        "playerId" : "2216",
-        "name" : "Mike Evans",
-        "position" : "WR",
-        "nflTeam" : "SF",
-        "age" : 33.3,
-        "marketValue" : 1709,
-        "projectedValue" : 1709
-      }, {
-        "playerId" : "13311",
-        "name" : "Chris Bell",
-        "position" : "WR",
-        "nflTeam" : "MIA",
-        "age" : 22.5,
-        "marketValue" : 1202,
-        "projectedValue" : 1202
-      }, {
-        "playerId" : "9502",
-        "name" : "Tank Dell",
-        "position" : "WR",
-        "nflTeam" : "HOU",
-        "age" : 27.1,
-        "marketValue" : 1057,
-        "projectedValue" : 1057
-      }, {
-        "playerId" : "2505",
-        "name" : "Darren Waller",
-        "position" : "TE",
-        "nflTeam" : "CAR",
-        "age" : 34.3,
-        "marketValue" : 764,
-        "projectedValue" : 764
-      }, {
-        "playerId" : "12535",
-        "name" : "Isaac TeSlaa",
-        "position" : "WR",
-        "nflTeam" : "DET",
-        "age" : 24.8,
-        "marketValue" : 704,
-        "projectedValue" : 704
-      }, {
-        "playerId" : "4037",
-        "name" : "Chris Godwin Jr.",
-        "position" : "WR",
-        "nflTeam" : "TB",
-        "age" : 30.8,
-        "marketValue" : 636,
-        "projectedValue" : 636
-      }, {
-        "playerId" : "12497",
-        "name" : "Tory Horton",
-        "position" : "WR",
-        "nflTeam" : "SEA",
-        "age" : 24.0,
-        "marketValue" : 426,
-        "projectedValue" : 426
-      }, {
-        "playerId" : "13402",
-        "name" : "Skyler Bell",
-        "position" : "WR",
-        "nflTeam" : "BUF",
-        "age" : 24.4,
-        "marketValue" : 311,
-        "projectedValue" : 311
-      } ],
-      "picks" : [ ]
-    }, {
-      "season" : 2027,
-      "yearOffset" : 1,
-      "strength" : 36788,
-      "rank" : 5,
-      "tier" : "FRINGE",
-      "starterValue" : 31816,
-      "benchValue" : 2435,
-      "pickValue" : 2537,
-      "averageStarterAge" : 28.2,
-      "starters" : [ {
-        "slot" : "QB",
-        "player" : {
-          "playerId" : "6804",
-          "name" : "Jordan Love",
-          "position" : "QB",
-          "nflTeam" : "GB",
-          "age" : 29.1,
-          "marketValue" : 2735,
-          "projectedValue" : 2735
-        }
-      }, {
-        "slot" : "RB",
-        "player" : {
-          "playerId" : "8151",
-          "name" : "Kenneth Walker III",
-          "position" : "RB",
-          "nflTeam" : "KC",
-          "age" : 27.1,
-          "marketValue" : 6489,
-          "projectedValue" : 5493
-        }
-      }, {
-        "slot" : "RB",
-        "player" : {
-          "playerId" : "8138",
-          "name" : "James Cook III",
-          "position" : "RB",
-          "nflTeam" : "BUF",
-          "age" : 28.2,
-          "marketValue" : 5745,
-          "projectedValue" : 4690
-        }
-      }, {
-        "slot" : "WR",
-        "player" : {
-          "playerId" : "6786",
-          "name" : "CeeDee Lamb",
-          "position" : "WR",
-          "nflTeam" : "DAL",
-          "age" : 28.7,
-          "marketValue" : 7134,
-          "projectedValue" : 7134
-        }
-      }, {
-        "slot" : "WR",
-        "player" : {
-          "playerId" : "9997",
-          "name" : "Zay Flowers",
-          "position" : "WR",
-          "nflTeam" : "BAL",
-          "age" : 27.3,
-          "marketValue" : 4388,
-          "projectedValue" : 4388
-        }
-      }, {
-        "slot" : "TE",
-        "player" : {
-          "playerId" : "1466",
-          "name" : "Travis Kelce",
-          "position" : "TE",
-          "nflTeam" : "KC",
-          "age" : 38.2,
-          "marketValue" : 1426,
-          "projectedValue" : 1426
-        }
-      }, {
-        "slot" : "FLEX",
-        "player" : {
-          "playerId" : "13298",
-          "name" : "KC Concepcion Jr.",
-          "position" : "WR",
-          "nflTeam" : "CLE",
-          "age" : 23.2,
-          "marketValue" : 3040,
-          "projectedValue" : 3188
-        }
-      }, {
-        "slot" : "FLEX",
-        "player" : {
-          "playerId" : "12512",
-          "name" : "Quinshon Judkins",
-          "position" : "RB",
-          "nflTeam" : "CLE",
-          "age" : 24.1,
-          "marketValue" : 2761,
-          "projectedValue" : 2761
-        }
-      }, {
-        "slot" : "K",
-        "player" : {
-          "playerId" : "13968",
-          "name" : "Drew Stevens",
-          "position" : "K",
-          "nflTeam" : "WAS",
-          "age" : 24.0,
-          "marketValue" : 0,
-          "projectedValue" : 0
-        }
-      }, {
-        "slot" : "DEF",
-        "player" : {
-          "playerId" : "PIT",
-          "name" : "Pittsburgh Steelers",
-          "position" : "DEF",
-          "nflTeam" : "PIT",
-          "age" : null,
-          "marketValue" : 0,
-          "projectedValue" : 0
-        }
-      } ],
-      "bench" : [ {
-        "playerId" : "12534",
-        "name" : "Kyle Monangai",
-        "position" : "RB",
-        "nflTeam" : "CHI",
-        "age" : 25.5,
-        "marketValue" : 2149,
-        "projectedValue" : 2149
-      }, {
-        "playerId" : "6797",
-        "name" : "Justin Herbert",
-        "position" : "QB",
-        "nflTeam" : "LAC",
-        "age" : 29.8,
-        "marketValue" : 1900,
-        "projectedValue" : 1900
-      }, {
-        "playerId" : "11646",
-        "name" : "Jalen Coker",
-        "position" : "WR",
-        "nflTeam" : "CAR",
-        "age" : 26.1,
-        "marketValue" : 1844,
-        "projectedValue" : 1844
-      }, {
-        "playerId" : "2216",
-        "name" : "Mike Evans",
-        "position" : "WR",
-        "nflTeam" : "SF",
-        "age" : 34.3,
-        "marketValue" : 1709,
-        "projectedValue" : 1344
-      }, {
-        "playerId" : "13311",
-        "name" : "Chris Bell",
-        "position" : "WR",
-        "nflTeam" : "MIA",
-        "age" : 23.5,
-        "marketValue" : 1202,
-        "projectedValue" : 1250
-      }, {
-        "playerId" : "9502",
-        "name" : "Tank Dell",
-        "position" : "WR",
-        "nflTeam" : "HOU",
-        "age" : 28.1,
-        "marketValue" : 1057,
-        "projectedValue" : 1057
-      }, {
-        "playerId" : "12535",
-        "name" : "Isaac TeSlaa",
-        "position" : "WR",
-        "nflTeam" : "DET",
-        "age" : 25.8,
-        "marketValue" : 704,
-        "projectedValue" : 707
-      }, {
-        "playerId" : "2505",
-        "name" : "Darren Waller",
-        "position" : "TE",
-        "nflTeam" : "CAR",
-        "age" : 35.3,
-        "marketValue" : 764,
-        "projectedValue" : 643
-      }, {
-        "playerId" : "4037",
-        "name" : "Chris Godwin Jr.",
-        "position" : "WR",
-        "nflTeam" : "TB",
-        "age" : 31.8,
-        "marketValue" : 636,
-        "projectedValue" : 530
-      }, {
-        "playerId" : "12497",
-        "name" : "Tory Horton",
-        "position" : "WR",
-        "nflTeam" : "SEA",
-        "age" : 25.0,
-        "marketValue" : 426,
-        "projectedValue" : 436
-      }, {
-        "playerId" : "13402",
-        "name" : "Skyler Bell",
-        "position" : "WR",
-        "nflTeam" : "BUF",
-        "age" : 25.4,
-        "marketValue" : 311,
-        "projectedValue" : 315
-      } ],
-      "picks" : [ {
-        "season" : 2027,
-        "round" : 1,
-        "originalRosterId" : 2,
-        "tier" : "LATE",
-        "value" : 2572,
-        "label" : "2027 1st (Late)"
-      }, {
-        "season" : 2027,
-        "round" : 2,
-        "originalRosterId" : 2,
-        "tier" : "LATE",
-        "value" : 1490,
-        "label" : "2027 2nd (Late)"
-      }, {
-        "season" : 2027,
-        "round" : 3,
-        "originalRosterId" : 2,
-        "tier" : "LATE",
-        "value" : 1012,
-        "label" : "2027 3rd (Late)"
-      } ]
-    }, {
-      "season" : 2028,
-      "yearOffset" : 2,
-      "strength" : 36525,
-      "rank" : 5,
-      "tier" : "FRINGE",
-      "starterValue" : 29293,
-      "benchValue" : 2335,
-      "pickValue" : 4897,
-      "averageStarterAge" : 29.2,
-      "starters" : [ {
-        "slot" : "QB",
-        "player" : {
-          "playerId" : "6804",
-          "name" : "Jordan Love",
-          "position" : "QB",
-          "nflTeam" : "GB",
-          "age" : 30.1,
-          "marketValue" : 2735,
-          "projectedValue" : 2735
-        }
-      }, {
-        "slot" : "RB",
-        "player" : {
-          "playerId" : "8151",
-          "name" : "Kenneth Walker III",
-          "position" : "RB",
-          "nflTeam" : "KC",
-          "age" : 28.1,
-          "marketValue" : 6489,
-          "projectedValue" : 4498
-        }
-      }, {
-        "slot" : "RB",
-        "player" : {
-          "playerId" : "8138",
-          "name" : "James Cook III",
-          "position" : "RB",
-          "nflTeam" : "BUF",
-          "age" : 29.2,
-          "marketValue" : 5745,
-          "projectedValue" : 3666
-        }
-      }, {
-        "slot" : "WR",
-        "player" : {
-          "playerId" : "6786",
-          "name" : "CeeDee Lamb",
-          "position" : "WR",
-          "nflTeam" : "DAL",
-          "age" : 29.7,
-          "marketValue" : 7134,
-          "projectedValue" : 6547
-        }
-      }, {
-        "slot" : "WR",
-        "player" : {
-          "playerId" : "9997",
-          "name" : "Zay Flowers",
-          "position" : "WR",
-          "nflTeam" : "BAL",
-          "age" : 28.3,
-          "marketValue" : 4388,
-          "projectedValue" : 4388
-        }
-      }, {
-        "slot" : "TE",
-        "player" : {
-          "playerId" : "1466",
-          "name" : "Travis Kelce",
-          "position" : "TE",
-          "nflTeam" : "KC",
-          "age" : 39.2,
-          "marketValue" : 1426,
-          "projectedValue" : 1426
-        }
-      }, {
-        "slot" : "FLEX",
-        "player" : {
-          "playerId" : "13298",
-          "name" : "KC Concepcion Jr.",
-          "position" : "WR",
-          "nflTeam" : "CLE",
-          "age" : 24.2,
-          "marketValue" : 3040,
-          "projectedValue" : 3272
-        }
-      }, {
-        "slot" : "FLEX",
-        "player" : {
-          "playerId" : "12512",
-          "name" : "Quinshon Judkins",
-          "position" : "RB",
-          "nflTeam" : "CLE",
-          "age" : 25.1,
-          "marketValue" : 2761,
-          "projectedValue" : 2761
-        }
-      }, {
-        "slot" : "K",
-        "player" : {
-          "playerId" : "13968",
-          "name" : "Drew Stevens",
-          "position" : "K",
-          "nflTeam" : "WAS",
-          "age" : 25.0,
-          "marketValue" : 0,
-          "projectedValue" : 0
-        }
-      }, {
-        "slot" : "DEF",
-        "player" : {
-          "playerId" : "PIT",
-          "name" : "Pittsburgh Steelers",
-          "position" : "DEF",
-          "nflTeam" : "PIT",
-          "age" : null,
-          "marketValue" : 0,
-          "projectedValue" : 0
-        }
-      } ],
-      "bench" : [ {
-        "playerId" : "12534",
-        "name" : "Kyle Monangai",
-        "position" : "RB",
-        "nflTeam" : "CHI",
-        "age" : 26.5,
-        "marketValue" : 2149,
-        "projectedValue" : 1980
-      }, {
-        "playerId" : "6797",
-        "name" : "Justin Herbert",
-        "position" : "QB",
-        "nflTeam" : "LAC",
-        "age" : 30.8,
-        "marketValue" : 1900,
-        "projectedValue" : 1900
-      }, {
-        "playerId" : "11646",
-        "name" : "Jalen Coker",
-        "position" : "WR",
-        "nflTeam" : "CAR",
-        "age" : 27.1,
-        "marketValue" : 1844,
-        "projectedValue" : 1844
-      }, {
-        "playerId" : "13311",
-        "name" : "Chris Bell",
-        "position" : "WR",
-        "nflTeam" : "MIA",
-        "age" : 24.5,
-        "marketValue" : 1202,
-        "projectedValue" : 1283
-      }, {
-        "playerId" : "2216",
-        "name" : "Mike Evans",
-        "position" : "WR",
-        "nflTeam" : "SF",
-        "age" : 35.3,
-        "marketValue" : 1709,
-        "projectedValue" : 1094
-      }, {
-        "playerId" : "9502",
-        "name" : "Tank Dell",
-        "position" : "WR",
-        "nflTeam" : "HOU",
-        "age" : 29.1,
-        "marketValue" : 1057,
-        "projectedValue" : 1041
-      }, {
-        "playerId" : "12535",
-        "name" : "Isaac TeSlaa",
-        "position" : "WR",
-        "nflTeam" : "DET",
-        "age" : 26.8,
-        "marketValue" : 704,
-        "projectedValue" : 707
-      }, {
-        "playerId" : "2505",
-        "name" : "Darren Waller",
-        "position" : "TE",
-        "nflTeam" : "CAR",
-        "age" : 36.3,
-        "marketValue" : 764,
-        "projectedValue" : 643
-      }, {
-        "playerId" : "12497",
-        "name" : "Tory Horton",
-        "position" : "WR",
-        "nflTeam" : "SEA",
-        "age" : 26.0,
-        "marketValue" : 426,
-        "projectedValue" : 436
-      }, {
-        "playerId" : "4037",
-        "name" : "Chris Godwin Jr.",
-        "position" : "WR",
-        "nflTeam" : "TB",
-        "age" : 32.8,
-        "marketValue" : 636,
-        "projectedValue" : 430
-      }, {
-        "playerId" : "13402",
-        "name" : "Skyler Bell",
-        "position" : "WR",
-        "nflTeam" : "BUF",
-        "age" : 26.4,
-        "marketValue" : 311,
-        "projectedValue" : 315
-      } ],
-      "picks" : [ {
-        "season" : 2027,
-        "round" : 1,
-        "originalRosterId" : 2,
-        "tier" : "LATE",
-        "value" : 2572,
-        "label" : "2027 1st (Late)"
-      }, {
-        "season" : 2027,
-        "round" : 2,
-        "originalRosterId" : 2,
-        "tier" : "LATE",
-        "value" : 1490,
-        "label" : "2027 2nd (Late)"
-      }, {
-        "season" : 2027,
-        "round" : 3,
-        "originalRosterId" : 2,
-        "tier" : "LATE",
-        "value" : 1012,
-        "label" : "2027 3rd (Late)"
-      }, {
-        "season" : 2028,
-        "round" : 1,
-        "originalRosterId" : 2,
-        "tier" : "UNKNOWN",
-        "value" : 2290,
-        "label" : "2028 1st"
-      }, {
-        "season" : 2028,
-        "round" : 2,
-        "originalRosterId" : 2,
-        "tier" : "UNKNOWN",
-        "value" : 1437,
-        "label" : "2028 2nd"
-      }, {
-        "season" : 2028,
-        "round" : 3,
-        "originalRosterId" : 2,
-        "tier" : "UNKNOWN",
-        "value" : 993,
-        "label" : "2028 3rd"
-      } ]
-    } ]
-  }, {
-    "rosterId" : 9,
-    "ownerId" : "900000000000000002",
-    "ownerName" : "manager2",
-    "teamName" : "Team 2",
-    "window" : {
-      "tier" : "FRINGE",
-      "trend" : "STEADY",
-      "label" : "Fringe",
-      "reasons" : [ "Projected 5th of 12 in 2026, which is fringe playoff range.", "Stays close, at 3rd by 2028.", "Starters average 24.9 years old, the youngest in the league." ]
-    },
-    "seasons" : [ {
-      "season" : 2026,
-      "yearOffset" : 0,
-      "strength" : 35124,
-      "rank" : 5,
-      "tier" : "FRINGE",
-      "starterValue" : 32886,
-      "benchValue" : 2238,
-      "pickValue" : 0,
-      "averageStarterAge" : 24.9,
-      "starters" : [ {
-        "slot" : "QB",
-        "player" : {
-          "playerId" : "11560",
-          "name" : "Caleb Williams",
-          "position" : "QB",
-          "nflTeam" : "CHI",
-          "age" : 25.1,
-          "marketValue" : 4081,
-          "projectedValue" : 4081
-        }
-      }, {
-        "slot" : "RB",
-        "player" : {
-          "playerId" : "4034",
-          "name" : "Christian McCaffrey",
-          "position" : "RB",
-          "nflTeam" : "SF",
-          "age" : 30.5,
-          "marketValue" : 4690,
-          "projectedValue" : 4690
-        }
-      }, {
-        "slot" : "RB",
-        "player" : {
-          "playerId" : "12507",
-          "name" : "Omarion Hampton",
-          "position" : "RB",
-          "nflTeam" : "LAC",
-          "age" : 23.7,
-          "marketValue" : 3875,
-          "projectedValue" : 3875
-        }
-      }, {
-        "slot" : "WR",
-        "player" : {
-          "playerId" : "11632",
-          "name" : "Malik Nabers",
-          "position" : "WR",
-          "nflTeam" : "NYG",
-          "age" : 23.4,
-          "marketValue" : 5882,
-          "projectedValue" : 5882
-        }
-      }, {
-        "slot" : "WR",
-        "player" : {
-          "playerId" : "13279",
-          "name" : "Carnell Tate",
-          "position" : "WR",
-          "nflTeam" : "TEN",
-          "age" : 21.9,
-          "marketValue" : 5017,
-          "projectedValue" : 5017
-        }
-      }, {
-        "slot" : "TE",
-        "player" : {
-          "playerId" : "12517",
-          "name" : "Colston Loveland",
-          "position" : "TE",
-          "nflTeam" : "CHI",
-          "age" : 22.7,
-          "marketValue" : 3381,
-          "projectedValue" : 3381
-        }
-      }, {
-        "slot" : "FLEX",
-        "player" : {
-          "playerId" : "8155",
-          "name" : "Breece Hall",
-          "position" : "RB",
-          "nflTeam" : "NYJ",
-          "age" : 25.5,
-          "marketValue" : 3392,
-          "projectedValue" : 3392
-        }
-      }, {
-        "slot" : "FLEX",
-        "player" : {
-          "playerId" : "9224",
-          "name" : "Chase Brown",
-          "position" : "RB",
-          "nflTeam" : "CIN",
-          "age" : 26.7,
-          "marketValue" : 2568,
-          "projectedValue" : 2568
-        }
-      }, {
-        "slot" : "K",
-        "player" : {
-          "playerId" : "11539",
-          "name" : "Jake Bates",
-          "position" : "K",
-          "nflTeam" : "DET",
-          "age" : 27.8,
-          "marketValue" : 0,
-          "projectedValue" : 0
-        }
-      }, {
-        "slot" : "DEF",
-        "player" : {
-          "playerId" : "SF",
-          "name" : "San Francisco 49ers",
-          "position" : "DEF",
-          "nflTeam" : "SF",
-          "age" : null,
-          "marketValue" : 0,
-          "projectedValue" : 0
-        }
-      } ],
-      "bench" : [ {
-        "playerId" : "13276",
-        "name" : "Omar Cooper Jr.",
-        "position" : "WR",
-        "nflTeam" : "NYJ",
-        "age" : 23.0,
-        "marketValue" : 2123,
-        "projectedValue" : 2123
-      }, {
-        "playerId" : "9756",
-        "name" : "Jordan Addison",
-        "position" : "WR",
-        "nflTeam" : "MIN",
-        "age" : 24.9,
-        "marketValue" : 1745,
-        "projectedValue" : 1745
-      }, {
-        "playerId" : "8134",
-        "name" : "Khalil Shakir",
-        "position" : "WR",
-        "nflTeam" : "BUF",
-        "age" : 26.9,
-        "marketValue" : 1404,
-        "projectedValue" : 1404
-      }, {
-        "playerId" : "2449",
-        "name" : "Stefon Diggs",
-        "position" : "WR",
-        "nflTeam" : "WAS",
-        "age" : 33.0,
-        "marketValue" : 1276,
-        "projectedValue" : 1276
-      }, {
-        "playerId" : "4892",
-        "name" : "Baker Mayfield",
-        "position" : "QB",
-        "nflTeam" : "TB",
-        "age" : 31.7,
-        "marketValue" : 1258,
-        "projectedValue" : 1258
-      }, {
-        "playerId" : "7600",
-        "name" : "Pat Freiermuth",
-        "position" : "TE",
-        "nflTeam" : "PIT",
-        "age" : 28.1,
-        "marketValue" : 1090,
-        "projectedValue" : 1090
-      }, {
-        "playerId" : "12493",
-        "name" : "Oronde Gadsden",
-        "position" : "TE",
-        "nflTeam" : "LAC",
-        "age" : 23.5,
-        "marketValue" : 1027,
-        "projectedValue" : 1027
-      }, {
-        "playerId" : "12499",
-        "name" : "Elic Ayomanor",
-        "position" : "WR",
-        "nflTeam" : "TEN",
-        "age" : 23.5,
-        "marketValue" : 992,
-        "projectedValue" : 992
-      }, {
-        "playerId" : "13268",
-        "name" : "Elijah Sarratt",
-        "position" : "WR",
-        "nflTeam" : "BAL",
-        "age" : 23.5,
-        "marketValue" : 277,
-        "projectedValue" : 277
-      } ],
-      "picks" : [ ]
-    }, {
-      "season" : 2027,
-      "yearOffset" : 1,
-      "strength" : 37357,
-      "rank" : 4,
-      "tier" : "CONTENDER",
-      "starterValue" : 32056,
-      "benchValue" : 2213,
-      "pickValue" : 3089,
-      "averageStarterAge" : 25.5,
-      "starters" : [ {
-        "slot" : "QB",
-        "player" : {
-          "playerId" : "11560",
-          "name" : "Caleb Williams",
-          "position" : "QB",
-          "nflTeam" : "CHI",
-          "age" : 26.1,
-          "marketValue" : 4081,
-          "projectedValue" : 4166
-        }
-      }, {
-        "slot" : "RB",
-        "player" : {
-          "playerId" : "12507",
-          "name" : "Omarion Hampton",
-          "position" : "RB",
-          "nflTeam" : "LAC",
-          "age" : 24.7,
-          "marketValue" : 3875,
-          "projectedValue" : 3875
-        }
-      }, {
-        "slot" : "RB",
-        "player" : {
-          "playerId" : "4034",
-          "name" : "Christian McCaffrey",
-          "position" : "RB",
-          "nflTeam" : "SF",
-          "age" : 31.5,
-          "marketValue" : 4690,
-          "projectedValue" : 3680
-        }
-      }, {
-        "slot" : "WR",
-        "player" : {
-          "playerId" : "11632",
-          "name" : "Malik Nabers",
-          "position" : "WR",
-          "nflTeam" : "NYG",
-          "age" : 24.4,
-          "marketValue" : 5882,
-          "projectedValue" : 6035
-        }
-      }, {
-        "slot" : "WR",
-        "player" : {
-          "playerId" : "13279",
-          "name" : "Carnell Tate",
-          "position" : "WR",
-          "nflTeam" : "TEN",
-          "age" : 22.9,
-          "marketValue" : 5017,
-          "projectedValue" : 5297
-        }
-      }, {
-        "slot" : "TE",
-        "player" : {
-          "playerId" : "12517",
-          "name" : "Colston Loveland",
-          "position" : "TE",
-          "nflTeam" : "CHI",
-          "age" : 23.7,
-          "marketValue" : 3381,
-          "projectedValue" : 3705
-        }
-      }, {
-        "slot" : "FLEX",
-        "player" : {
-          "playerId" : "8155",
-          "name" : "Breece Hall",
-          "position" : "RB",
-          "nflTeam" : "NYJ",
-          "age" : 26.5,
-          "marketValue" : 3392,
-          "projectedValue" : 3118
-        }
-      }, {
-        "slot" : "FLEX",
-        "player" : {
-          "playerId" : "13276",
-          "name" : "Omar Cooper Jr.",
-          "position" : "WR",
-          "nflTeam" : "NYJ",
-          "age" : 24.0,
-          "marketValue" : 2123,
-          "projectedValue" : 2179
-        }
-      }, {
-        "slot" : "K",
-        "player" : {
-          "playerId" : "11539",
-          "name" : "Jake Bates",
-          "position" : "K",
-          "nflTeam" : "DET",
-          "age" : 28.8,
-          "marketValue" : 0,
-          "projectedValue" : 0
-        }
-      }, {
-        "slot" : "DEF",
-        "player" : {
-          "playerId" : "SF",
-          "name" : "San Francisco 49ers",
-          "position" : "DEF",
-          "nflTeam" : "SF",
-          "age" : null,
-          "marketValue" : 0,
-          "projectedValue" : 0
-        }
-      } ],
-      "bench" : [ {
-        "playerId" : "9224",
-        "name" : "Chase Brown",
-        "position" : "RB",
-        "nflTeam" : "CIN",
-        "age" : 27.7,
-        "marketValue" : 2568,
-        "projectedValue" : 2135
-      }, {
-        "playerId" : "9756",
-        "name" : "Jordan Addison",
-        "position" : "WR",
-        "nflTeam" : "MIN",
-        "age" : 25.9,
-        "marketValue" : 1745,
-        "projectedValue" : 1750
-      }, {
-        "playerId" : "8134",
-        "name" : "Khalil Shakir",
-        "position" : "WR",
-        "nflTeam" : "BUF",
-        "age" : 27.9,
-        "marketValue" : 1404,
-        "projectedValue" : 1404
-      }, {
-        "playerId" : "4892",
-        "name" : "Baker Mayfield",
-        "position" : "QB",
-        "nflTeam" : "TB",
-        "age" : 32.7,
-        "marketValue" : 1258,
-        "projectedValue" : 1258
-      }, {
-        "playerId" : "12493",
-        "name" : "Oronde Gadsden",
-        "position" : "TE",
-        "nflTeam" : "LAC",
-        "age" : 24.5,
-        "marketValue" : 1027,
-        "projectedValue" : 1108
-      }, {
-        "playerId" : "7600",
-        "name" : "Pat Freiermuth",
-        "position" : "TE",
-        "nflTeam" : "PIT",
-        "age" : 29.1,
-        "marketValue" : 1090,
-        "projectedValue" : 1090
-      }, {
-        "playerId" : "2449",
-        "name" : "Stefon Diggs",
-        "position" : "WR",
-        "nflTeam" : "WAS",
-        "age" : 34.0,
-        "marketValue" : 1276,
-        "projectedValue" : 1019
-      }, {
-        "playerId" : "12499",
-        "name" : "Elic Ayomanor",
-        "position" : "WR",
-        "nflTeam" : "TEN",
-        "age" : 24.5,
-        "marketValue" : 992,
-        "projectedValue" : 1018
-      }, {
-        "playerId" : "13268",
-        "name" : "Elijah Sarratt",
-        "position" : "WR",
-        "nflTeam" : "BAL",
-        "age" : 24.5,
-        "marketValue" : 277,
-        "projectedValue" : 284
-      } ],
-      "picks" : [ {
-        "season" : 2027,
-        "round" : 1,
-        "originalRosterId" : 9,
-        "tier" : "MID",
-        "value" : 3296,
-        "label" : "2027 1st (Mid)"
-      }, {
-        "season" : 2027,
-        "round" : 2,
-        "originalRosterId" : 9,
-        "tier" : "MID",
-        "value" : 1761,
-        "label" : "2027 2nd (Mid)"
-      }, {
-        "season" : 2027,
-        "round" : 3,
-        "originalRosterId" : 9,
-        "tier" : "MID",
-        "value" : 1120,
-        "label" : "2027 3rd (Mid)"
-      } ]
-    }, {
-      "season" : 2028,
-      "yearOffset" : 2,
-      "strength" : 38954,
-      "rank" : 3,
-      "tier" : "CONTENDER",
-      "starterValue" : 31435,
-      "benchValue" : 2070,
-      "pickValue" : 5449,
-      "averageStarterAge" : 26.5,
-      "starters" : [ {
-        "slot" : "QB",
-        "player" : {
-          "playerId" : "11560",
-          "name" : "Caleb Williams",
-          "position" : "QB",
-          "nflTeam" : "CHI",
-          "age" : 27.1,
-          "marketValue" : 4081,
-          "projectedValue" : 4245
-        }
-      }, {
-        "slot" : "RB",
-        "player" : {
-          "playerId" : "12507",
-          "name" : "Omarion Hampton",
-          "position" : "RB",
-          "nflTeam" : "LAC",
-          "age" : 25.7,
-          "marketValue" : 3875,
-          "projectedValue" : 3875
-        }
-      }, {
-        "slot" : "RB",
-        "player" : {
-          "playerId" : "4034",
-          "name" : "Christian McCaffrey",
-          "position" : "RB",
-          "nflTeam" : "SF",
-          "age" : 32.5,
-          "marketValue" : 4690,
-          "projectedValue" : 2916
-        }
-      }, {
-        "slot" : "WR",
-        "player" : {
-          "playerId" : "11632",
-          "name" : "Malik Nabers",
-          "position" : "WR",
-          "nflTeam" : "NYG",
-          "age" : 25.4,
-          "marketValue" : 5882,
-          "projectedValue" : 6130
-        }
-      }, {
-        "slot" : "WR",
-        "player" : {
-          "playerId" : "13279",
-          "name" : "Carnell Tate",
-          "position" : "WR",
-          "nflTeam" : "TEN",
-          "age" : 23.9,
-          "marketValue" : 5017,
-          "projectedValue" : 5451
-        }
-      }, {
-        "slot" : "TE",
-        "player" : {
-          "playerId" : "12517",
-          "name" : "Colston Loveland",
-          "position" : "TE",
-          "nflTeam" : "CHI",
-          "age" : 24.7,
-          "marketValue" : 3381,
-          "projectedValue" : 3974
-        }
-      }, {
-        "slot" : "FLEX",
-        "player" : {
-          "playerId" : "8155",
-          "name" : "Breece Hall",
-          "position" : "RB",
-          "nflTeam" : "NYJ",
-          "age" : 27.5,
-          "marketValue" : 3392,
-          "projectedValue" : 2609
-        }
-      }, {
-        "slot" : "FLEX",
-        "player" : {
-          "playerId" : "13276",
-          "name" : "Omar Cooper Jr.",
-          "position" : "WR",
-          "nflTeam" : "NYJ",
-          "age" : 25.0,
-          "marketValue" : 2123,
-          "projectedValue" : 2235
-        }
-      }, {
-        "slot" : "K",
-        "player" : {
-          "playerId" : "11539",
-          "name" : "Jake Bates",
-          "position" : "K",
-          "nflTeam" : "DET",
-          "age" : 29.8,
-          "marketValue" : 0,
-          "projectedValue" : 0
-        }
-      }, {
-        "slot" : "DEF",
-        "player" : {
-          "playerId" : "SF",
-          "name" : "San Francisco 49ers",
-          "position" : "DEF",
-          "nflTeam" : "SF",
-          "age" : null,
-          "marketValue" : 0,
-          "projectedValue" : 0
-        }
-      } ],
-      "bench" : [ {
-        "playerId" : "9756",
-        "name" : "Jordan Addison",
-        "position" : "WR",
-        "nflTeam" : "MIN",
-        "age" : 26.9,
-        "marketValue" : 1745,
-        "projectedValue" : 1750
-      }, {
-        "playerId" : "9224",
-        "name" : "Chase Brown",
-        "position" : "RB",
-        "nflTeam" : "CIN",
-        "age" : 28.7,
-        "marketValue" : 2568,
-        "projectedValue" : 1703
-      }, {
-        "playerId" : "8134",
-        "name" : "Khalil Shakir",
-        "position" : "WR",
-        "nflTeam" : "BUF",
-        "age" : 28.9,
-        "marketValue" : 1404,
-        "projectedValue" : 1404
-      }, {
-        "playerId" : "4892",
-        "name" : "Baker Mayfield",
-        "position" : "QB",
-        "nflTeam" : "TB",
-        "age" : 33.7,
-        "marketValue" : 1258,
-        "projectedValue" : 1195
-      }, {
-        "playerId" : "12493",
-        "name" : "Oronde Gadsden",
-        "position" : "TE",
-        "nflTeam" : "LAC",
-        "age" : 25.5,
-        "marketValue" : 1027,
-        "projectedValue" : 1144
-      }, {
-        "playerId" : "7600",
-        "name" : "Pat Freiermuth",
-        "position" : "TE",
-        "nflTeam" : "PIT",
-        "age" : 30.1,
-        "marketValue" : 1090,
-        "projectedValue" : 1068
-      }, {
-        "playerId" : "12499",
-        "name" : "Elic Ayomanor",
-        "position" : "WR",
-        "nflTeam" : "TEN",
-        "age" : 25.5,
-        "marketValue" : 992,
-        "projectedValue" : 1030
-      }, {
-        "playerId" : "2449",
-        "name" : "Stefon Diggs",
-        "position" : "WR",
-        "nflTeam" : "WAS",
-        "age" : 35.0,
-        "marketValue" : 1276,
-        "projectedValue" : 772
-      }, {
-        "playerId" : "13268",
-        "name" : "Elijah Sarratt",
-        "position" : "WR",
-        "nflTeam" : "BAL",
-        "age" : 25.5,
-        "marketValue" : 277,
-        "projectedValue" : 287
-      } ],
-      "picks" : [ {
-        "season" : 2027,
-        "round" : 1,
-        "originalRosterId" : 9,
-        "tier" : "MID",
-        "value" : 3296,
-        "label" : "2027 1st (Mid)"
-      }, {
-        "season" : 2027,
-        "round" : 2,
-        "originalRosterId" : 9,
-        "tier" : "MID",
-        "value" : 1761,
-        "label" : "2027 2nd (Mid)"
-      }, {
-        "season" : 2027,
-        "round" : 3,
-        "originalRosterId" : 9,
-        "tier" : "MID",
-        "value" : 1120,
-        "label" : "2027 3rd (Mid)"
-      }, {
-        "season" : 2028,
-        "round" : 1,
-        "originalRosterId" : 9,
-        "tier" : "UNKNOWN",
-        "value" : 2290,
-        "label" : "2028 1st"
-      }, {
-        "season" : 2028,
-        "round" : 2,
-        "originalRosterId" : 9,
-        "tier" : "UNKNOWN",
-        "value" : 1437,
-        "label" : "2028 2nd"
-      }, {
-        "season" : 2028,
-        "round" : 3,
-        "originalRosterId" : 9,
-        "tier" : "UNKNOWN",
-        "value" : 993,
-        "label" : "2028 3rd"
-      } ]
-    } ]
-  }, {
     "rosterId" : 10,
     "ownerId" : "900000000000000011",
     "ownerName" : "manager11",
@@ -3612,18 +2952,18 @@
       "tier" : "FRINGE",
       "trend" : "FALLING",
       "label" : "Fringe (trending down)",
-      "reasons" : [ "Projected 6th of 12 in 2026, which is fringe playoff range.", "Drops to 10th by 2028 (4 spots).", "Starters average 27.3 years old, the 2nd oldest in the league." ]
+      "reasons" : [ "Projected 5th of 12 in 2026, which is fringe playoff range.", "Drops to 10th by 2028 (5 spots).", "Starters average 28.2 years old, the 2nd oldest in the league." ]
     },
     "seasons" : [ {
       "season" : 2026,
       "yearOffset" : 0,
-      "strength" : 31699,
-      "rank" : 6,
+      "strength" : 36723,
+      "rank" : 5,
       "tier" : "FRINGE",
-      "starterValue" : 28725,
-      "benchValue" : 2974,
+      "starterValue" : 34479,
+      "benchValue" : 2244,
       "pickValue" : 0,
-      "averageStarterAge" : 27.3,
+      "averageStarterAge" : 28.2,
       "starters" : [ {
         "slot" : "QB",
         "player" : {
@@ -3633,7 +2973,7 @@
           "nflTeam" : "DAL",
           "age" : 33.4,
           "marketValue" : 2338,
-          "projectedValue" : 2338
+          "projectedValue" : 2504
         }
       }, {
         "slot" : "RB",
@@ -3644,7 +2984,7 @@
           "nflTeam" : "TB",
           "age" : 24.3,
           "marketValue" : 5694,
-          "projectedValue" : 5694
+          "projectedValue" : 7423
         }
       }, {
         "slot" : "RB",
@@ -3655,7 +2995,7 @@
           "nflTeam" : "LV",
           "age" : 23.0,
           "marketValue" : 5423,
-          "projectedValue" : 5423
+          "projectedValue" : 5942
         }
       }, {
         "slot" : "WR",
@@ -3666,18 +3006,18 @@
           "nflTeam" : "GB",
           "age" : 23.4,
           "marketValue" : 4882,
-          "projectedValue" : 4882
+          "projectedValue" : 5603
         }
       }, {
         "slot" : "WR",
         "player" : {
-          "playerId" : "13281",
-          "name" : "Jordyn Tyson",
+          "playerId" : "4983",
+          "name" : "DJ Moore",
           "position" : "WR",
-          "nflTeam" : "NO",
-          "age" : 22.3,
-          "marketValue" : 2899,
-          "projectedValue" : 2899
+          "nflTeam" : "BUF",
+          "age" : 29.7,
+          "marketValue" : 1954,
+          "projectedValue" : 2295
         }
       }, {
         "slot" : "TE",
@@ -3688,18 +3028,7 @@
           "nflTeam" : "SF",
           "age" : 33.2,
           "marketValue" : 2616,
-          "projectedValue" : 2616
-        }
-      }, {
-        "slot" : "FLEX",
-        "player" : {
-          "playerId" : "5850",
-          "name" : "Josh Jacobs",
-          "position" : "RB",
-          "nflTeam" : "GB",
-          "age" : 28.8,
-          "marketValue" : 2550,
-          "projectedValue" : 2550
+          "projectedValue" : 3801
         }
       }, {
         "slot" : "FLEX",
@@ -3710,7 +3039,18 @@
           "nflTeam" : "TEN",
           "age" : 29.6,
           "marketValue" : 2323,
-          "projectedValue" : 2323
+          "projectedValue" : 3658
+        }
+      }, {
+        "slot" : "FLEX",
+        "player" : {
+          "playerId" : "5850",
+          "name" : "Josh Jacobs",
+          "position" : "RB",
+          "nflTeam" : "GB",
+          "age" : 28.8,
+          "marketValue" : 2550,
+          "projectedValue" : 3252
         }
       }, {
         "slot" : "K",
@@ -3736,21 +3076,21 @@
         }
       } ],
       "bench" : [ {
+        "playerId" : "13281",
+        "name" : "Jordyn Tyson",
+        "position" : "WR",
+        "nflTeam" : "NO",
+        "age" : 22.3,
+        "marketValue" : 2899,
+        "projectedValue" : 2207
+      }, {
         "playerId" : "3163",
         "name" : "Jared Goff",
         "position" : "QB",
         "nflTeam" : "DET",
         "age" : 32.2,
         "marketValue" : 2004,
-        "projectedValue" : 2004
-      }, {
-        "playerId" : "4983",
-        "name" : "DJ Moore",
-        "position" : "WR",
-        "nflTeam" : "BUF",
-        "age" : 29.7,
-        "marketValue" : 1954,
-        "projectedValue" : 1954
+        "projectedValue" : 2084
       }, {
         "playerId" : "5892",
         "name" : "David Montgomery",
@@ -3758,7 +3098,7 @@
         "nflTeam" : "HOU",
         "age" : 29.5,
         "marketValue" : 1518,
-        "projectedValue" : 1518
+        "projectedValue" : 1326
       }, {
         "playerId" : "9480",
         "name" : "Brenton Strange",
@@ -3766,23 +3106,7 @@
         "nflTeam" : "JAX",
         "age" : 26.0,
         "marketValue" : 1406,
-        "projectedValue" : 1406
-      }, {
-        "playerId" : "12484",
-        "name" : "Jayden Higgins",
-        "position" : "WR",
-        "nflTeam" : "HOU",
-        "age" : 24.0,
-        "marketValue" : 1275,
-        "projectedValue" : 1275
-      }, {
-        "playerId" : "11638",
-        "name" : "Ricky Pearsall",
-        "position" : "WR",
-        "nflTeam" : "SF",
-        "age" : 26.3,
-        "marketValue" : 1252,
-        "projectedValue" : 1252
+        "projectedValue" : 1028
       }, {
         "playerId" : "7021",
         "name" : "Rico Dowdle",
@@ -3790,7 +3114,7 @@
         "nflTeam" : "PIT",
         "age" : 28.5,
         "marketValue" : 1220,
-        "projectedValue" : 1220
+        "projectedValue" : 931
       }, {
         "playerId" : "11834",
         "name" : "Devaughn Vele",
@@ -3798,7 +3122,23 @@
         "nflTeam" : "NO",
         "age" : 29.0,
         "marketValue" : 1060,
-        "projectedValue" : 1060
+        "projectedValue" : 790
+      }, {
+        "playerId" : "12484",
+        "name" : "Jayden Higgins",
+        "position" : "WR",
+        "nflTeam" : "HOU",
+        "age" : 24.0,
+        "marketValue" : 1275,
+        "projectedValue" : 638
+      }, {
+        "playerId" : "11638",
+        "name" : "Ricky Pearsall",
+        "position" : "WR",
+        "nflTeam" : "SF",
+        "age" : 26.3,
+        "marketValue" : 1252,
+        "projectedValue" : 626
       }, {
         "playerId" : "8110",
         "name" : "Jake Ferguson",
@@ -3806,7 +3146,7 @@
         "nflTeam" : "DAL",
         "age" : 27.9,
         "marketValue" : 1058,
-        "projectedValue" : 1058
+        "projectedValue" : 529
       }, {
         "playerId" : "13413",
         "name" : "Cyrus Allen",
@@ -3814,7 +3154,7 @@
         "nflTeam" : "KC",
         "age" : 23.8,
         "marketValue" : 936,
-        "projectedValue" : 936
+        "projectedValue" : 468
       }, {
         "playerId" : "13411",
         "name" : "Zavion Thomas",
@@ -3822,7 +3162,7 @@
         "nflTeam" : "CHI",
         "age" : 22.8,
         "marketValue" : 676,
-        "projectedValue" : 676
+        "projectedValue" : 338
       }, {
         "playerId" : "8676",
         "name" : "Rashid Shaheed",
@@ -3830,7 +3170,7 @@
         "nflTeam" : "SEA",
         "age" : 28.3,
         "marketValue" : 512,
-        "projectedValue" : 512
+        "projectedValue" : 256
       } ],
       "picks" : [ ]
     }, {
@@ -4301,6 +3641,1350 @@
       } ]
     } ]
   }, {
+    "rosterId" : 9,
+    "ownerId" : "900000000000000002",
+    "ownerName" : "manager2",
+    "teamName" : "Team 2",
+    "window" : {
+      "tier" : "FRINGE",
+      "trend" : "RISING",
+      "label" : "Fringe (on the rise)",
+      "reasons" : [ "Projected 6th of 12 in 2026, which is fringe playoff range.", "Climbs to 3rd by 2028 (3 spots).", "Starters average 24.9 years old, the youngest in the league." ]
+    },
+    "seasons" : [ {
+      "season" : 2026,
+      "yearOffset" : 0,
+      "strength" : 36125,
+      "rank" : 6,
+      "tier" : "FRINGE",
+      "starterValue" : 34501,
+      "benchValue" : 1624,
+      "pickValue" : 0,
+      "averageStarterAge" : 24.9,
+      "starters" : [ {
+        "slot" : "QB",
+        "player" : {
+          "playerId" : "11560",
+          "name" : "Caleb Williams",
+          "position" : "QB",
+          "nflTeam" : "CHI",
+          "age" : 25.1,
+          "marketValue" : 4081,
+          "projectedValue" : 3582
+        }
+      }, {
+        "slot" : "RB",
+        "player" : {
+          "playerId" : "4034",
+          "name" : "Christian McCaffrey",
+          "position" : "RB",
+          "nflTeam" : "SF",
+          "age" : 30.5,
+          "marketValue" : 4690,
+          "projectedValue" : 7774
+        }
+      }, {
+        "slot" : "RB",
+        "player" : {
+          "playerId" : "12507",
+          "name" : "Omarion Hampton",
+          "position" : "RB",
+          "nflTeam" : "LAC",
+          "age" : 23.7,
+          "marketValue" : 3875,
+          "projectedValue" : 3658
+        }
+      }, {
+        "slot" : "WR",
+        "player" : {
+          "playerId" : "11632",
+          "name" : "Malik Nabers",
+          "position" : "WR",
+          "nflTeam" : "NYG",
+          "age" : 23.4,
+          "marketValue" : 5882,
+          "projectedValue" : 6040
+        }
+      }, {
+        "slot" : "WR",
+        "player" : {
+          "playerId" : "13279",
+          "name" : "Carnell Tate",
+          "position" : "WR",
+          "nflTeam" : "TEN",
+          "age" : 21.9,
+          "marketValue" : 5017,
+          "projectedValue" : 4933
+        }
+      }, {
+        "slot" : "TE",
+        "player" : {
+          "playerId" : "12517",
+          "name" : "Colston Loveland",
+          "position" : "TE",
+          "nflTeam" : "CHI",
+          "age" : 22.7,
+          "marketValue" : 3381,
+          "projectedValue" : 2554
+        }
+      }, {
+        "slot" : "FLEX",
+        "player" : {
+          "playerId" : "8155",
+          "name" : "Breece Hall",
+          "position" : "RB",
+          "nflTeam" : "NYJ",
+          "age" : 25.5,
+          "marketValue" : 3392,
+          "projectedValue" : 3297
+        }
+      }, {
+        "slot" : "FLEX",
+        "player" : {
+          "playerId" : "9224",
+          "name" : "Chase Brown",
+          "position" : "RB",
+          "nflTeam" : "CIN",
+          "age" : 26.7,
+          "marketValue" : 2568,
+          "projectedValue" : 2662
+        }
+      }, {
+        "slot" : "K",
+        "player" : {
+          "playerId" : "11539",
+          "name" : "Jake Bates",
+          "position" : "K",
+          "nflTeam" : "DET",
+          "age" : 27.8,
+          "marketValue" : 0,
+          "projectedValue" : 0
+        }
+      }, {
+        "slot" : "DEF",
+        "player" : {
+          "playerId" : "SF",
+          "name" : "San Francisco 49ers",
+          "position" : "DEF",
+          "nflTeam" : "SF",
+          "age" : null,
+          "marketValue" : 0,
+          "projectedValue" : 0
+        }
+      } ],
+      "bench" : [ {
+        "playerId" : "2449",
+        "name" : "Stefon Diggs",
+        "position" : "WR",
+        "nflTeam" : "WAS",
+        "age" : 33.0,
+        "marketValue" : 1276,
+        "projectedValue" : 1521
+      }, {
+        "playerId" : "13276",
+        "name" : "Omar Cooper Jr.",
+        "position" : "WR",
+        "nflTeam" : "NYJ",
+        "age" : 23.0,
+        "marketValue" : 2123,
+        "projectedValue" : 1510
+      }, {
+        "playerId" : "9756",
+        "name" : "Jordan Addison",
+        "position" : "WR",
+        "nflTeam" : "MIN",
+        "age" : 24.9,
+        "marketValue" : 1745,
+        "projectedValue" : 1253
+      }, {
+        "playerId" : "8134",
+        "name" : "Khalil Shakir",
+        "position" : "WR",
+        "nflTeam" : "BUF",
+        "age" : 26.9,
+        "marketValue" : 1404,
+        "projectedValue" : 1147
+      }, {
+        "playerId" : "4892",
+        "name" : "Baker Mayfield",
+        "position" : "QB",
+        "nflTeam" : "TB",
+        "age" : 31.7,
+        "marketValue" : 1258,
+        "projectedValue" : 761
+      }, {
+        "playerId" : "7600",
+        "name" : "Pat Freiermuth",
+        "position" : "TE",
+        "nflTeam" : "PIT",
+        "age" : 28.1,
+        "marketValue" : 1090,
+        "projectedValue" : 677
+      }, {
+        "playerId" : "12499",
+        "name" : "Elic Ayomanor",
+        "position" : "WR",
+        "nflTeam" : "TEN",
+        "age" : 23.5,
+        "marketValue" : 992,
+        "projectedValue" : 598
+      }, {
+        "playerId" : "12493",
+        "name" : "Oronde Gadsden",
+        "position" : "TE",
+        "nflTeam" : "LAC",
+        "age" : 23.5,
+        "marketValue" : 1027,
+        "projectedValue" : 514
+      }, {
+        "playerId" : "13268",
+        "name" : "Elijah Sarratt",
+        "position" : "WR",
+        "nflTeam" : "BAL",
+        "age" : 23.5,
+        "marketValue" : 277,
+        "projectedValue" : 139
+      } ],
+      "picks" : [ ]
+    }, {
+      "season" : 2027,
+      "yearOffset" : 1,
+      "strength" : 37358,
+      "rank" : 4,
+      "tier" : "CONTENDER",
+      "starterValue" : 32056,
+      "benchValue" : 2213,
+      "pickValue" : 3089,
+      "averageStarterAge" : 25.5,
+      "starters" : [ {
+        "slot" : "QB",
+        "player" : {
+          "playerId" : "11560",
+          "name" : "Caleb Williams",
+          "position" : "QB",
+          "nflTeam" : "CHI",
+          "age" : 26.1,
+          "marketValue" : 4081,
+          "projectedValue" : 4166
+        }
+      }, {
+        "slot" : "RB",
+        "player" : {
+          "playerId" : "12507",
+          "name" : "Omarion Hampton",
+          "position" : "RB",
+          "nflTeam" : "LAC",
+          "age" : 24.7,
+          "marketValue" : 3875,
+          "projectedValue" : 3875
+        }
+      }, {
+        "slot" : "RB",
+        "player" : {
+          "playerId" : "4034",
+          "name" : "Christian McCaffrey",
+          "position" : "RB",
+          "nflTeam" : "SF",
+          "age" : 31.5,
+          "marketValue" : 4690,
+          "projectedValue" : 3680
+        }
+      }, {
+        "slot" : "WR",
+        "player" : {
+          "playerId" : "11632",
+          "name" : "Malik Nabers",
+          "position" : "WR",
+          "nflTeam" : "NYG",
+          "age" : 24.4,
+          "marketValue" : 5882,
+          "projectedValue" : 6035
+        }
+      }, {
+        "slot" : "WR",
+        "player" : {
+          "playerId" : "13279",
+          "name" : "Carnell Tate",
+          "position" : "WR",
+          "nflTeam" : "TEN",
+          "age" : 22.9,
+          "marketValue" : 5017,
+          "projectedValue" : 5297
+        }
+      }, {
+        "slot" : "TE",
+        "player" : {
+          "playerId" : "12517",
+          "name" : "Colston Loveland",
+          "position" : "TE",
+          "nflTeam" : "CHI",
+          "age" : 23.7,
+          "marketValue" : 3381,
+          "projectedValue" : 3705
+        }
+      }, {
+        "slot" : "FLEX",
+        "player" : {
+          "playerId" : "8155",
+          "name" : "Breece Hall",
+          "position" : "RB",
+          "nflTeam" : "NYJ",
+          "age" : 26.5,
+          "marketValue" : 3392,
+          "projectedValue" : 3118
+        }
+      }, {
+        "slot" : "FLEX",
+        "player" : {
+          "playerId" : "13276",
+          "name" : "Omar Cooper Jr.",
+          "position" : "WR",
+          "nflTeam" : "NYJ",
+          "age" : 24.0,
+          "marketValue" : 2123,
+          "projectedValue" : 2179
+        }
+      }, {
+        "slot" : "K",
+        "player" : {
+          "playerId" : "11539",
+          "name" : "Jake Bates",
+          "position" : "K",
+          "nflTeam" : "DET",
+          "age" : 28.8,
+          "marketValue" : 0,
+          "projectedValue" : 0
+        }
+      }, {
+        "slot" : "DEF",
+        "player" : {
+          "playerId" : "SF",
+          "name" : "San Francisco 49ers",
+          "position" : "DEF",
+          "nflTeam" : "SF",
+          "age" : null,
+          "marketValue" : 0,
+          "projectedValue" : 0
+        }
+      } ],
+      "bench" : [ {
+        "playerId" : "9224",
+        "name" : "Chase Brown",
+        "position" : "RB",
+        "nflTeam" : "CIN",
+        "age" : 27.7,
+        "marketValue" : 2568,
+        "projectedValue" : 2135
+      }, {
+        "playerId" : "9756",
+        "name" : "Jordan Addison",
+        "position" : "WR",
+        "nflTeam" : "MIN",
+        "age" : 25.9,
+        "marketValue" : 1745,
+        "projectedValue" : 1750
+      }, {
+        "playerId" : "8134",
+        "name" : "Khalil Shakir",
+        "position" : "WR",
+        "nflTeam" : "BUF",
+        "age" : 27.9,
+        "marketValue" : 1404,
+        "projectedValue" : 1404
+      }, {
+        "playerId" : "4892",
+        "name" : "Baker Mayfield",
+        "position" : "QB",
+        "nflTeam" : "TB",
+        "age" : 32.7,
+        "marketValue" : 1258,
+        "projectedValue" : 1258
+      }, {
+        "playerId" : "12493",
+        "name" : "Oronde Gadsden",
+        "position" : "TE",
+        "nflTeam" : "LAC",
+        "age" : 24.5,
+        "marketValue" : 1027,
+        "projectedValue" : 1108
+      }, {
+        "playerId" : "7600",
+        "name" : "Pat Freiermuth",
+        "position" : "TE",
+        "nflTeam" : "PIT",
+        "age" : 29.1,
+        "marketValue" : 1090,
+        "projectedValue" : 1090
+      }, {
+        "playerId" : "2449",
+        "name" : "Stefon Diggs",
+        "position" : "WR",
+        "nflTeam" : "WAS",
+        "age" : 34.0,
+        "marketValue" : 1276,
+        "projectedValue" : 1019
+      }, {
+        "playerId" : "12499",
+        "name" : "Elic Ayomanor",
+        "position" : "WR",
+        "nflTeam" : "TEN",
+        "age" : 24.5,
+        "marketValue" : 992,
+        "projectedValue" : 1018
+      }, {
+        "playerId" : "13268",
+        "name" : "Elijah Sarratt",
+        "position" : "WR",
+        "nflTeam" : "BAL",
+        "age" : 24.5,
+        "marketValue" : 277,
+        "projectedValue" : 284
+      } ],
+      "picks" : [ {
+        "season" : 2027,
+        "round" : 1,
+        "originalRosterId" : 9,
+        "tier" : "MID",
+        "value" : 3296,
+        "label" : "2027 1st (Mid)"
+      }, {
+        "season" : 2027,
+        "round" : 2,
+        "originalRosterId" : 9,
+        "tier" : "MID",
+        "value" : 1761,
+        "label" : "2027 2nd (Mid)"
+      }, {
+        "season" : 2027,
+        "round" : 3,
+        "originalRosterId" : 9,
+        "tier" : "MID",
+        "value" : 1120,
+        "label" : "2027 3rd (Mid)"
+      } ]
+    }, {
+      "season" : 2028,
+      "yearOffset" : 2,
+      "strength" : 38954,
+      "rank" : 3,
+      "tier" : "CONTENDER",
+      "starterValue" : 31435,
+      "benchValue" : 2070,
+      "pickValue" : 5449,
+      "averageStarterAge" : 26.5,
+      "starters" : [ {
+        "slot" : "QB",
+        "player" : {
+          "playerId" : "11560",
+          "name" : "Caleb Williams",
+          "position" : "QB",
+          "nflTeam" : "CHI",
+          "age" : 27.1,
+          "marketValue" : 4081,
+          "projectedValue" : 4245
+        }
+      }, {
+        "slot" : "RB",
+        "player" : {
+          "playerId" : "12507",
+          "name" : "Omarion Hampton",
+          "position" : "RB",
+          "nflTeam" : "LAC",
+          "age" : 25.7,
+          "marketValue" : 3875,
+          "projectedValue" : 3875
+        }
+      }, {
+        "slot" : "RB",
+        "player" : {
+          "playerId" : "4034",
+          "name" : "Christian McCaffrey",
+          "position" : "RB",
+          "nflTeam" : "SF",
+          "age" : 32.5,
+          "marketValue" : 4690,
+          "projectedValue" : 2916
+        }
+      }, {
+        "slot" : "WR",
+        "player" : {
+          "playerId" : "11632",
+          "name" : "Malik Nabers",
+          "position" : "WR",
+          "nflTeam" : "NYG",
+          "age" : 25.4,
+          "marketValue" : 5882,
+          "projectedValue" : 6130
+        }
+      }, {
+        "slot" : "WR",
+        "player" : {
+          "playerId" : "13279",
+          "name" : "Carnell Tate",
+          "position" : "WR",
+          "nflTeam" : "TEN",
+          "age" : 23.9,
+          "marketValue" : 5017,
+          "projectedValue" : 5451
+        }
+      }, {
+        "slot" : "TE",
+        "player" : {
+          "playerId" : "12517",
+          "name" : "Colston Loveland",
+          "position" : "TE",
+          "nflTeam" : "CHI",
+          "age" : 24.7,
+          "marketValue" : 3381,
+          "projectedValue" : 3974
+        }
+      }, {
+        "slot" : "FLEX",
+        "player" : {
+          "playerId" : "8155",
+          "name" : "Breece Hall",
+          "position" : "RB",
+          "nflTeam" : "NYJ",
+          "age" : 27.5,
+          "marketValue" : 3392,
+          "projectedValue" : 2609
+        }
+      }, {
+        "slot" : "FLEX",
+        "player" : {
+          "playerId" : "13276",
+          "name" : "Omar Cooper Jr.",
+          "position" : "WR",
+          "nflTeam" : "NYJ",
+          "age" : 25.0,
+          "marketValue" : 2123,
+          "projectedValue" : 2235
+        }
+      }, {
+        "slot" : "K",
+        "player" : {
+          "playerId" : "11539",
+          "name" : "Jake Bates",
+          "position" : "K",
+          "nflTeam" : "DET",
+          "age" : 29.8,
+          "marketValue" : 0,
+          "projectedValue" : 0
+        }
+      }, {
+        "slot" : "DEF",
+        "player" : {
+          "playerId" : "SF",
+          "name" : "San Francisco 49ers",
+          "position" : "DEF",
+          "nflTeam" : "SF",
+          "age" : null,
+          "marketValue" : 0,
+          "projectedValue" : 0
+        }
+      } ],
+      "bench" : [ {
+        "playerId" : "9756",
+        "name" : "Jordan Addison",
+        "position" : "WR",
+        "nflTeam" : "MIN",
+        "age" : 26.9,
+        "marketValue" : 1745,
+        "projectedValue" : 1750
+      }, {
+        "playerId" : "9224",
+        "name" : "Chase Brown",
+        "position" : "RB",
+        "nflTeam" : "CIN",
+        "age" : 28.7,
+        "marketValue" : 2568,
+        "projectedValue" : 1703
+      }, {
+        "playerId" : "8134",
+        "name" : "Khalil Shakir",
+        "position" : "WR",
+        "nflTeam" : "BUF",
+        "age" : 28.9,
+        "marketValue" : 1404,
+        "projectedValue" : 1404
+      }, {
+        "playerId" : "4892",
+        "name" : "Baker Mayfield",
+        "position" : "QB",
+        "nflTeam" : "TB",
+        "age" : 33.7,
+        "marketValue" : 1258,
+        "projectedValue" : 1195
+      }, {
+        "playerId" : "12493",
+        "name" : "Oronde Gadsden",
+        "position" : "TE",
+        "nflTeam" : "LAC",
+        "age" : 25.5,
+        "marketValue" : 1027,
+        "projectedValue" : 1144
+      }, {
+        "playerId" : "7600",
+        "name" : "Pat Freiermuth",
+        "position" : "TE",
+        "nflTeam" : "PIT",
+        "age" : 30.1,
+        "marketValue" : 1090,
+        "projectedValue" : 1068
+      }, {
+        "playerId" : "12499",
+        "name" : "Elic Ayomanor",
+        "position" : "WR",
+        "nflTeam" : "TEN",
+        "age" : 25.5,
+        "marketValue" : 992,
+        "projectedValue" : 1030
+      }, {
+        "playerId" : "2449",
+        "name" : "Stefon Diggs",
+        "position" : "WR",
+        "nflTeam" : "WAS",
+        "age" : 35.0,
+        "marketValue" : 1276,
+        "projectedValue" : 772
+      }, {
+        "playerId" : "13268",
+        "name" : "Elijah Sarratt",
+        "position" : "WR",
+        "nflTeam" : "BAL",
+        "age" : 25.5,
+        "marketValue" : 277,
+        "projectedValue" : 287
+      } ],
+      "picks" : [ {
+        "season" : 2027,
+        "round" : 1,
+        "originalRosterId" : 9,
+        "tier" : "MID",
+        "value" : 3296,
+        "label" : "2027 1st (Mid)"
+      }, {
+        "season" : 2027,
+        "round" : 2,
+        "originalRosterId" : 9,
+        "tier" : "MID",
+        "value" : 1761,
+        "label" : "2027 2nd (Mid)"
+      }, {
+        "season" : 2027,
+        "round" : 3,
+        "originalRosterId" : 9,
+        "tier" : "MID",
+        "value" : 1120,
+        "label" : "2027 3rd (Mid)"
+      }, {
+        "season" : 2028,
+        "round" : 1,
+        "originalRosterId" : 9,
+        "tier" : "UNKNOWN",
+        "value" : 2290,
+        "label" : "2028 1st"
+      }, {
+        "season" : 2028,
+        "round" : 2,
+        "originalRosterId" : 9,
+        "tier" : "UNKNOWN",
+        "value" : 1437,
+        "label" : "2028 2nd"
+      }, {
+        "season" : 2028,
+        "round" : 3,
+        "originalRosterId" : 9,
+        "tier" : "UNKNOWN",
+        "value" : 993,
+        "label" : "2028 3rd"
+      } ]
+    } ]
+  }, {
+    "rosterId" : 3,
+    "ownerId" : "900000000000000005",
+    "ownerName" : "manager5",
+    "teamName" : "Team 5",
+    "window" : {
+      "tier" : "RETOOL",
+      "trend" : "STEADY",
+      "label" : "Retool",
+      "reasons" : [ "Projected 7th of 12 in 2026, which is retool range.", "Holds at 7th through 2028." ]
+    },
+    "seasons" : [ {
+      "season" : 2026,
+      "yearOffset" : 0,
+      "strength" : 33962,
+      "rank" : 7,
+      "tier" : "RETOOL",
+      "starterValue" : 32405,
+      "benchValue" : 1557,
+      "pickValue" : 0,
+      "averageStarterAge" : 25.9,
+      "starters" : [ {
+        "slot" : "QB",
+        "player" : {
+          "playerId" : "6770",
+          "name" : "Joe Burrow",
+          "position" : "QB",
+          "nflTeam" : "CIN",
+          "age" : 30.0,
+          "marketValue" : 4057,
+          "projectedValue" : 4845
+        }
+      }, {
+        "slot" : "RB",
+        "player" : {
+          "playerId" : "7594",
+          "name" : "Chuba Hubbard",
+          "position" : "RB",
+          "nflTeam" : "CAR",
+          "age" : 27.5,
+          "marketValue" : 4184,
+          "projectedValue" : 6693
+        }
+      }, {
+        "slot" : "RB",
+        "player" : {
+          "playerId" : "13345",
+          "name" : "Jonah Coleman",
+          "position" : "RB",
+          "nflTeam" : "DEN",
+          "age" : 23.3,
+          "marketValue" : 4026,
+          "projectedValue" : 4570
+        }
+      }, {
+        "slot" : "WR",
+        "player" : {
+          "playerId" : "12526",
+          "name" : "Tetairoa McMillan",
+          "position" : "WR",
+          "nflTeam" : "CAR",
+          "age" : 23.7,
+          "marketValue" : 4426,
+          "projectedValue" : 4574
+        }
+      }, {
+        "slot" : "WR",
+        "player" : {
+          "playerId" : "12519",
+          "name" : "Luther Burden III",
+          "position" : "WR",
+          "nflTeam" : "CHI",
+          "age" : 23.0,
+          "marketValue" : 3708,
+          "projectedValue" : 3629
+        }
+      }, {
+        "slot" : "TE",
+        "player" : {
+          "playerId" : "5844",
+          "name" : "T.J. Hockenson",
+          "position" : "TE",
+          "nflTeam" : "MIN",
+          "age" : 29.4,
+          "marketValue" : 1764,
+          "projectedValue" : 2001
+        }
+      }, {
+        "slot" : "FLEX",
+        "player" : {
+          "playerId" : "11620",
+          "name" : "Rome Odunze",
+          "position" : "WR",
+          "nflTeam" : "CHI",
+          "age" : 24.5,
+          "marketValue" : 3388,
+          "projectedValue" : 3230
+        }
+      }, {
+        "slot" : "FLEX",
+        "player" : {
+          "playerId" : "8148",
+          "name" : "Jameson Williams",
+          "position" : "WR",
+          "nflTeam" : "DET",
+          "age" : 25.7,
+          "marketValue" : 2682,
+          "projectedValue" : 2863
+        }
+      }, {
+        "slot" : "K",
+        "player" : {
+          "playerId" : "6083",
+          "name" : "Matt Gay",
+          "position" : "K",
+          "nflTeam" : "LV",
+          "age" : 32.8,
+          "marketValue" : 0,
+          "projectedValue" : 0
+        }
+      }, {
+        "slot" : "DEF",
+        "player" : {
+          "playerId" : "CLE",
+          "name" : "Cleveland Browns",
+          "position" : "DEF",
+          "nflTeam" : "CLE",
+          "age" : null,
+          "marketValue" : 0,
+          "projectedValue" : 0
+        }
+      } ],
+      "bench" : [ {
+        "playerId" : "12533",
+        "name" : "Jacory Croskey-Merritt",
+        "position" : "RB",
+        "nflTeam" : "WAS",
+        "age" : 25.7,
+        "marketValue" : 1676,
+        "projectedValue" : 1659
+      }, {
+        "playerId" : "5846",
+        "name" : "DK Metcalf",
+        "position" : "WR",
+        "nflTeam" : "PIT",
+        "age" : 29.0,
+        "marketValue" : 1409,
+        "projectedValue" : 1273
+      }, {
+        "playerId" : "8210",
+        "name" : "Chig Okonkwo",
+        "position" : "TE",
+        "nflTeam" : "WAS",
+        "age" : 27.3,
+        "marketValue" : 1245,
+        "projectedValue" : 996
+      }, {
+        "playerId" : "12529",
+        "name" : "TreVeyon Henderson",
+        "position" : "RB",
+        "nflTeam" : "NE",
+        "age" : 24.1,
+        "marketValue" : 1920,
+        "projectedValue" : 982
+      }, {
+        "playerId" : "1479",
+        "name" : "Keenan Allen",
+        "position" : "WR",
+        "nflTeam" : "SF",
+        "age" : 34.6,
+        "marketValue" : 1065,
+        "projectedValue" : 885
+      }, {
+        "playerId" : "11435",
+        "name" : "Emanuel Wilson",
+        "position" : "RB",
+        "nflTeam" : "SEA",
+        "age" : 27.6,
+        "marketValue" : 912,
+        "projectedValue" : 571
+      }, {
+        "playerId" : "9754",
+        "name" : "Quentin Johnston",
+        "position" : "WR",
+        "nflTeam" : "LAC",
+        "age" : 25.3,
+        "marketValue" : 1081,
+        "projectedValue" : 541
+      }, {
+        "playerId" : "9501",
+        "name" : "DeMario Douglas",
+        "position" : "WR",
+        "nflTeam" : "NE",
+        "age" : 26.0,
+        "marketValue" : 683,
+        "projectedValue" : 374
+      }, {
+        "playerId" : "13278",
+        "name" : "Max Klare",
+        "position" : "TE",
+        "nflTeam" : "LAR",
+        "age" : 23.4,
+        "marketValue" : 620,
+        "projectedValue" : 310
+      }, {
+        "playerId" : "11581",
+        "name" : "MarShawn Lloyd",
+        "position" : "RB",
+        "nflTeam" : "GB",
+        "age" : 25.9,
+        "marketValue" : 389,
+        "projectedValue" : 195
+      } ],
+      "picks" : [ ]
+    }, {
+      "season" : 2027,
+      "yearOffset" : 1,
+      "strength" : 32718,
+      "rank" : 7,
+      "tier" : "RETOOL",
+      "starterValue" : 27557,
+      "benchValue" : 2072,
+      "pickValue" : 3089,
+      "averageStarterAge" : 26.9,
+      "starters" : [ {
+        "slot" : "QB",
+        "player" : {
+          "playerId" : "6770",
+          "name" : "Joe Burrow",
+          "position" : "QB",
+          "nflTeam" : "CIN",
+          "age" : 31.0,
+          "marketValue" : 4057,
+          "projectedValue" : 4057
+        }
+      }, {
+        "slot" : "RB",
+        "player" : {
+          "playerId" : "13345",
+          "name" : "Jonah Coleman",
+          "position" : "RB",
+          "nflTeam" : "DEN",
+          "age" : 24.3,
+          "marketValue" : 4026,
+          "projectedValue" : 4026
+        }
+      }, {
+        "slot" : "RB",
+        "player" : {
+          "playerId" : "7594",
+          "name" : "Chuba Hubbard",
+          "position" : "RB",
+          "nflTeam" : "CAR",
+          "age" : 28.5,
+          "marketValue" : 4184,
+          "projectedValue" : 3373
+        }
+      }, {
+        "slot" : "WR",
+        "player" : {
+          "playerId" : "12526",
+          "name" : "Tetairoa McMillan",
+          "position" : "WR",
+          "nflTeam" : "CAR",
+          "age" : 24.7,
+          "marketValue" : 4426,
+          "projectedValue" : 4540
+        }
+      }, {
+        "slot" : "WR",
+        "player" : {
+          "playerId" : "12519",
+          "name" : "Luther Burden III",
+          "position" : "WR",
+          "nflTeam" : "CHI",
+          "age" : 24.0,
+          "marketValue" : 3708,
+          "projectedValue" : 3806
+        }
+      }, {
+        "slot" : "TE",
+        "player" : {
+          "playerId" : "5844",
+          "name" : "T.J. Hockenson",
+          "position" : "TE",
+          "nflTeam" : "MIN",
+          "age" : 30.4,
+          "marketValue" : 1764,
+          "projectedValue" : 1645
+        }
+      }, {
+        "slot" : "FLEX",
+        "player" : {
+          "playerId" : "11620",
+          "name" : "Rome Odunze",
+          "position" : "WR",
+          "nflTeam" : "CHI",
+          "age" : 25.5,
+          "marketValue" : 3388,
+          "projectedValue" : 3428
+        }
+      }, {
+        "slot" : "FLEX",
+        "player" : {
+          "playerId" : "8148",
+          "name" : "Jameson Williams",
+          "position" : "WR",
+          "nflTeam" : "DET",
+          "age" : 26.7,
+          "marketValue" : 2682,
+          "projectedValue" : 2682
+        }
+      }, {
+        "slot" : "K",
+        "player" : {
+          "playerId" : "6083",
+          "name" : "Matt Gay",
+          "position" : "K",
+          "nflTeam" : "LV",
+          "age" : 33.8,
+          "marketValue" : 0,
+          "projectedValue" : 0
+        }
+      }, {
+        "slot" : "DEF",
+        "player" : {
+          "playerId" : "CLE",
+          "name" : "Cleveland Browns",
+          "position" : "DEF",
+          "nflTeam" : "CLE",
+          "age" : null,
+          "marketValue" : 0,
+          "projectedValue" : 0
+        }
+      } ],
+      "bench" : [ {
+        "playerId" : "12529",
+        "name" : "TreVeyon Henderson",
+        "position" : "RB",
+        "nflTeam" : "NE",
+        "age" : 25.1,
+        "marketValue" : 1920,
+        "projectedValue" : 1920
+      }, {
+        "playerId" : "12533",
+        "name" : "Jacory Croskey-Merritt",
+        "position" : "RB",
+        "nflTeam" : "WAS",
+        "age" : 26.7,
+        "marketValue" : 1676,
+        "projectedValue" : 1507
+      }, {
+        "playerId" : "8210",
+        "name" : "Chig Okonkwo",
+        "position" : "TE",
+        "nflTeam" : "WAS",
+        "age" : 28.3,
+        "marketValue" : 1245,
+        "projectedValue" : 1245
+      }, {
+        "playerId" : "5846",
+        "name" : "DK Metcalf",
+        "position" : "WR",
+        "nflTeam" : "PIT",
+        "age" : 30.0,
+        "marketValue" : 1409,
+        "projectedValue" : 1240
+      }, {
+        "playerId" : "9754",
+        "name" : "Quentin Johnston",
+        "position" : "WR",
+        "nflTeam" : "LAC",
+        "age" : 26.3,
+        "marketValue" : 1081,
+        "projectedValue" : 1081
+      }, {
+        "playerId" : "1479",
+        "name" : "Keenan Allen",
+        "position" : "WR",
+        "nflTeam" : "SF",
+        "age" : 35.6,
+        "marketValue" : 1065,
+        "projectedValue" : 948
+      }, {
+        "playerId" : "11435",
+        "name" : "Emanuel Wilson",
+        "position" : "RB",
+        "nflTeam" : "SEA",
+        "age" : 28.6,
+        "marketValue" : 912,
+        "projectedValue" : 732
+      }, {
+        "playerId" : "9501",
+        "name" : "DeMario Douglas",
+        "position" : "WR",
+        "nflTeam" : "NE",
+        "age" : 27.0,
+        "marketValue" : 683,
+        "projectedValue" : 683
+      }, {
+        "playerId" : "13278",
+        "name" : "Max Klare",
+        "position" : "TE",
+        "nflTeam" : "LAR",
+        "age" : 24.4,
+        "marketValue" : 620,
+        "projectedValue" : 669
+      }, {
+        "playerId" : "11581",
+        "name" : "MarShawn Lloyd",
+        "position" : "RB",
+        "nflTeam" : "GB",
+        "age" : 26.9,
+        "marketValue" : 389,
+        "projectedValue" : 334
+      } ],
+      "picks" : [ {
+        "season" : 2027,
+        "round" : 1,
+        "originalRosterId" : 3,
+        "tier" : "MID",
+        "value" : 3296,
+        "label" : "2027 1st (Mid)"
+      }, {
+        "season" : 2027,
+        "round" : 2,
+        "originalRosterId" : 3,
+        "tier" : "MID",
+        "value" : 1761,
+        "label" : "2027 2nd (Mid)"
+      }, {
+        "season" : 2027,
+        "round" : 3,
+        "originalRosterId" : 3,
+        "tier" : "MID",
+        "value" : 1120,
+        "label" : "2027 3rd (Mid)"
+      } ]
+    }, {
+      "season" : 2028,
+      "yearOffset" : 2,
+      "strength" : 34070,
+      "rank" : 7,
+      "tier" : "RETOOL",
+      "starterValue" : 26684,
+      "benchValue" : 1937,
+      "pickValue" : 5449,
+      "averageStarterAge" : 27.9,
+      "starters" : [ {
+        "slot" : "QB",
+        "player" : {
+          "playerId" : "6770",
+          "name" : "Joe Burrow",
+          "position" : "QB",
+          "nflTeam" : "CIN",
+          "age" : 32.0,
+          "marketValue" : 4057,
+          "projectedValue" : 4057
+        }
+      }, {
+        "slot" : "RB",
+        "player" : {
+          "playerId" : "13345",
+          "name" : "Jonah Coleman",
+          "position" : "RB",
+          "nflTeam" : "DEN",
+          "age" : 25.3,
+          "marketValue" : 4026,
+          "projectedValue" : 4026
+        }
+      }, {
+        "slot" : "RB",
+        "player" : {
+          "playerId" : "7594",
+          "name" : "Chuba Hubbard",
+          "position" : "RB",
+          "nflTeam" : "CAR",
+          "age" : 29.5,
+          "marketValue" : 4184,
+          "projectedValue" : 2616
+        }
+      }, {
+        "slot" : "WR",
+        "player" : {
+          "playerId" : "12526",
+          "name" : "Tetairoa McMillan",
+          "position" : "WR",
+          "nflTeam" : "CAR",
+          "age" : 25.7,
+          "marketValue" : 4426,
+          "projectedValue" : 4575
+        }
+      }, {
+        "slot" : "WR",
+        "player" : {
+          "playerId" : "12519",
+          "name" : "Luther Burden III",
+          "position" : "WR",
+          "nflTeam" : "CHI",
+          "age" : 25.0,
+          "marketValue" : 3708,
+          "projectedValue" : 3903
+        }
+      }, {
+        "slot" : "TE",
+        "player" : {
+          "playerId" : "5844",
+          "name" : "T.J. Hockenson",
+          "position" : "TE",
+          "nflTeam" : "MIN",
+          "age" : 31.4,
+          "marketValue" : 1764,
+          "projectedValue" : 1397
+        }
+      }, {
+        "slot" : "FLEX",
+        "player" : {
+          "playerId" : "11620",
+          "name" : "Rome Odunze",
+          "position" : "WR",
+          "nflTeam" : "CHI",
+          "age" : 26.5,
+          "marketValue" : 3388,
+          "projectedValue" : 3428
+        }
+      }, {
+        "slot" : "FLEX",
+        "player" : {
+          "playerId" : "8148",
+          "name" : "Jameson Williams",
+          "position" : "WR",
+          "nflTeam" : "DET",
+          "age" : 27.7,
+          "marketValue" : 2682,
+          "projectedValue" : 2682
+        }
+      }, {
+        "slot" : "K",
+        "player" : {
+          "playerId" : "6083",
+          "name" : "Matt Gay",
+          "position" : "K",
+          "nflTeam" : "LV",
+          "age" : 34.8,
+          "marketValue" : 0,
+          "projectedValue" : 0
+        }
+      }, {
+        "slot" : "DEF",
+        "player" : {
+          "playerId" : "CLE",
+          "name" : "Cleveland Browns",
+          "position" : "DEF",
+          "nflTeam" : "CLE",
+          "age" : null,
+          "marketValue" : 0,
+          "projectedValue" : 0
+        }
+      } ],
+      "bench" : [ {
+        "playerId" : "12529",
+        "name" : "TreVeyon Henderson",
+        "position" : "RB",
+        "nflTeam" : "NE",
+        "age" : 26.1,
+        "marketValue" : 1920,
+        "projectedValue" : 1878
+      }, {
+        "playerId" : "12533",
+        "name" : "Jacory Croskey-Merritt",
+        "position" : "RB",
+        "nflTeam" : "WAS",
+        "age" : 27.7,
+        "marketValue" : 1676,
+        "projectedValue" : 1255
+      }, {
+        "playerId" : "8210",
+        "name" : "Chig Okonkwo",
+        "position" : "TE",
+        "nflTeam" : "WAS",
+        "age" : 29.3,
+        "marketValue" : 1245,
+        "projectedValue" : 1245
+      }, {
+        "playerId" : "9754",
+        "name" : "Quentin Johnston",
+        "position" : "WR",
+        "nflTeam" : "LAC",
+        "age" : 27.3,
+        "marketValue" : 1081,
+        "projectedValue" : 1081
+      }, {
+        "playerId" : "5846",
+        "name" : "DK Metcalf",
+        "position" : "WR",
+        "nflTeam" : "PIT",
+        "age" : 31.0,
+        "marketValue" : 1409,
+        "projectedValue" : 1057
+      }, {
+        "playerId" : "1479",
+        "name" : "Keenan Allen",
+        "position" : "WR",
+        "nflTeam" : "SF",
+        "age" : 36.6,
+        "marketValue" : 1065,
+        "projectedValue" : 948
+      }, {
+        "playerId" : "13278",
+        "name" : "Max Klare",
+        "position" : "TE",
+        "nflTeam" : "LAR",
+        "age" : 25.4,
+        "marketValue" : 620,
+        "projectedValue" : 693
+      }, {
+        "playerId" : "9501",
+        "name" : "DeMario Douglas",
+        "position" : "WR",
+        "nflTeam" : "NE",
+        "age" : 28.0,
+        "marketValue" : 683,
+        "projectedValue" : 683
+      }, {
+        "playerId" : "11435",
+        "name" : "Emanuel Wilson",
+        "position" : "RB",
+        "nflTeam" : "SEA",
+        "age" : 29.6,
+        "marketValue" : 912,
+        "projectedValue" : 566
+      }, {
+        "playerId" : "11581",
+        "name" : "MarShawn Lloyd",
+        "position" : "RB",
+        "nflTeam" : "GB",
+        "age" : 27.9,
+        "marketValue" : 389,
+        "projectedValue" : 276
+      } ],
+      "picks" : [ {
+        "season" : 2027,
+        "round" : 1,
+        "originalRosterId" : 3,
+        "tier" : "MID",
+        "value" : 3296,
+        "label" : "2027 1st (Mid)"
+      }, {
+        "season" : 2027,
+        "round" : 2,
+        "originalRosterId" : 3,
+        "tier" : "MID",
+        "value" : 1761,
+        "label" : "2027 2nd (Mid)"
+      }, {
+        "season" : 2027,
+        "round" : 3,
+        "originalRosterId" : 3,
+        "tier" : "MID",
+        "value" : 1120,
+        "label" : "2027 3rd (Mid)"
+      }, {
+        "season" : 2028,
+        "round" : 1,
+        "originalRosterId" : 3,
+        "tier" : "UNKNOWN",
+        "value" : 2290,
+        "label" : "2028 1st"
+      }, {
+        "season" : 2028,
+        "round" : 2,
+        "originalRosterId" : 3,
+        "tier" : "UNKNOWN",
+        "value" : 1437,
+        "label" : "2028 2nd"
+      }, {
+        "season" : 2028,
+        "round" : 3,
+        "originalRosterId" : 3,
+        "tier" : "UNKNOWN",
+        "value" : 993,
+        "label" : "2028 3rd"
+      } ]
+    } ]
+  }, {
     "rosterId" : 6,
     "ownerId" : "900000000000000004",
     "ownerName" : "manager4",
@@ -4309,18 +4993,18 @@
       "tier" : "RETOOL",
       "trend" : "STEADY",
       "label" : "Retool",
-      "reasons" : [ "Projected 7th of 12 in 2026, which is retool range.", "Stays close, at 6th by 2028." ]
+      "reasons" : [ "Projected 8th of 12 in 2026, which is retool range.", "Stays close, at 6th by 2028." ]
     },
     "seasons" : [ {
       "season" : 2026,
       "yearOffset" : 0,
-      "strength" : 31476,
-      "rank" : 7,
+      "strength" : 33404,
+      "rank" : 8,
       "tier" : "RETOOL",
-      "starterValue" : 29196,
-      "benchValue" : 2280,
+      "starterValue" : 32099,
+      "benchValue" : 1305,
       "pickValue" : 0,
-      "averageStarterAge" : 26.0,
+      "averageStarterAge" : 26.4,
       "starters" : [ {
         "slot" : "QB",
         "player" : {
@@ -4330,7 +5014,7 @@
           "nflTeam" : "CAR",
           "age" : 25.4,
           "marketValue" : 1970,
-          "projectedValue" : 1970
+          "projectedValue" : 1521
         }
       }, {
         "slot" : "RB",
@@ -4341,7 +5025,7 @@
           "nflTeam" : "PHI",
           "age" : 29.8,
           "marketValue" : 2623,
-          "projectedValue" : 2623
+          "projectedValue" : 3435
         }
       }, {
         "slot" : "RB",
@@ -4352,7 +5036,7 @@
           "nflTeam" : "NYG",
           "age" : 24.9,
           "marketValue" : 2455,
-          "projectedValue" : 2455
+          "projectedValue" : 2452
         }
       }, {
         "slot" : "WR",
@@ -4363,7 +5047,7 @@
           "nflTeam" : "MIN",
           "age" : 27.5,
           "marketValue" : 6149,
-          "projectedValue" : 6149
+          "projectedValue" : 7494
         }
       }, {
         "slot" : "WR",
@@ -4374,7 +5058,7 @@
           "nflTeam" : "NO",
           "age" : 26.5,
           "marketValue" : 4069,
-          "projectedValue" : 4069
+          "projectedValue" : 4525
         }
       }, {
         "slot" : "TE",
@@ -4385,7 +5069,7 @@
           "nflTeam" : "LV",
           "age" : 24.0,
           "marketValue" : 6793,
-          "projectedValue" : 6793
+          "projectedValue" : 7272
         }
       }, {
         "slot" : "FLEX",
@@ -4396,18 +5080,18 @@
           "nflTeam" : "PHI",
           "age" : 28.1,
           "marketValue" : 3360,
-          "projectedValue" : 3360
+          "projectedValue" : 4192
         }
       }, {
         "slot" : "FLEX",
         "player" : {
-          "playerId" : "13330",
-          "name" : "Kenyon Sadiq",
-          "position" : "TE",
-          "nflTeam" : "NYJ",
-          "age" : 21.8,
-          "marketValue" : 1777,
-          "projectedValue" : 1777
+          "playerId" : "13414",
+          "name" : "Kaelon Black",
+          "position" : "RB",
+          "nflTeam" : "SF",
+          "age" : 25.2,
+          "marketValue" : 1691,
+          "projectedValue" : 1207
         }
       }, {
         "slot" : "K",
@@ -4433,37 +5117,29 @@
         }
       } ],
       "bench" : [ {
-        "playerId" : "12508",
-        "name" : "Jaxson Dart",
-        "position" : "QB",
-        "nflTeam" : "NYG",
-        "age" : 23.6,
-        "marketValue" : 1950,
-        "projectedValue" : 1950
-      }, {
         "playerId" : "11563",
         "name" : "Bo Nix",
         "position" : "QB",
         "nflTeam" : "DEN",
         "age" : 26.8,
         "marketValue" : 1786,
-        "projectedValue" : 1786
+        "projectedValue" : 1070
       }, {
-        "playerId" : "13414",
-        "name" : "Kaelon Black",
-        "position" : "RB",
-        "nflTeam" : "SF",
-        "age" : 25.2,
-        "marketValue" : 1691,
-        "projectedValue" : 1691
-      }, {
-        "playerId" : "13275",
-        "name" : "Ty Simpson",
+        "playerId" : "12508",
+        "name" : "Jaxson Dart",
         "position" : "QB",
-        "nflTeam" : "LAR",
-        "age" : 24.0,
-        "marketValue" : 1076,
-        "projectedValue" : 1076
+        "nflTeam" : "NYG",
+        "age" : 23.6,
+        "marketValue" : 1950,
+        "projectedValue" : 975
+      }, {
+        "playerId" : "13330",
+        "name" : "Kenyon Sadiq",
+        "position" : "TE",
+        "nflTeam" : "NYJ",
+        "age" : 21.8,
+        "marketValue" : 1777,
+        "projectedValue" : 889
       }, {
         "playerId" : "5995",
         "name" : "Justice Hill",
@@ -4471,7 +5147,7 @@
         "nflTeam" : "BAL",
         "age" : 29.1,
         "marketValue" : 1075,
-        "projectedValue" : 1075
+        "projectedValue" : 844
       }, {
         "playerId" : "10213",
         "name" : "Tre Tucker",
@@ -4479,7 +5155,15 @@
         "nflTeam" : "LV",
         "age" : 25.8,
         "marketValue" : 1046,
-        "projectedValue" : 1046
+        "projectedValue" : 677
+      }, {
+        "playerId" : "13275",
+        "name" : "Ty Simpson",
+        "position" : "QB",
+        "nflTeam" : "LAR",
+        "age" : 24.0,
+        "marketValue" : 1076,
+        "projectedValue" : 538
       }, {
         "playerId" : "8111",
         "name" : "Cade Otton",
@@ -4487,15 +5171,7 @@
         "nflTeam" : "TB",
         "age" : 27.7,
         "marketValue" : 877,
-        "projectedValue" : 877
-      }, {
-        "playerId" : "12472",
-        "name" : "Raheim Sanders",
-        "position" : "RB",
-        "nflTeam" : "CLE",
-        "age" : 24.5,
-        "marketValue" : 635,
-        "projectedValue" : 635
+        "projectedValue" : 441
       }, {
         "playerId" : "6783",
         "name" : "Jerry Jeudy",
@@ -4503,7 +5179,7 @@
         "nflTeam" : "CLE",
         "age" : 27.6,
         "marketValue" : 634,
-        "projectedValue" : 634
+        "projectedValue" : 336
       }, {
         "playerId" : "6130",
         "name" : "Devin Singletary",
@@ -4511,7 +5187,15 @@
         "nflTeam" : "NYG",
         "age" : 29.3,
         "marketValue" : 425,
-        "projectedValue" : 425
+        "projectedValue" : 334
+      }, {
+        "playerId" : "12472",
+        "name" : "Raheim Sanders",
+        "position" : "RB",
+        "nflTeam" : "CLE",
+        "age" : 24.5,
+        "marketValue" : 635,
+        "projectedValue" : 318
       }, {
         "playerId" : "8119",
         "name" : "Jahan Dotson",
@@ -4519,7 +5203,7 @@
         "nflTeam" : "ATL",
         "age" : 26.7,
         "marketValue" : 205,
-        "projectedValue" : 205
+        "projectedValue" : 103
       } ],
       "picks" : [ ]
     }, {
@@ -5009,690 +5693,6 @@
       } ]
     } ]
   }, {
-    "rosterId" : 3,
-    "ownerId" : "900000000000000005",
-    "ownerName" : "manager5",
-    "teamName" : "Team 5",
-    "window" : {
-      "tier" : "RETOOL",
-      "trend" : "STEADY",
-      "label" : "Retool",
-      "reasons" : [ "Projected 8th of 12 in 2026, which is retool range.", "Stays close, at 7th by 2028." ]
-    },
-    "seasons" : [ {
-      "season" : 2026,
-      "yearOffset" : 0,
-      "strength" : 30435,
-      "rank" : 8,
-      "tier" : "RETOOL",
-      "starterValue" : 28235,
-      "benchValue" : 2200,
-      "pickValue" : 0,
-      "averageStarterAge" : 25.9,
-      "starters" : [ {
-        "slot" : "QB",
-        "player" : {
-          "playerId" : "6770",
-          "name" : "Joe Burrow",
-          "position" : "QB",
-          "nflTeam" : "CIN",
-          "age" : 30.0,
-          "marketValue" : 4057,
-          "projectedValue" : 4057
-        }
-      }, {
-        "slot" : "RB",
-        "player" : {
-          "playerId" : "7594",
-          "name" : "Chuba Hubbard",
-          "position" : "RB",
-          "nflTeam" : "CAR",
-          "age" : 27.5,
-          "marketValue" : 4184,
-          "projectedValue" : 4184
-        }
-      }, {
-        "slot" : "RB",
-        "player" : {
-          "playerId" : "13345",
-          "name" : "Jonah Coleman",
-          "position" : "RB",
-          "nflTeam" : "DEN",
-          "age" : 23.3,
-          "marketValue" : 4026,
-          "projectedValue" : 4026
-        }
-      }, {
-        "slot" : "WR",
-        "player" : {
-          "playerId" : "12526",
-          "name" : "Tetairoa McMillan",
-          "position" : "WR",
-          "nflTeam" : "CAR",
-          "age" : 23.7,
-          "marketValue" : 4426,
-          "projectedValue" : 4426
-        }
-      }, {
-        "slot" : "WR",
-        "player" : {
-          "playerId" : "12519",
-          "name" : "Luther Burden III",
-          "position" : "WR",
-          "nflTeam" : "CHI",
-          "age" : 23.0,
-          "marketValue" : 3708,
-          "projectedValue" : 3708
-        }
-      }, {
-        "slot" : "TE",
-        "player" : {
-          "playerId" : "5844",
-          "name" : "T.J. Hockenson",
-          "position" : "TE",
-          "nflTeam" : "MIN",
-          "age" : 29.4,
-          "marketValue" : 1764,
-          "projectedValue" : 1764
-        }
-      }, {
-        "slot" : "FLEX",
-        "player" : {
-          "playerId" : "11620",
-          "name" : "Rome Odunze",
-          "position" : "WR",
-          "nflTeam" : "CHI",
-          "age" : 24.5,
-          "marketValue" : 3388,
-          "projectedValue" : 3388
-        }
-      }, {
-        "slot" : "FLEX",
-        "player" : {
-          "playerId" : "8148",
-          "name" : "Jameson Williams",
-          "position" : "WR",
-          "nflTeam" : "DET",
-          "age" : 25.7,
-          "marketValue" : 2682,
-          "projectedValue" : 2682
-        }
-      }, {
-        "slot" : "K",
-        "player" : {
-          "playerId" : "6083",
-          "name" : "Matt Gay",
-          "position" : "K",
-          "nflTeam" : "LV",
-          "age" : 32.8,
-          "marketValue" : 0,
-          "projectedValue" : 0
-        }
-      }, {
-        "slot" : "DEF",
-        "player" : {
-          "playerId" : "CLE",
-          "name" : "Cleveland Browns",
-          "position" : "DEF",
-          "nflTeam" : "CLE",
-          "age" : null,
-          "marketValue" : 0,
-          "projectedValue" : 0
-        }
-      } ],
-      "bench" : [ {
-        "playerId" : "12529",
-        "name" : "TreVeyon Henderson",
-        "position" : "RB",
-        "nflTeam" : "NE",
-        "age" : 24.1,
-        "marketValue" : 1920,
-        "projectedValue" : 1920
-      }, {
-        "playerId" : "12533",
-        "name" : "Jacory Croskey-Merritt",
-        "position" : "RB",
-        "nflTeam" : "WAS",
-        "age" : 25.7,
-        "marketValue" : 1676,
-        "projectedValue" : 1676
-      }, {
-        "playerId" : "5846",
-        "name" : "DK Metcalf",
-        "position" : "WR",
-        "nflTeam" : "PIT",
-        "age" : 29.0,
-        "marketValue" : 1409,
-        "projectedValue" : 1409
-      }, {
-        "playerId" : "8210",
-        "name" : "Chig Okonkwo",
-        "position" : "TE",
-        "nflTeam" : "WAS",
-        "age" : 27.3,
-        "marketValue" : 1245,
-        "projectedValue" : 1245
-      }, {
-        "playerId" : "9754",
-        "name" : "Quentin Johnston",
-        "position" : "WR",
-        "nflTeam" : "LAC",
-        "age" : 25.3,
-        "marketValue" : 1081,
-        "projectedValue" : 1081
-      }, {
-        "playerId" : "1479",
-        "name" : "Keenan Allen",
-        "position" : "WR",
-        "nflTeam" : "SF",
-        "age" : 34.6,
-        "marketValue" : 1065,
-        "projectedValue" : 1065
-      }, {
-        "playerId" : "11435",
-        "name" : "Emanuel Wilson",
-        "position" : "RB",
-        "nflTeam" : "SEA",
-        "age" : 27.6,
-        "marketValue" : 912,
-        "projectedValue" : 912
-      }, {
-        "playerId" : "9501",
-        "name" : "DeMario Douglas",
-        "position" : "WR",
-        "nflTeam" : "NE",
-        "age" : 26.0,
-        "marketValue" : 683,
-        "projectedValue" : 683
-      }, {
-        "playerId" : "13278",
-        "name" : "Max Klare",
-        "position" : "TE",
-        "nflTeam" : "LAR",
-        "age" : 23.4,
-        "marketValue" : 620,
-        "projectedValue" : 620
-      }, {
-        "playerId" : "11581",
-        "name" : "MarShawn Lloyd",
-        "position" : "RB",
-        "nflTeam" : "GB",
-        "age" : 25.9,
-        "marketValue" : 389,
-        "projectedValue" : 389
-      } ],
-      "picks" : [ ]
-    }, {
-      "season" : 2027,
-      "yearOffset" : 1,
-      "strength" : 32718,
-      "rank" : 7,
-      "tier" : "RETOOL",
-      "starterValue" : 27557,
-      "benchValue" : 2072,
-      "pickValue" : 3089,
-      "averageStarterAge" : 26.9,
-      "starters" : [ {
-        "slot" : "QB",
-        "player" : {
-          "playerId" : "6770",
-          "name" : "Joe Burrow",
-          "position" : "QB",
-          "nflTeam" : "CIN",
-          "age" : 31.0,
-          "marketValue" : 4057,
-          "projectedValue" : 4057
-        }
-      }, {
-        "slot" : "RB",
-        "player" : {
-          "playerId" : "13345",
-          "name" : "Jonah Coleman",
-          "position" : "RB",
-          "nflTeam" : "DEN",
-          "age" : 24.3,
-          "marketValue" : 4026,
-          "projectedValue" : 4026
-        }
-      }, {
-        "slot" : "RB",
-        "player" : {
-          "playerId" : "7594",
-          "name" : "Chuba Hubbard",
-          "position" : "RB",
-          "nflTeam" : "CAR",
-          "age" : 28.5,
-          "marketValue" : 4184,
-          "projectedValue" : 3373
-        }
-      }, {
-        "slot" : "WR",
-        "player" : {
-          "playerId" : "12526",
-          "name" : "Tetairoa McMillan",
-          "position" : "WR",
-          "nflTeam" : "CAR",
-          "age" : 24.7,
-          "marketValue" : 4426,
-          "projectedValue" : 4540
-        }
-      }, {
-        "slot" : "WR",
-        "player" : {
-          "playerId" : "12519",
-          "name" : "Luther Burden III",
-          "position" : "WR",
-          "nflTeam" : "CHI",
-          "age" : 24.0,
-          "marketValue" : 3708,
-          "projectedValue" : 3806
-        }
-      }, {
-        "slot" : "TE",
-        "player" : {
-          "playerId" : "5844",
-          "name" : "T.J. Hockenson",
-          "position" : "TE",
-          "nflTeam" : "MIN",
-          "age" : 30.4,
-          "marketValue" : 1764,
-          "projectedValue" : 1645
-        }
-      }, {
-        "slot" : "FLEX",
-        "player" : {
-          "playerId" : "11620",
-          "name" : "Rome Odunze",
-          "position" : "WR",
-          "nflTeam" : "CHI",
-          "age" : 25.5,
-          "marketValue" : 3388,
-          "projectedValue" : 3428
-        }
-      }, {
-        "slot" : "FLEX",
-        "player" : {
-          "playerId" : "8148",
-          "name" : "Jameson Williams",
-          "position" : "WR",
-          "nflTeam" : "DET",
-          "age" : 26.7,
-          "marketValue" : 2682,
-          "projectedValue" : 2682
-        }
-      }, {
-        "slot" : "K",
-        "player" : {
-          "playerId" : "6083",
-          "name" : "Matt Gay",
-          "position" : "K",
-          "nflTeam" : "LV",
-          "age" : 33.8,
-          "marketValue" : 0,
-          "projectedValue" : 0
-        }
-      }, {
-        "slot" : "DEF",
-        "player" : {
-          "playerId" : "CLE",
-          "name" : "Cleveland Browns",
-          "position" : "DEF",
-          "nflTeam" : "CLE",
-          "age" : null,
-          "marketValue" : 0,
-          "projectedValue" : 0
-        }
-      } ],
-      "bench" : [ {
-        "playerId" : "12529",
-        "name" : "TreVeyon Henderson",
-        "position" : "RB",
-        "nflTeam" : "NE",
-        "age" : 25.1,
-        "marketValue" : 1920,
-        "projectedValue" : 1920
-      }, {
-        "playerId" : "12533",
-        "name" : "Jacory Croskey-Merritt",
-        "position" : "RB",
-        "nflTeam" : "WAS",
-        "age" : 26.7,
-        "marketValue" : 1676,
-        "projectedValue" : 1507
-      }, {
-        "playerId" : "8210",
-        "name" : "Chig Okonkwo",
-        "position" : "TE",
-        "nflTeam" : "WAS",
-        "age" : 28.3,
-        "marketValue" : 1245,
-        "projectedValue" : 1245
-      }, {
-        "playerId" : "5846",
-        "name" : "DK Metcalf",
-        "position" : "WR",
-        "nflTeam" : "PIT",
-        "age" : 30.0,
-        "marketValue" : 1409,
-        "projectedValue" : 1240
-      }, {
-        "playerId" : "9754",
-        "name" : "Quentin Johnston",
-        "position" : "WR",
-        "nflTeam" : "LAC",
-        "age" : 26.3,
-        "marketValue" : 1081,
-        "projectedValue" : 1081
-      }, {
-        "playerId" : "1479",
-        "name" : "Keenan Allen",
-        "position" : "WR",
-        "nflTeam" : "SF",
-        "age" : 35.6,
-        "marketValue" : 1065,
-        "projectedValue" : 948
-      }, {
-        "playerId" : "11435",
-        "name" : "Emanuel Wilson",
-        "position" : "RB",
-        "nflTeam" : "SEA",
-        "age" : 28.6,
-        "marketValue" : 912,
-        "projectedValue" : 732
-      }, {
-        "playerId" : "9501",
-        "name" : "DeMario Douglas",
-        "position" : "WR",
-        "nflTeam" : "NE",
-        "age" : 27.0,
-        "marketValue" : 683,
-        "projectedValue" : 683
-      }, {
-        "playerId" : "13278",
-        "name" : "Max Klare",
-        "position" : "TE",
-        "nflTeam" : "LAR",
-        "age" : 24.4,
-        "marketValue" : 620,
-        "projectedValue" : 669
-      }, {
-        "playerId" : "11581",
-        "name" : "MarShawn Lloyd",
-        "position" : "RB",
-        "nflTeam" : "GB",
-        "age" : 26.9,
-        "marketValue" : 389,
-        "projectedValue" : 334
-      } ],
-      "picks" : [ {
-        "season" : 2027,
-        "round" : 1,
-        "originalRosterId" : 3,
-        "tier" : "MID",
-        "value" : 3296,
-        "label" : "2027 1st (Mid)"
-      }, {
-        "season" : 2027,
-        "round" : 2,
-        "originalRosterId" : 3,
-        "tier" : "MID",
-        "value" : 1761,
-        "label" : "2027 2nd (Mid)"
-      }, {
-        "season" : 2027,
-        "round" : 3,
-        "originalRosterId" : 3,
-        "tier" : "MID",
-        "value" : 1120,
-        "label" : "2027 3rd (Mid)"
-      } ]
-    }, {
-      "season" : 2028,
-      "yearOffset" : 2,
-      "strength" : 34069,
-      "rank" : 7,
-      "tier" : "RETOOL",
-      "starterValue" : 26684,
-      "benchValue" : 1937,
-      "pickValue" : 5449,
-      "averageStarterAge" : 27.9,
-      "starters" : [ {
-        "slot" : "QB",
-        "player" : {
-          "playerId" : "6770",
-          "name" : "Joe Burrow",
-          "position" : "QB",
-          "nflTeam" : "CIN",
-          "age" : 32.0,
-          "marketValue" : 4057,
-          "projectedValue" : 4057
-        }
-      }, {
-        "slot" : "RB",
-        "player" : {
-          "playerId" : "13345",
-          "name" : "Jonah Coleman",
-          "position" : "RB",
-          "nflTeam" : "DEN",
-          "age" : 25.3,
-          "marketValue" : 4026,
-          "projectedValue" : 4026
-        }
-      }, {
-        "slot" : "RB",
-        "player" : {
-          "playerId" : "7594",
-          "name" : "Chuba Hubbard",
-          "position" : "RB",
-          "nflTeam" : "CAR",
-          "age" : 29.5,
-          "marketValue" : 4184,
-          "projectedValue" : 2616
-        }
-      }, {
-        "slot" : "WR",
-        "player" : {
-          "playerId" : "12526",
-          "name" : "Tetairoa McMillan",
-          "position" : "WR",
-          "nflTeam" : "CAR",
-          "age" : 25.7,
-          "marketValue" : 4426,
-          "projectedValue" : 4575
-        }
-      }, {
-        "slot" : "WR",
-        "player" : {
-          "playerId" : "12519",
-          "name" : "Luther Burden III",
-          "position" : "WR",
-          "nflTeam" : "CHI",
-          "age" : 25.0,
-          "marketValue" : 3708,
-          "projectedValue" : 3903
-        }
-      }, {
-        "slot" : "TE",
-        "player" : {
-          "playerId" : "5844",
-          "name" : "T.J. Hockenson",
-          "position" : "TE",
-          "nflTeam" : "MIN",
-          "age" : 31.4,
-          "marketValue" : 1764,
-          "projectedValue" : 1397
-        }
-      }, {
-        "slot" : "FLEX",
-        "player" : {
-          "playerId" : "11620",
-          "name" : "Rome Odunze",
-          "position" : "WR",
-          "nflTeam" : "CHI",
-          "age" : 26.5,
-          "marketValue" : 3388,
-          "projectedValue" : 3428
-        }
-      }, {
-        "slot" : "FLEX",
-        "player" : {
-          "playerId" : "8148",
-          "name" : "Jameson Williams",
-          "position" : "WR",
-          "nflTeam" : "DET",
-          "age" : 27.7,
-          "marketValue" : 2682,
-          "projectedValue" : 2682
-        }
-      }, {
-        "slot" : "K",
-        "player" : {
-          "playerId" : "6083",
-          "name" : "Matt Gay",
-          "position" : "K",
-          "nflTeam" : "LV",
-          "age" : 34.8,
-          "marketValue" : 0,
-          "projectedValue" : 0
-        }
-      }, {
-        "slot" : "DEF",
-        "player" : {
-          "playerId" : "CLE",
-          "name" : "Cleveland Browns",
-          "position" : "DEF",
-          "nflTeam" : "CLE",
-          "age" : null,
-          "marketValue" : 0,
-          "projectedValue" : 0
-        }
-      } ],
-      "bench" : [ {
-        "playerId" : "12529",
-        "name" : "TreVeyon Henderson",
-        "position" : "RB",
-        "nflTeam" : "NE",
-        "age" : 26.1,
-        "marketValue" : 1920,
-        "projectedValue" : 1878
-      }, {
-        "playerId" : "12533",
-        "name" : "Jacory Croskey-Merritt",
-        "position" : "RB",
-        "nflTeam" : "WAS",
-        "age" : 27.7,
-        "marketValue" : 1676,
-        "projectedValue" : 1255
-      }, {
-        "playerId" : "8210",
-        "name" : "Chig Okonkwo",
-        "position" : "TE",
-        "nflTeam" : "WAS",
-        "age" : 29.3,
-        "marketValue" : 1245,
-        "projectedValue" : 1245
-      }, {
-        "playerId" : "9754",
-        "name" : "Quentin Johnston",
-        "position" : "WR",
-        "nflTeam" : "LAC",
-        "age" : 27.3,
-        "marketValue" : 1081,
-        "projectedValue" : 1081
-      }, {
-        "playerId" : "5846",
-        "name" : "DK Metcalf",
-        "position" : "WR",
-        "nflTeam" : "PIT",
-        "age" : 31.0,
-        "marketValue" : 1409,
-        "projectedValue" : 1057
-      }, {
-        "playerId" : "1479",
-        "name" : "Keenan Allen",
-        "position" : "WR",
-        "nflTeam" : "SF",
-        "age" : 36.6,
-        "marketValue" : 1065,
-        "projectedValue" : 948
-      }, {
-        "playerId" : "13278",
-        "name" : "Max Klare",
-        "position" : "TE",
-        "nflTeam" : "LAR",
-        "age" : 25.4,
-        "marketValue" : 620,
-        "projectedValue" : 693
-      }, {
-        "playerId" : "9501",
-        "name" : "DeMario Douglas",
-        "position" : "WR",
-        "nflTeam" : "NE",
-        "age" : 28.0,
-        "marketValue" : 683,
-        "projectedValue" : 683
-      }, {
-        "playerId" : "11435",
-        "name" : "Emanuel Wilson",
-        "position" : "RB",
-        "nflTeam" : "SEA",
-        "age" : 29.6,
-        "marketValue" : 912,
-        "projectedValue" : 566
-      }, {
-        "playerId" : "11581",
-        "name" : "MarShawn Lloyd",
-        "position" : "RB",
-        "nflTeam" : "GB",
-        "age" : 27.9,
-        "marketValue" : 389,
-        "projectedValue" : 276
-      } ],
-      "picks" : [ {
-        "season" : 2027,
-        "round" : 1,
-        "originalRosterId" : 3,
-        "tier" : "MID",
-        "value" : 3296,
-        "label" : "2027 1st (Mid)"
-      }, {
-        "season" : 2027,
-        "round" : 2,
-        "originalRosterId" : 3,
-        "tier" : "MID",
-        "value" : 1761,
-        "label" : "2027 2nd (Mid)"
-      }, {
-        "season" : 2027,
-        "round" : 3,
-        "originalRosterId" : 3,
-        "tier" : "MID",
-        "value" : 1120,
-        "label" : "2027 3rd (Mid)"
-      }, {
-        "season" : 2028,
-        "round" : 1,
-        "originalRosterId" : 3,
-        "tier" : "UNKNOWN",
-        "value" : 2290,
-        "label" : "2028 1st"
-      }, {
-        "season" : 2028,
-        "round" : 2,
-        "originalRosterId" : 3,
-        "tier" : "UNKNOWN",
-        "value" : 1437,
-        "label" : "2028 2nd"
-      }, {
-        "season" : 2028,
-        "round" : 3,
-        "originalRosterId" : 3,
-        "tier" : "UNKNOWN",
-        "value" : 993,
-        "label" : "2028 3rd"
-      } ]
-    } ]
-  }, {
     "rosterId" : 1,
     "ownerId" : "900000000000000001",
     "ownerName" : "manager1",
@@ -5701,16 +5701,16 @@
       "tier" : "RETOOL",
       "trend" : "STEADY",
       "label" : "Retool",
-      "reasons" : [ "Projected 9th of 12 in 2026, which is retool range.", "Holds at 9th through 2028.", "Starters average 27.5 years old, the oldest in the league." ]
+      "reasons" : [ "Projected 9th of 12 in 2026, which is retool range.", "Holds at 9th through 2028.", "Starters average 27.5 years old, the 3rd oldest in the league." ]
     },
     "seasons" : [ {
       "season" : 2026,
       "yearOffset" : 0,
-      "strength" : 28400,
+      "strength" : 32032,
       "rank" : 9,
       "tier" : "RETOOL",
-      "starterValue" : 25446,
-      "benchValue" : 2954,
+      "starterValue" : 30016,
+      "benchValue" : 2016,
       "pickValue" : 0,
       "averageStarterAge" : 27.5,
       "starters" : [ {
@@ -5722,7 +5722,7 @@
           "nflTeam" : "JAX",
           "age" : 27.2,
           "marketValue" : 2986,
-          "projectedValue" : 2986
+          "projectedValue" : 2900
         }
       }, {
         "slot" : "RB",
@@ -5733,7 +5733,7 @@
           "nflTeam" : "CHI",
           "age" : 27.9,
           "marketValue" : 3002,
-          "projectedValue" : 3002
+          "projectedValue" : 3976
         }
       }, {
         "slot" : "RB",
@@ -5744,7 +5744,7 @@
           "nflTeam" : "BAL",
           "age" : 32.9,
           "marketValue" : 2349,
-          "projectedValue" : 2349
+          "projectedValue" : 3699
         }
       }, {
         "slot" : "WR",
@@ -5755,7 +5755,7 @@
           "nflTeam" : "GB",
           "age" : 27.6,
           "marketValue" : 4161,
-          "projectedValue" : 4161
+          "projectedValue" : 5810
         }
       }, {
         "slot" : "WR",
@@ -5766,7 +5766,7 @@
           "nflTeam" : "LAC",
           "age" : 25.1,
           "marketValue" : 2766,
-          "projectedValue" : 2766
+          "projectedValue" : 2606
         }
       }, {
         "slot" : "TE",
@@ -5777,18 +5777,7 @@
           "nflTeam" : "ARI",
           "age" : 27.1,
           "marketValue" : 5758,
-          "projectedValue" : 5758
-        }
-      }, {
-        "slot" : "FLEX",
-        "player" : {
-          "playerId" : "13337",
-          "name" : "Emmett Johnson",
-          "position" : "RB",
-          "nflTeam" : "KC",
-          "age" : 23.2,
-          "marketValue" : 2295,
-          "projectedValue" : 2295
+          "projectedValue" : 6197
         }
       }, {
         "slot" : "FLEX",
@@ -5799,7 +5788,18 @@
           "nflTeam" : "NE",
           "age" : 28.8,
           "marketValue" : 2129,
-          "projectedValue" : 2129
+          "projectedValue" : 2851
+        }
+      }, {
+        "slot" : "FLEX",
+        "player" : {
+          "playerId" : "13337",
+          "name" : "Emmett Johnson",
+          "position" : "RB",
+          "nflTeam" : "KC",
+          "age" : 23.2,
+          "marketValue" : 2295,
+          "projectedValue" : 1978
         }
       }, {
         "slot" : "K",
@@ -5831,23 +5831,7 @@
         "nflTeam" : "HOU",
         "age" : 25.2,
         "marketValue" : 2713,
-        "projectedValue" : 2713
-      }, {
-        "playerId" : "10232",
-        "name" : "Michael Wilson",
-        "position" : "WR",
-        "nflTeam" : "ARI",
-        "age" : 26.8,
-        "marketValue" : 2100,
-        "projectedValue" : 2100
-      }, {
-        "playerId" : "5859",
-        "name" : "A.J. Brown",
-        "position" : "WR",
-        "nflTeam" : "NE",
-        "age" : 29.5,
-        "marketValue" : 1816,
-        "projectedValue" : 1816
+        "projectedValue" : 2563
       }, {
         "playerId" : "12474",
         "name" : "Woody Marks",
@@ -5855,7 +5839,23 @@
         "nflTeam" : "HOU",
         "age" : 26.0,
         "marketValue" : 1613,
-        "projectedValue" : 1613
+        "projectedValue" : 1468
+      }, {
+        "playerId" : "5859",
+        "name" : "A.J. Brown",
+        "position" : "WR",
+        "nflTeam" : "NE",
+        "age" : 29.5,
+        "marketValue" : 1816,
+        "projectedValue" : 1151
+      }, {
+        "playerId" : "10232",
+        "name" : "Michael Wilson",
+        "position" : "WR",
+        "nflTeam" : "ARI",
+        "age" : 26.8,
+        "marketValue" : 2100,
+        "projectedValue" : 1050
       }, {
         "playerId" : "12469",
         "name" : "Dylan Sampson",
@@ -5863,7 +5863,7 @@
         "nflTeam" : "CLE",
         "age" : 22.2,
         "marketValue" : 1525,
-        "projectedValue" : 1525
+        "projectedValue" : 1046
       }, {
         "playerId" : "13285",
         "name" : "Malachi Fields",
@@ -5871,7 +5871,7 @@
         "nflTeam" : "NYG",
         "age" : 23.3,
         "marketValue" : 1500,
-        "projectedValue" : 1500
+        "projectedValue" : 1001
       }, {
         "playerId" : "11603",
         "name" : "AJ Barner",
@@ -5879,7 +5879,7 @@
         "nflTeam" : "SEA",
         "age" : 24.6,
         "marketValue" : 1124,
-        "projectedValue" : 1124
+        "projectedValue" : 613
       }, {
         "playerId" : "11637",
         "name" : "Keon Coleman",
@@ -5887,7 +5887,7 @@
         "nflTeam" : "BUF",
         "age" : 23.6,
         "marketValue" : 947,
-        "projectedValue" : 947
+        "projectedValue" : 474
       }, {
         "playerId" : "12504",
         "name" : "Kaleb Johnson",
@@ -5895,7 +5895,7 @@
         "nflTeam" : "GB",
         "age" : 23.3,
         "marketValue" : 577,
-        "projectedValue" : 577
+        "projectedValue" : 289
       }, {
         "playerId" : "5849",
         "name" : "Kyler Murray",
@@ -5903,7 +5903,7 @@
         "nflTeam" : "MIN",
         "age" : 29.4,
         "marketValue" : 554,
-        "projectedValue" : 554
+        "projectedValue" : 277
       }, {
         "playerId" : "13347",
         "name" : "Demond Claiborne",
@@ -5911,7 +5911,7 @@
         "nflTeam" : "MIN",
         "age" : 23.2,
         "marketValue" : 299,
-        "projectedValue" : 299
+        "projectedValue" : 150
       } ],
       "picks" : [ ]
     }, {
@@ -6142,7 +6142,7 @@
     }, {
       "season" : 2028,
       "yearOffset" : 2,
-      "strength" : 30586,
+      "strength" : 30587,
       "rank" : 9,
       "tier" : "RETOOL",
       "starterValue" : 23895,
@@ -6400,13 +6400,13 @@
     "seasons" : [ {
       "season" : 2026,
       "yearOffset" : 0,
-      "strength" : 25127,
+      "strength" : 20205,
       "rank" : 10,
       "tier" : "REBUILD",
-      "starterValue" : 22570,
-      "benchValue" : 2557,
+      "starterValue" : 18803,
+      "benchValue" : 1402,
       "pickValue" : 0,
-      "averageStarterAge" : 26.2,
+      "averageStarterAge" : 26.8,
       "starters" : [ {
         "slot" : "QB",
         "player" : {
@@ -6416,7 +6416,7 @@
           "nflTeam" : "BAL",
           "age" : 29.9,
           "marketValue" : 2581,
-          "projectedValue" : 2581
+          "projectedValue" : 1421
         }
       }, {
         "slot" : "RB",
@@ -6427,18 +6427,18 @@
           "nflTeam" : "LAR",
           "age" : 26.1,
           "marketValue" : 3155,
-          "projectedValue" : 3155
+          "projectedValue" : 3921
         }
       }, {
         "slot" : "RB",
         "player" : {
-          "playerId" : "8408",
-          "name" : "Jordan Mason",
+          "playerId" : "10219",
+          "name" : "Chris Rodriguez Jr.",
           "position" : "RB",
-          "nflTeam" : "MIN",
-          "age" : 27.6,
-          "marketValue" : 1435,
-          "projectedValue" : 1435
+          "nflTeam" : "JAX",
+          "age" : 27.2,
+          "marketValue" : 1263,
+          "projectedValue" : 1376
         }
       }, {
         "slot" : "WR",
@@ -6449,7 +6449,7 @@
           "nflTeam" : "LAR",
           "age" : 25.5,
           "marketValue" : 5947,
-          "projectedValue" : 5947
+          "projectedValue" : 2974
         }
       }, {
         "slot" : "WR",
@@ -6460,7 +6460,7 @@
           "nflTeam" : "KC",
           "age" : 25.3,
           "marketValue" : 2316,
-          "projectedValue" : 2316
+          "projectedValue" : 2133
         }
       }, {
         "slot" : "TE",
@@ -6471,7 +6471,7 @@
           "nflTeam" : "NYG",
           "age" : 26.7,
           "marketValue" : 3151,
-          "projectedValue" : 3151
+          "projectedValue" : 3861
         }
       }, {
         "slot" : "FLEX",
@@ -6482,18 +6482,18 @@
           "nflTeam" : "GB",
           "age" : 26.1,
           "marketValue" : 2185,
-          "projectedValue" : 2185
+          "projectedValue" : 1796
         }
       }, {
         "slot" : "FLEX",
         "player" : {
-          "playerId" : "13301",
-          "name" : "Antonio Williams",
-          "position" : "WR",
-          "nflTeam" : "WAS",
-          "age" : 22.4,
-          "marketValue" : 1800,
-          "projectedValue" : 1800
+          "playerId" : "8408",
+          "name" : "Jordan Mason",
+          "position" : "RB",
+          "nflTeam" : "MIN",
+          "age" : 27.6,
+          "marketValue" : 1435,
+          "projectedValue" : 1321
         }
       }, {
         "slot" : "K",
@@ -6503,13 +6503,21 @@
         "player" : null
       } ],
       "bench" : [ {
+        "playerId" : "13301",
+        "name" : "Antonio Williams",
+        "position" : "WR",
+        "nflTeam" : "WAS",
+        "age" : 22.4,
+        "marketValue" : 1800,
+        "projectedValue" : 1071
+      }, {
         "playerId" : "13417",
         "name" : "De'Zhaun Stribling",
         "position" : "WR",
         "nflTeam" : "SF",
         "age" : 24.0,
         "marketValue" : 1626,
-        "projectedValue" : 1626
+        "projectedValue" : 825
       }, {
         "playerId" : "13421",
         "name" : "Eli Raridon",
@@ -6517,7 +6525,7 @@
         "nflTeam" : "NE",
         "age" : 22.8,
         "marketValue" : 1344,
-        "projectedValue" : 1344
+        "projectedValue" : 672
       }, {
         "playerId" : "12545",
         "name" : "Tyler Shough",
@@ -6525,7 +6533,7 @@
         "nflTeam" : "NO",
         "age" : 27.2,
         "marketValue" : 1334,
-        "projectedValue" : 1334
+        "projectedValue" : 667
       }, {
         "playerId" : "12487",
         "name" : "Terrance Ferguson",
@@ -6533,47 +6541,7 @@
         "nflTeam" : "LAR",
         "age" : 23.8,
         "marketValue" : 1271,
-        "projectedValue" : 1271
-      }, {
-        "playerId" : "10219",
-        "name" : "Chris Rodriguez Jr.",
-        "position" : "RB",
-        "nflTeam" : "JAX",
-        "age" : 27.2,
-        "marketValue" : 1263,
-        "projectedValue" : 1263
-      }, {
-        "playerId" : "13424",
-        "name" : "Seth McGowan",
-        "position" : "RB",
-        "nflTeam" : "IND",
-        "age" : 25.1,
-        "marketValue" : 1108,
-        "projectedValue" : 1108
-      }, {
-        "playerId" : "13670",
-        "name" : "Harrison Wallace III",
-        "position" : "WR",
-        "nflTeam" : "ARI",
-        "age" : 23.6,
-        "marketValue" : 1062,
-        "projectedValue" : 1062
-      }, {
-        "playerId" : "12483",
-        "name" : "Jack Bech",
-        "position" : "WR",
-        "nflTeam" : "LV",
-        "age" : 24.0,
-        "marketValue" : 897,
-        "projectedValue" : 897
-      }, {
-        "playerId" : "10218",
-        "name" : "Xavier Hutchinson",
-        "position" : "WR",
-        "nflTeam" : "HOU",
-        "age" : 26.5,
-        "marketValue" : 872,
-        "projectedValue" : 872
+        "projectedValue" : 636
       }, {
         "playerId" : "11783",
         "name" : "Ryan Flournoy",
@@ -6581,7 +6549,39 @@
         "nflTeam" : "DAL",
         "age" : 27.1,
         "marketValue" : 866,
-        "projectedValue" : 866
+        "projectedValue" : 560
+      }, {
+        "playerId" : "13424",
+        "name" : "Seth McGowan",
+        "position" : "RB",
+        "nflTeam" : "IND",
+        "age" : 25.1,
+        "marketValue" : 1108,
+        "projectedValue" : 554
+      }, {
+        "playerId" : "13670",
+        "name" : "Harrison Wallace III",
+        "position" : "WR",
+        "nflTeam" : "ARI",
+        "age" : 23.6,
+        "marketValue" : 1062,
+        "projectedValue" : 545
+      }, {
+        "playerId" : "10218",
+        "name" : "Xavier Hutchinson",
+        "position" : "WR",
+        "nflTeam" : "HOU",
+        "age" : 26.5,
+        "marketValue" : 872,
+        "projectedValue" : 462
+      }, {
+        "playerId" : "12483",
+        "name" : "Jack Bech",
+        "position" : "WR",
+        "nflTeam" : "LV",
+        "age" : 24.0,
+        "marketValue" : 897,
+        "projectedValue" : 449
       }, {
         "playerId" : "13302",
         "name" : "Adam Randall",
@@ -6589,7 +6589,7 @@
         "nflTeam" : "BAL",
         "age" : 22.4,
         "marketValue" : 551,
-        "projectedValue" : 551
+        "projectedValue" : 276
       }, {
         "playerId" : "12491",
         "name" : "Corey Kiner",
@@ -6597,7 +6597,7 @@
         "nflTeam" : "NE",
         "age" : 24.9,
         "marketValue" : 442,
-        "projectedValue" : 442
+        "projectedValue" : 221
       }, {
         "playerId" : "13380",
         "name" : "Brenen Thompson",
@@ -6605,7 +6605,7 @@
         "nflTeam" : "LAC",
         "age" : 23.4,
         "marketValue" : 147,
-        "projectedValue" : 147
+        "projectedValue" : 74
       } ],
       "picks" : [ ]
     }, {
@@ -6857,7 +6857,7 @@
     }, {
       "season" : 2028,
       "yearOffset" : 2,
-      "strength" : 33948,
+      "strength" : 33949,
       "rank" : 8,
       "tier" : "RETOOL",
       "starterValue" : 21226,
@@ -7143,13 +7143,13 @@
     "seasons" : [ {
       "season" : 2026,
       "yearOffset" : 0,
-      "strength" : 18669,
+      "strength" : 15530,
       "rank" : 11,
       "tier" : "REBUILD",
-      "starterValue" : 15574,
-      "benchValue" : 3095,
+      "starterValue" : 13541,
+      "benchValue" : 1989,
       "pickValue" : 0,
-      "averageStarterAge" : 27.1,
+      "averageStarterAge" : 27.0,
       "starters" : [ {
         "slot" : "QB",
         "player" : {
@@ -7159,18 +7159,7 @@
           "nflTeam" : "SF",
           "age" : 27.0,
           "marketValue" : 3706,
-          "projectedValue" : 3706
-        }
-      }, {
-        "slot" : "RB",
-        "player" : {
-          "playerId" : "13286",
-          "name" : "Jadarian Price",
-          "position" : "RB",
-          "nflTeam" : "SEA",
-          "age" : 23.2,
-          "marketValue" : 2252,
-          "projectedValue" : 2252
+          "projectedValue" : 3897
         }
       }, {
         "slot" : "RB",
@@ -7181,18 +7170,18 @@
           "nflTeam" : "MIN",
           "age" : 32.0,
           "marketValue" : 1387,
-          "projectedValue" : 1387
+          "projectedValue" : 1750
         }
       }, {
-        "slot" : "WR",
+        "slot" : "RB",
         "player" : {
-          "playerId" : "11628",
-          "name" : "Marvin Harrison Jr.",
-          "position" : "WR",
-          "nflTeam" : "HOU",
-          "age" : 24.3,
-          "marketValue" : 1907,
-          "projectedValue" : 1907
+          "playerId" : "13286",
+          "name" : "Jadarian Price",
+          "position" : "RB",
+          "nflTeam" : "SEA",
+          "age" : 23.2,
+          "marketValue" : 2252,
+          "projectedValue" : 1126
         }
       }, {
         "slot" : "WR",
@@ -7203,7 +7192,18 @@
           "nflTeam" : "LAR",
           "age" : 34.0,
           "marketValue" : 1771,
-          "projectedValue" : 1771
+          "projectedValue" : 2500
+        }
+      }, {
+        "slot" : "WR",
+        "player" : {
+          "playerId" : "11628",
+          "name" : "Marvin Harrison Jr.",
+          "position" : "WR",
+          "nflTeam" : "HOU",
+          "age" : 24.3,
+          "marketValue" : 1907,
+          "projectedValue" : 1309
         }
       }, {
         "slot" : "TE",
@@ -7214,29 +7214,29 @@
           "nflTeam" : "ATL",
           "age" : 26.2,
           "marketValue" : 1592,
-          "projectedValue" : 1592
+          "projectedValue" : 1216
         }
       }, {
         "slot" : "FLEX",
         "player" : {
-          "playerId" : "8142",
-          "name" : "Alec Pierce",
+          "playerId" : "11729",
+          "name" : "Sione Vaki",
+          "position" : "RB",
+          "nflTeam" : "DET",
+          "age" : 25.4,
+          "marketValue" : 1148,
+          "projectedValue" : 911
+        }
+      }, {
+        "slot" : "FLEX",
+        "player" : {
+          "playerId" : "11625",
+          "name" : "Adonai Mitchell",
           "position" : "WR",
-          "nflTeam" : "IND",
-          "age" : 26.6,
-          "marketValue" : 1633,
-          "projectedValue" : 1633
-        }
-      }, {
-        "slot" : "FLEX",
-        "player" : {
-          "playerId" : "13349",
-          "name" : "Eli Stowers",
-          "position" : "TE",
-          "nflTeam" : "PHI",
-          "age" : 23.7,
-          "marketValue" : 1326,
-          "projectedValue" : 1326
+          "nflTeam" : "NYJ",
+          "age" : 24.2,
+          "marketValue" : 1258,
+          "projectedValue" : 832
         }
       }, {
         "slot" : "K",
@@ -7252,31 +7252,15 @@
         "nflTeam" : "KC",
         "age" : 31.2,
         "marketValue" : 2883,
-        "projectedValue" : 2883
+        "projectedValue" : 2843
       }, {
-        "playerId" : "11625",
-        "name" : "Adonai Mitchell",
+        "playerId" : "8142",
+        "name" : "Alec Pierce",
         "position" : "WR",
-        "nflTeam" : "NYJ",
-        "age" : 24.2,
-        "marketValue" : 1258,
-        "projectedValue" : 1258
-      }, {
-        "playerId" : "11729",
-        "name" : "Sione Vaki",
-        "position" : "RB",
-        "nflTeam" : "DET",
-        "age" : 25.4,
-        "marketValue" : 1148,
-        "projectedValue" : 1148
-      }, {
-        "playerId" : "10222",
-        "name" : "Jayden Reed",
-        "position" : "WR",
-        "nflTeam" : "GB",
+        "nflTeam" : "IND",
         "age" : 26.6,
-        "marketValue" : 1067,
-        "projectedValue" : 1067
+        "marketValue" : 1633,
+        "projectedValue" : 817
       }, {
         "playerId" : "12718",
         "name" : "Konata Mumpfield",
@@ -7284,31 +7268,15 @@
         "nflTeam" : "LAR",
         "age" : 24.1,
         "marketValue" : 1051,
-        "projectedValue" : 1051
+        "projectedValue" : 766
       }, {
-        "playerId" : "12530",
-        "name" : "Travis Hunter",
-        "position" : "DB",
-        "nflTeam" : "JAX",
-        "age" : 23.6,
-        "marketValue" : 1023,
-        "projectedValue" : 1023
-      }, {
-        "playerId" : "11610",
-        "name" : "Malik Washington",
-        "position" : "WR",
-        "nflTeam" : "MIA",
-        "age" : 25.9,
-        "marketValue" : 997,
-        "projectedValue" : 997
-      }, {
-        "playerId" : "9225",
-        "name" : "Tank Bigsby",
-        "position" : "RB",
+        "playerId" : "13349",
+        "name" : "Eli Stowers",
+        "position" : "TE",
         "nflTeam" : "PHI",
-        "age" : 24.3,
-        "marketValue" : 987,
-        "projectedValue" : 987
+        "age" : 23.7,
+        "marketValue" : 1326,
+        "projectedValue" : 663
       }, {
         "playerId" : "13394",
         "name" : "Josh Cameron",
@@ -7316,7 +7284,7 @@
         "nflTeam" : "JAX",
         "age" : 23.7,
         "marketValue" : 984,
-        "projectedValue" : 984
+        "projectedValue" : 657
       }, {
         "playerId" : "11579",
         "name" : "Audric Estime",
@@ -7324,23 +7292,39 @@
         "nflTeam" : "NO",
         "age" : 23.3,
         "marketValue" : 922,
-        "projectedValue" : 922
+        "projectedValue" : 548
       }, {
-        "playerId" : "12498",
-        "name" : "Mason Taylor",
-        "position" : "TE",
-        "nflTeam" : "NYJ",
-        "age" : 22.6,
-        "marketValue" : 853,
-        "projectedValue" : 853
-      }, {
-        "playerId" : "12540",
-        "name" : "Chimere Dike",
+        "playerId" : "10222",
+        "name" : "Jayden Reed",
         "position" : "WR",
-        "nflTeam" : "TEN",
-        "age" : 25.0,
-        "marketValue" : 802,
-        "projectedValue" : 802
+        "nflTeam" : "GB",
+        "age" : 26.6,
+        "marketValue" : 1067,
+        "projectedValue" : 534
+      }, {
+        "playerId" : "12530",
+        "name" : "Travis Hunter",
+        "position" : "DB",
+        "nflTeam" : "JAX",
+        "age" : 23.6,
+        "marketValue" : 1023,
+        "projectedValue" : 512
+      }, {
+        "playerId" : "11610",
+        "name" : "Malik Washington",
+        "position" : "WR",
+        "nflTeam" : "MIA",
+        "age" : 25.9,
+        "marketValue" : 997,
+        "projectedValue" : 499
+      }, {
+        "playerId" : "9225",
+        "name" : "Tank Bigsby",
+        "position" : "RB",
+        "nflTeam" : "PHI",
+        "age" : 24.3,
+        "marketValue" : 987,
+        "projectedValue" : 494
       }, {
         "playerId" : "11643",
         "name" : "Jaylen Wright",
@@ -7348,7 +7332,23 @@
         "nflTeam" : "MIA",
         "age" : 23.7,
         "marketValue" : 796,
-        "projectedValue" : 796
+        "projectedValue" : 432
+      }, {
+        "playerId" : "12498",
+        "name" : "Mason Taylor",
+        "position" : "TE",
+        "nflTeam" : "NYJ",
+        "age" : 22.6,
+        "marketValue" : 853,
+        "projectedValue" : 427
+      }, {
+        "playerId" : "12540",
+        "name" : "Chimere Dike",
+        "position" : "WR",
+        "nflTeam" : "TEN",
+        "age" : 25.0,
+        "marketValue" : 802,
+        "projectedValue" : 401
       }, {
         "playerId" : "13405",
         "name" : "Kaytron Allen",
@@ -7356,7 +7356,7 @@
         "nflTeam" : "MIA",
         "age" : 23.9,
         "marketValue" : 433,
-        "projectedValue" : 433
+        "projectedValue" : 217
       }, {
         "playerId" : "13264",
         "name" : "Dohnte Meyers",
@@ -7364,13 +7364,13 @@
         "nflTeam" : "CIN",
         "age" : 26.4,
         "marketValue" : 270,
-        "projectedValue" : 270
+        "projectedValue" : 135
       } ],
       "picks" : [ ]
     }, {
       "season" : 2027,
       "yearOffset" : 1,
-      "strength" : 22264,
+      "strength" : 22265,
       "rank" : 12,
       "tier" : "REBUILD",
       "starterValue" : 14962,
@@ -7899,11 +7899,11 @@
     "seasons" : [ {
       "season" : 2026,
       "yearOffset" : 0,
-      "strength" : 15840,
+      "strength" : 11432,
       "rank" : 12,
       "tier" : "REBUILD",
-      "starterValue" : 14165,
-      "benchValue" : 1675,
+      "starterValue" : 10511,
+      "benchValue" : 921,
       "pickValue" : 0,
       "averageStarterAge" : 25.3,
       "starters" : [ {
@@ -7915,7 +7915,7 @@
           "nflTeam" : "PHI",
           "age" : 28.4,
           "marketValue" : 1614,
-          "projectedValue" : 1614
+          "projectedValue" : 807
         }
       }, {
         "slot" : "RB",
@@ -7926,7 +7926,7 @@
           "nflTeam" : "NYJ",
           "age" : 22.9,
           "marketValue" : 2023,
-          "projectedValue" : 2023
+          "projectedValue" : 1528
         }
       }, {
         "slot" : "RB",
@@ -7937,7 +7937,7 @@
           "nflTeam" : "ATL",
           "age" : 27.7,
           "marketValue" : 626,
-          "projectedValue" : 626
+          "projectedValue" : 313
         }
       }, {
         "slot" : "WR",
@@ -7948,18 +7948,18 @@
           "nflTeam" : "PHI",
           "age" : 22.5,
           "marketValue" : 2267,
-          "projectedValue" : 2267
+          "projectedValue" : 1597
         }
       }, {
         "slot" : "WR",
         "player" : {
-          "playerId" : "11631",
-          "name" : "Brian Thomas Jr.",
+          "playerId" : "5872",
+          "name" : "Deebo Samuel Sr.",
           "position" : "WR",
-          "nflTeam" : "JAX",
-          "age" : 24.2,
-          "marketValue" : 1641,
-          "projectedValue" : 1641
+          "nflTeam" : "SF",
+          "age" : 30.9,
+          "marketValue" : 1279,
+          "projectedValue" : 1375
         }
       }, {
         "slot" : "TE",
@@ -7970,7 +7970,7 @@
           "nflTeam" : "CLE",
           "age" : 22.4,
           "marketValue" : 3180,
-          "projectedValue" : 3180
+          "projectedValue" : 2884
         }
       }, {
         "slot" : "FLEX",
@@ -7981,18 +7981,18 @@
           "nflTeam" : "MIA",
           "age" : 23.3,
           "marketValue" : 1535,
-          "projectedValue" : 1535
+          "projectedValue" : 1136
         }
       }, {
         "slot" : "FLEX",
         "player" : {
-          "playerId" : "5872",
-          "name" : "Deebo Samuel Sr.",
+          "playerId" : "11631",
+          "name" : "Brian Thomas Jr.",
           "position" : "WR",
-          "nflTeam" : "SF",
-          "age" : 30.9,
-          "marketValue" : 1279,
-          "projectedValue" : 1279
+          "nflTeam" : "JAX",
+          "age" : 24.2,
+          "marketValue" : 1641,
+          "projectedValue" : 872
         }
       }, {
         "slot" : "K",
@@ -8018,29 +8018,13 @@
         }
       } ],
       "bench" : [ {
-        "playerId" : "13293",
-        "name" : "Ja'Kobi Lane",
-        "position" : "WR",
-        "nflTeam" : "BAL",
-        "age" : 22.6,
-        "marketValue" : 1244,
-        "projectedValue" : 1244
-      }, {
         "playerId" : "9482",
         "name" : "Michael Mayer",
         "position" : "TE",
         "nflTeam" : "LV",
         "age" : 25.4,
         "marketValue" : 1215,
-        "projectedValue" : 1215
-      }, {
-        "playerId" : "8126",
-        "name" : "Wan'Dale Robinson",
-        "position" : "WR",
-        "nflTeam" : "TEN",
-        "age" : 25.9,
-        "marketValue" : 1199,
-        "projectedValue" : 1199
+        "projectedValue" : 756
       }, {
         "playerId" : "11565",
         "name" : "J.J. McCarthy",
@@ -8048,7 +8032,23 @@
         "nflTeam" : "NYG",
         "age" : 23.9,
         "marketValue" : 1074,
-        "projectedValue" : 1074
+        "projectedValue" : 683
+      }, {
+        "playerId" : "13293",
+        "name" : "Ja'Kobi Lane",
+        "position" : "WR",
+        "nflTeam" : "BAL",
+        "age" : 22.6,
+        "marketValue" : 1244,
+        "projectedValue" : 622
+      }, {
+        "playerId" : "8126",
+        "name" : "Wan'Dale Robinson",
+        "position" : "WR",
+        "nflTeam" : "TEN",
+        "age" : 25.9,
+        "marketValue" : 1199,
+        "projectedValue" : 600
       }, {
         "playerId" : "12509",
         "name" : "Tre' Harris",
@@ -8056,7 +8056,7 @@
         "nflTeam" : "LAC",
         "age" : 24.8,
         "marketValue" : 1060,
-        "projectedValue" : 1060
+        "projectedValue" : 530
       }, {
         "playerId" : "5022",
         "name" : "Dallas Goedert",
@@ -8064,7 +8064,7 @@
         "nflTeam" : "PHI",
         "age" : 31.9,
         "marketValue" : 731,
-        "projectedValue" : 731
+        "projectedValue" : 454
       }, {
         "playerId" : "5045",
         "name" : "Courtland Sutton",
@@ -8072,7 +8072,7 @@
         "nflTeam" : "DEN",
         "age" : 31.2,
         "marketValue" : 564,
-        "projectedValue" : 564
+        "projectedValue" : 316
       }, {
         "playerId" : "11630",
         "name" : "Roman Wilson",
@@ -8080,7 +8080,7 @@
         "nflTeam" : "PIT",
         "age" : 25.5,
         "marketValue" : 554,
-        "projectedValue" : 554
+        "projectedValue" : 277
       }, {
         "playerId" : "3321",
         "name" : "Tyreek Hill",
@@ -8088,7 +8088,7 @@
         "nflTeam" : null,
         "age" : 32.8,
         "marketValue" : 278,
-        "projectedValue" : 278
+        "projectedValue" : 139
       }, {
         "playerId" : "8122",
         "name" : "Zonovan Knight",
@@ -8096,7 +8096,7 @@
         "nflTeam" : "ARI",
         "age" : 25.7,
         "marketValue" : 184,
-        "projectedValue" : 184
+        "projectedValue" : 92
       }, {
         "playerId" : "8188",
         "name" : "Tyquan Thornton",
@@ -8104,7 +8104,7 @@
         "nflTeam" : "KC",
         "age" : 26.4,
         "marketValue" : 164,
-        "projectedValue" : 164
+        "projectedValue" : 82
       }, {
         "playerId" : "12541",
         "name" : "Dont'e Thornton Jr.",
@@ -8112,13 +8112,13 @@
         "nflTeam" : "LV",
         "age" : 24.0,
         "marketValue" : 108,
-        "projectedValue" : 108
+        "projectedValue" : 54
       } ],
       "picks" : [ ]
     }, {
       "season" : 2027,
       "yearOffset" : 1,
-      "strength" : 22817,
+      "strength" : 22816,
       "rank" : 11,
       "tier" : "REBUILD",
       "starterValue" : 14533,

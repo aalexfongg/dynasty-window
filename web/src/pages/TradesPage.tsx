@@ -140,8 +140,9 @@ function TradesView({ trades }: { trades: TradesResponse }) {
             </div>
             <DepthStrip depth={you.depth} label="Your depth by position" />
             <p className="muted small">
-              Thin groups are where you buy; deep groups are where you can sell. Every trade below raises both teams&apos;
-              window-weighted strength.
+              Each position shows how your room ranks in the league. Thin groups are where you buy, deep groups are where
+              you can sell, and strong groups are top rooms with little to spare. Every trade below raises both
+              teams&apos; window-weighted strength.
             </p>
           </section>
         )}

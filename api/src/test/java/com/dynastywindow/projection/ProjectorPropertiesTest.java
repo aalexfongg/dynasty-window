@@ -52,7 +52,7 @@ public class ProjectorPropertiesTest {
     @Test
     void rejectsOutOfRangeSettings() {
         var labels = new ProjectorProperties.Labels(0.33, 0.5, 0.75, 0.25);
-        assertThatThrownBy(() -> new ProjectorProperties(1.5, 0.5, Map.of(), labels))
+        assertThatThrownBy(() -> new ProjectorProperties(1.5, 0.5, 0.0, Map.of(), labels))
                 .hasMessageContaining("bench-weight");
         assertThatThrownBy(() -> new ProjectorProperties.Labels(0.6, 0.5, 0.75, 0.25))
                 .hasMessageContaining("contender-top <= fringe-top");

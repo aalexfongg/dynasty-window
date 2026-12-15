@@ -1624,8 +1624,21 @@ button {
   color: var(--up);
 }
 
+.depth-strong {
+  border-color: rgb(58 149 240 / 0.5);
+}
+.depth-strong .depth-status {
+  color: #7db8f5;
+}
+
 .depth-solid .depth-status {
   color: var(--text-secondary);
+}
+
+.depth-rank {
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .fit-list {

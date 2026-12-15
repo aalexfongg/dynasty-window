@@ -55,10 +55,19 @@ public record TradeProperties(
         return windowWeights.get(tier);
     }
 
-    public record Depth(double startableFraction, double needShortfall, int deepBackups, int minBackupsKept) {
+    /**
+     * @param strongTop a room ranked in the top {@code strongTop} of the league is strong (and never thin)
+     * @param thinBottom only a room ranked outside the top {@code thinBottom} of the league can be thin
+     * @param backupWeight how much the two best startable backups add to a room's value for ranking
+     */
+    public record Depth(double startableFraction, double needShortfall, int deepBackups, int minBackupsKept,
+            double strongTop, double thinBottom, double backupWeight) {
         public Depth {
             fraction("depth.startable-fraction", startableFraction);
             fraction("depth.need-shortfall", needShortfall);
+            fraction("depth.strong-top", strongTop);
+            fraction("depth.thin-bottom", thinBottom);
+            fraction("depth.backup-weight", backupWeight);
             if (deepBackups < 1 || minBackupsKept < 0) {
                 throw new IllegalArgumentException("trades.depth.deep-backups must be >= 1 and min-backups-kept >= 0");
             }
