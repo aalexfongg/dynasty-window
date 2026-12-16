@@ -19,6 +19,8 @@ dev = [
 
 [tool.ruff]
 line-length = 100
+# build/ holds the Lambda package's vendored dependencies.
+extend-exclude = ["build"]
 target-version = "py312"
 
 [tool.ruff.lint]

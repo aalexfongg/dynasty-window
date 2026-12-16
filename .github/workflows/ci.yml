@@ -129,6 +129,9 @@ jobs:
       - name: Build Lambda zip
         working-directory: lambda
         run: ./gradlew lambdaZip --no-daemon
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Build assistant Lambda zip
+        run: analytics/scripts/build-lambda-zip.sh
       - name: Build frontend
         working-directory: web
         run: npm ci && npm run build

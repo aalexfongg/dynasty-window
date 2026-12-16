@@ -8,6 +8,8 @@
   "context": {
     "region": "us-west-2",
     "databaseUrlParameter": "/dynasty-window/database-url",
+    "anthropicApiKeyParameter": "/dynasty-window/anthropic-api-key",
+    "assistantDailyBudgetUsd": "2",
     "alertEmail": "",
     "monthlyBudgetUsd": "5",
     "githubRepo": "aalexfongg/dynasty-window",

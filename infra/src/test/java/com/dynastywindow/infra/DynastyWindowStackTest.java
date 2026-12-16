@@ -81,22 +81,77 @@ class DynastyWindowStackTest {
     }
 
     @Nested
+    class Assistant {
+
+        @Test
+        void isAPythonFunctionRunByLambdaWebAdapterInStreamingMode() {
+            template.hasResourceProperties("AWS::Lambda::Function", Match.objectLike(Map.of(
+                    "Handler", AssistantFunction.HANDLER,
+                    "Runtime", "python3.12",
+                    "Architectures", List.of("arm64"),
+                    "Layers", List.of(Match.objectLike(Map.of("Fn::Join", Match.anyValue()))),
+                    "Environment", Map.of("Variables", Match.objectLike(Map.of(
+                            "AWS_LAMBDA_EXEC_WRAPPER", "/opt/bootstrap",
+                            "AWS_LWA_INVOKE_MODE", "response_stream",
+                            "AWS_LWA_READINESS_CHECK_PATH", "/health",
+                            "ANTHROPIC_API_KEY_PARAMETER", "/dynasty-window/anthropic-api-key",
+                            "LEAGUE_API_URL_PARAMETER", AssistantFunction.SITE_URL_PARAMETER))))));
+            assertThat(template.toJSON().toString()).contains(":753240598075:layer:LambdaAdapterLayerArm64:");
+        }
+
+        @Test
+        void streamsThroughAnIamProtectedFunctionUrl() {
+            template.hasResourceProperties("AWS::Lambda::Url", Match.objectLike(Map.of(
+                    "AuthType", "AWS_IAM",
+                    "InvokeMode", "RESPONSE_STREAM")));
+        }
+
+        @Test
+        void neverPutsTheApiKeyInTheTemplate() {
+            Map<String, Map<String, Object>> functions = template.findResources("AWS::Lambda::Function");
+            // Only the parameter's name (ANTHROPIC_API_KEY_PARAMETER) is set, never the key variable itself.
+            assertThat(functions.toString()).doesNotContain("ANTHROPIC_API_KEY=");
+        }
+
+        @Test
+        void publishesTheSiteUrlForTheAssistantsToolCalls() {
+            template.hasResourceProperties("AWS::SSM::Parameter", Match.objectLike(Map.of(
+                    "Name", AssistantFunction.SITE_URL_PARAMETER,
+                    "Type", "String",
+                    "Value", Match.objectLike(Map.of("Fn::Join", Match.anyValue())))));
+        }
+
+        @Test
+        void isRoutedUncachedUncompressedAndAcceptsPosts() {
+            Map<String, Object> route = behaviors(distributionConfig()).stream()
+                    .filter(b -> "/assistant/*".equals(b.get("PathPattern")))
+                    .findFirst().orElseThrow();
+            assertThat(route.get("Compress")).isEqualTo(false);
+            assertThat(String.valueOf(route.get("AllowedMethods"))).contains("POST");
+            // AWS's managed CachingDisabled policy.
+            assertThat(route.get("CachePolicyId")).isEqualTo("4135ea2d-6df8-44a3-9df3-4b5a84be39ad");
+        }
+    }
+
+    @Nested
     class Secrets {
 
         @Test
-        void bothFunctionsMayReadOnlyTheConnectionStringParameter() {
+        void eachFunctionReadsItsParametersFromParameterStore() {
             Map<String, Map<String, Object>> policies = template.findResources("AWS::IAM::Policy",
                     Match.objectLike(Map.of("Properties", Match.objectLike(Map.of("PolicyDocument", Match.objectLike(Map.of(
                             "Statement", Match.arrayWith(List.of(Match.objectLike(Map.of(
                                     "Action", Match.arrayWith(List.of("ssm:GetParameter")))))))))))));
-            assertThat(policies).hasSize(2);
-            assertThat(template.toJSON().toString()).contains(":parameter/dynasty-window/database-url");
+            assertThat(policies).hasSize(3);
+            assertThat(template.toJSON().toString()).contains(":parameter/dynasty-window/database-url")
+                    .contains(":parameter/dynasty-window/anthropic-api-key");
         }
 
         @Test
         void templateContainsNoPlaintextCredentials() {
             assertNoLiteralPasswords(template.toJSON(), "template");
-            assertThat(template.toJSON().toString()).doesNotContain("postgresql://").doesNotContain("DB_PASSWORD");
+            assertThat(template.toJSON().toString()).doesNotContain("postgresql://").doesNotContain("DB_PASSWORD")
+                    .doesNotContain("sk-ant-");
         }
     }
 
@@ -141,14 +196,12 @@ class DynastyWindowStackTest {
 
         @Test
         void forwardsApiPathsUncachedButCompressed() {
-            @SuppressWarnings("unchecked")
-            Map<String, Object> config = (Map<String, Object>) properties(
-                    template.findResources("AWS::CloudFront::Distribution").values().iterator().next()).get("DistributionConfig");
-            @SuppressWarnings("unchecked")
-            List<Map<String, Object>> behaviors = (List<Map<String, Object>>) config.get("CacheBehaviors");
+            Map<String, Object> config = distributionConfig();
+            List<Map<String, Object>> behaviors = behaviors(config);
             assertThat(behaviors).extracting(b -> b.get("PathPattern"))
-                    .containsExactlyInAnyOrder("/api/*", "/swagger-ui*", "/v3/api-docs*");
-            assertThat(behaviors).allSatisfy(b -> assertThat(b.get("Compress")).isEqualTo(true));
+                    .containsExactlyInAnyOrder("/api/*", "/assistant/*", "/swagger-ui*", "/v3/api-docs*");
+            assertThat(behaviors).filteredOn(b -> !"/assistant/*".equals(b.get("PathPattern")))
+                    .allSatisfy(b -> assertThat(b.get("Compress")).isEqualTo(true));
             assertThat(config.get("DefaultRootObject")).isEqualTo("index.html");
 
             template.hasResourceProperties("AWS::CloudFront::CachePolicy", Match.objectLike(Map.of(
@@ -176,7 +229,7 @@ class DynastyWindowStackTest {
     @Test
     void reportsMissingBuildOutputsSoBootstrapCanSkipTheAppStack(@TempDir Path empty) {
         DeploySettings fresh = DeploySettings.fromContext(StackFixture.newApp().getNode(), empty);
-        assertThat(fresh.missingBuildOutputs()).hasSize(2);
+        assertThat(fresh.missingBuildOutputs()).hasSize(3);
         assertThat(StackFixture.settings(empty, "", "").missingBuildOutputs()).isEmpty();
     }
 
@@ -221,6 +274,17 @@ class DynastyWindowStackTest {
                 assertNoLiteralPasswords(list.get(i), path + "[" + i + "]");
             }
         }
+    }
+
+    @SuppressWarnings("unchecked")
+    private static Map<String, Object> distributionConfig() {
+        return (Map<String, Object>) properties(
+                template.findResources("AWS::CloudFront::Distribution").values().iterator().next()).get("DistributionConfig");
+    }
+
+    @SuppressWarnings("unchecked")
+    private static List<Map<String, Object>> behaviors(Map<String, Object> config) {
+        return (List<Map<String, Object>>) config.get("CacheBehaviors");
     }
 
     @SuppressWarnings("unchecked")

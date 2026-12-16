@@ -135,8 +135,13 @@ flowchart LR
     refresh --> neon
     api --> ext[Sleeper + FantasyCalc]
     refresh --> ext
-    ssm[SSM Parameter Store<br/>connection string] -.-> api
+    cf -->|/assistant/*, signed, streamed| aurl[Lambda Function URL<br/>response streaming]
+    aurl --> assistant[Assistant Lambda<br/>FastAPI + Lambda Web Adapter]
+    assistant --> claude[Claude API]
+    assistant -->|tools: /api via CloudFront| cf
+    ssm[SSM Parameter Store<br/>connection string, API key] -.-> api
     ssm -.-> refresh
+    ssm -.-> assistant
 ```
 
 ### What you need
@@ -163,7 +168,20 @@ npx cdk bootstrap aws://<ACCOUNT_ID>/us-west-2
 # Creates the GitHub OIDC provider and a deploy role that only this repo's production environment can assume.
 # (If your account already has a GitHub OIDC provider, add -c existingGithubOidcProviderArn=<its ARN>.)
 npx cdk deploy DynastyWindow-GitHubDeployRole
+
+# Optional: turn on the trade assistant. Use a key from https://platform.claude.com (Settings > API keys).
+# Without this parameter the site works and the assistant button is hidden.
+aws ssm put-parameter --region us-west-2 --name /dynasty-window/anthropic-api-key --type SecureString \
+  --value 'sk-ant-...'
 ```
+
+The Anthropic key goes only in Parameter Store, never in GitHub or `cdk.json`: the assistant Lambda gets the
+parameter's name and reads the value with its IAM role at cold start. Adding or changing the key later needs no
+redeploy; it's picked up by the next cold start (or right away after
+`aws lambda update-function-configuration --function-name <AssistantFunctionName output> --description "new key"`,
+which recycles the instances). Set a monthly spend limit in the Claude Console too: the app's own cap
+(`assistantDailyBudgetUsd`, $2 a day by default) is kept in memory per Lambda instance, so it resets when an instance
+is recycled.
 
 Then in GitHub, under **Settings > Environments**, create an environment named `production` (optionally with
 yourself as a required reviewer) and add these environment variables:
@@ -183,20 +201,21 @@ Store.
 
 ### Deploy
 
-Run **Actions > Deploy to AWS > Run workflow**. It builds the Lambda zip and the frontend and runs `cdk deploy`. The
+Run **Actions > Deploy to AWS > Run workflow**. It builds both Lambda zips and the frontend and runs `cdk deploy`. The
 first deploy takes about 10 minutes, mostly CloudFront. Publishing the API version takes a minute or two, because
 SnapStart starts Spring Boot (and runs the Flyway migrations against Neon) to take its snapshot. The site URL is the
-`SiteUrl` output and is in the run's summary.
+`SiteUrl` output and is in the run's summary, along with whether the assistant is on.
 
 From a laptop instead, from the repository root (needs Java 21 and Node.js 22):
 
 ```bash
 (cd lambda && ./gradlew lambdaZip)            # lambda/build/distributions/dynasty-window-lambda.zip
+analytics/scripts/build-lambda-zip.sh         # analytics/build/dynasty-window-analytics.zip (needs uv)
 (cd web && npm ci && npm run build)           # web/dist
 cd infra && npx cdk deploy DynastyWindow -c alertEmail=you@example.com
 ```
 
-Without those two builds, the CDK app prints which one is missing and leaves the `DynastyWindow` stack out, so
+Without those builds, the CDK app prints which one is missing and leaves the `DynastyWindow` stack out, so
 `cdk deploy DynastyWindow` reports that no stack matches.
 
 To fill the caches right away instead of waiting for 10:00 UTC:
@@ -211,8 +230,12 @@ For one league's worth of users (a few thousand requests a month):
 | API and refresh Lambdas | $0 (always-free: 1M requests and 400,000 GB-seconds a month) |
 | CloudFront and S3 | ~$0 to $0.10 (always-free: 1 TB out and 10M requests; the site is about 1 MB) |
 | Neon Postgres (free plan: 100 compute-hours, 1 GB storage, scales to zero after 5 minutes) | $0 |
+| Assistant Lambda (a few hundred questions a month, mostly waiting on Claude) | $0 (same always-free allowance) |
 | SSM Parameter Store (standard), EventBridge schedule, CloudWatch logs and alarm, AWS Budget | $0 |
-| **Total** | **$0 to $1** |
+| **Total (AWS)** | **$0 to $1** |
+
+Claude API usage for the assistant is billed by Anthropic, not AWS, and isn't in the AWS budget: a question costs
+a few cents (the chat shows each answer's cost).
 
 A $5 monthly budget (`monthlyBudgetUsd` in `cdk.json`) emails `ALERT_EMAIL` when actual spend passes $4 or the
 forecast passes $5. An optional custom domain adds about $12 a year for the name plus $0.50 a month for a Route 53
@@ -227,6 +250,7 @@ analytics/   FastAPI service (uv, pytest, ruff)
 web/         React + TypeScript (Vite, TanStack Query, Recharts, Vitest, Playwright, oxlint)
 infra/       AWS CDK app in Java (Lambda + SnapStart, CloudFront, S3, EventBridge, budget) with assertion tests
 lambda/      Lambda handlers for the API and the daily refresh (Java 21, Gradle composite build on api/)
+             (the assistant's Lambda package is built from analytics/ by analytics/scripts/build-lambda-zip.sh)
 .github/     CI workflow
 ```
 
@@ -273,6 +297,7 @@ _To be filled in as each phase lands._
 - **Consolidation premium:** summed values treat 4,000 + 4,000 as equal to 8,000, but managers don't, because roster spots are limited and only one player fills a lineup slot. The side sending the best asset in the deal is credited `premium = maxPremium x min(1, gap / fullPremiumGap) x best`, where `gap` is how far the best asset stands above the best piece coming back. With the defaults (15%, full at a 40% gap) an 8,000 star for two 4,000s earns +1,200, 8,000 for 6,000 + 2,000 earns +750, and an even swap earns nothing. Fairness is the smaller adjusted side over the larger. The worked examples are unit tests (`ConsolidationPremiumTest`).
 - **Trade scoring:** `score = 0.5 x your gain % + 0.3 x min(acceptance, 2) + 0.2 x fairness points + 0.15 x complementarity`, where `acceptance = partner gain % + window fit + trade-history nudge` stands in for how likely they are to say yes, and fairness points run from 0 at the 0.80 floor to 5 at an even trade. Acceptance is capped because once a partner gains comfortably, more of their gain doesn't make the deal better for you; without the cap the top ideas were lopsided gifts. Every suggestion carries reasons, for example "They're rebuilding and thin at RB (RB2 below the league median); Dylan Sampson is spare on your roster."
 - **Manager trade profiles:** Sleeper starts a new league ID each season and links it with `previous_league_id`, so the trade service walks that chain (up to 10 seasons), reads every week's transactions, and attributes each trade to the Sleeper *user* who owned the roster that season. A manager's history follows them, and an orphan takeover starts clean. Profiles record only counts and ages at the time of the trade (trade frequency, picks bought vs. sold, positions bought and sold, average age in vs. out), never values: FantasyCalc only knows today's prices, and judging a 2023 trade by 2026 values measures hindsight, not the manager. The profile is a light nudge, capped at ±0.75 acceptance points and requiring at least two trades behind any tendency, and it shows up in reasons such as "They've traded for 4 picks before." Finished seasons never change, so their transactions are cached for 7 days; if any part of the history can't be loaded, the walk stops, suggestions still return, and the UI says the history is partial. A trained acceptance model replaces this nudge in phase 7.
+- **The assistant on Lambda, streaming:** the FastAPI service runs unchanged under [Lambda Web Adapter](https://github.com/awslabs/aws-lambda-web-adapter), a layer that starts uvicorn and relays each request to it, so the same app serves `docker compose` and Lambda. Its Function URL uses `RESPONSE_STREAM`, so answers reach the browser as they're written instead of after the whole agent loop. CloudFront signs requests with origin access control, which for POSTs requires the browser to send the body's SHA-256 (`x-amz-content-sha256`); the web client adds it. The assistant's tools call the Java API through the site's own CloudFront URL, which the stack publishes as an SSM parameter (`/dynasty-window/site-url`) because passing it as an environment variable would make a dependency cycle (CloudFront needs the assistant's URL first). Rate limits use the viewer's IP from `X-Forwarded-For`.
 - **Caching and resilience:** each upstream gets its own `ResilientHttpClient` with connect and read timeouts, and retries with exponential backoff (300 ms, then 600 ms) for timeouts, connection errors, 429 and 5xx only. A 404 or bad request fails fast. Data is cached in Postgres at two levels:
   - *Daily datasets* (the ~5 MB Sleeper player catalog, and FantasyCalc values per format) are fetched at most once a day, stored in typed tables, and kept in memory. Page loads never call FantasyCalc directly.
   - *League data* (rosters, owners, traded picks, transactions) is cached as raw JSON with short TTLs (15 minutes for rosters and picks, 1 hour for the rest), since it changes during the season.

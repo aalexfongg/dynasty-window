@@ -13,6 +13,9 @@ import software.constructs.Node;
  * @param region where everything deploys (us-west-2, Oregon, by default: closest to the users and the Neon database).
  *     A future custom domain's ACM certificate is the exception: CloudFront requires it in us-east-1.
  * @param databaseUrlParameter name of the SecureString parameter holding the Postgres connection string
+ * @param anthropicApiKeyParameter name of the SecureString parameter holding the Anthropic API key for the trade
+ *     assistant. Optional at runtime: until it exists, the assistant stays off and the rest of the app works.
+ * @param assistantDailyBudgetUsd the assistant's daily Claude API spending cap (per running instance)
  * @param alertEmail where budget and refresh-failure alerts are emailed; blank for none
  * @param monthlyBudgetUsd the AWS Budget's monthly limit in US dollars
  * @param githubRepo {@code owner/name} of the repository whose deploy workflow may assume the deploy role
@@ -20,29 +23,36 @@ import software.constructs.Node;
  *     created after July 15, 2026 put them in the OIDC subject claim ({@code repo:owner@123/name@456:...}).
  * @param existingGithubOidcProviderArn reuse an account's existing GitHub OIDC provider (an account can only have one)
  * @param lambdaZip the zip built by {@code lambda/} with both handlers
+ * @param analyticsZip the analytics service (trade assistant) packaged by {@code analytics/scripts/build-lambda-zip.sh}
  * @param webDist the frontend's production build
  */
 public record DeploySettings(
         String region,
         String databaseUrlParameter,
+        String anthropicApiKeyParameter,
+        String assistantDailyBudgetUsd,
         String alertEmail,
         int monthlyBudgetUsd,
         String githubRepo,
         String githubRepoIds,
         String existingGithubOidcProviderArn,
         Path lambdaZip,
+        Path analyticsZip,
         Path webDist) {
 
     public static DeploySettings fromContext(Node node, Path repoRoot) {
         return new DeploySettings(
                 string(node, "region", "us-west-2"),
                 string(node, "databaseUrlParameter", "/dynasty-window/database-url"),
+                string(node, "anthropicApiKeyParameter", "/dynasty-window/anthropic-api-key"),
+                string(node, "assistantDailyBudgetUsd", "2"),
                 string(node, "alertEmail", ""),
                 Integer.parseInt(string(node, "monthlyBudgetUsd", "5")),
                 string(node, "githubRepo", "aalexfongg/dynasty-window"),
                 string(node, "githubRepoIds", "141688105/1495929255"),
                 string(node, "existingGithubOidcProviderArn", ""),
                 repoRoot.resolve("lambda/build/distributions/dynasty-window-lambda.zip"),
+                repoRoot.resolve("analytics/build/dynasty-window-analytics.zip"),
                 repoRoot.resolve("web/dist"));
     }
 
@@ -51,9 +61,9 @@ public record DeploySettings(
         return value == null ? fallback : value.toString().trim();
     }
 
-    /** The Lambda zip and the web build, if either hasn't been built yet. */
+    /** The Lambda zips and the web build, if any hasn't been built yet. */
     public List<Path> missingBuildOutputs() {
-        return Stream.of(lambdaZip, webDist.resolve("index.html")).filter(p -> !Files.exists(p)).toList();
+        return Stream.of(lambdaZip, analyticsZip, webDist.resolve("index.html")).filter(p -> !Files.exists(p)).toList();
     }
 
     /**
