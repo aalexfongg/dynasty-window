@@ -71,10 +71,20 @@ final class LeagueModel {
     private final List<RosterSlot> slots;
     private final double benchWeight;
     private final double pickWeight;
+    private final int waiverValue;
     private final Map<Integer, TeamModel> teams = new LinkedHashMap<>();
     private final LineupOptimizer optimizer = new LineupOptimizer();
 
+    /** A league with no free agents worth anything, so uneven trades earn no waiver credit. */
     LeagueModel(Projection projection, List<RosterSlot> slots, TradeProperties props) {
+        this(projection, slots, props, 0);
+    }
+
+    /**
+     * @param waiverValue what an open roster spot is worth in this league ({@link WaiverAdjustment#waiverValue})
+     */
+    LeagueModel(Projection projection, List<RosterSlot> slots, TradeProperties props, int waiverValue) {
+        this.waiverValue = Math.max(0, waiverValue);
         this.seasons = projection.seasons();
         this.slots = List.copyOf(slots);
         this.benchWeight = projection.benchWeight();
@@ -89,6 +99,20 @@ final class LeagueModel {
 
     List<Integer> seasons() {
         return seasons;
+    }
+
+    /** What an open roster spot is worth: the value of a typical top free agent in this league. */
+    int waiverValue() {
+        return waiverValue;
+    }
+
+    /** Every rostered player's ID, across all teams. */
+    static java.util.Set<String> rosteredIds(Projection projection) {
+        java.util.Set<String> ids = new java.util.HashSet<>();
+        for (TeamProjection team : projection.teams()) {
+            players(team).forEach(a -> ids.add(a.id()));
+        }
+        return ids;
     }
 
     List<RosterSlot> slots() {

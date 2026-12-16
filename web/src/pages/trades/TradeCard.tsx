@@ -77,6 +77,10 @@ export function TradeCard({ trade, seasons }: { trade: TradeSuggestion; seasons:
             `; ${trade.fairness.bestAssetTo === 'you' ? 'you get' : 'they get'} the best asset, worth a ${formatNumber(
               trade.fairness.premium,
             )} consolidation premium`}
+          {trade.fairness.waiverCredit > 0 &&
+            `; ${trade.fairness.spotsFreedBy === 'you' ? 'you free' : 'they free'} ${
+              trade.fairness.rosterSpots === 1 ? 'a roster spot' : `${trade.fairness.rosterSpots} roster spots`
+            } for a waiver pickup, worth ${formatNumber(trade.fairness.waiverCredit)}`}
           .
         </p>
       </details>

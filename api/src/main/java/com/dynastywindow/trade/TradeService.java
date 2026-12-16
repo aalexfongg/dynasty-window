@@ -63,7 +63,12 @@ public class TradeService {
         }
         League league = leagues.league(leagueId).data();
         Cached<PlayerCatalog> players = leagues.players();
-        LeagueModel model = new LeagueModel(projected.projection(), league.rosterSlots(), props);
+        // An open roster spot is worth what this league's best free agents are worth on the market.
+        int waiverValue = projected.snapshot()
+                .map(s -> WaiverAdjustment.waiverValue(s.players(), LeagueModel.rosteredIds(projected.projection()),
+                        props.fairness().waiver().poolSize()))
+                .orElse(0);
+        LeagueModel model = new LeagueModel(projected.projection(), league.rosterSlots(), props, waiverValue);
         DepthAnalyzer depth = new DepthAnalyzer(model, props.depth());
         TradeHistoryService.History past = history.load(league, players.data(), LocalDate.now(clock));
 

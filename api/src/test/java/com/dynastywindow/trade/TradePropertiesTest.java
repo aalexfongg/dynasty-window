@@ -27,6 +27,7 @@ public class TradePropertiesTest {
 
         assertThat(props.fairness().minFairness()).isEqualTo(0.80);
         assertThat(props.fairness().maxPremium()).isEqualTo(0.15);
+        assertThat(props.fairness().waiver()).isEqualTo(new TradeProperties.Waiver(true, 3));
         assertThat(props.depth().minBackupsKept()).isEqualTo(1);
         assertThat(props.search().maxPerPartner()).isEqualTo(5);
         // Contenders weight this season most; rebuilders weight two seasons out most.

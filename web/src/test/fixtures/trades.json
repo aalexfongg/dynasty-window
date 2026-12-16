@@ -1037,301 +1037,21 @@
     }
   } ],
   "suggestions" : [ {
-    "id" : "7:5859,7611>pick:2027:1:7,pick:2027:2:7",
-    "partnerRosterId" : 7,
-    "partnerTeamName" : "Team 10",
-    "partnerOwnerName" : "manager10",
-    "partnerTier" : "CONTENDER",
-    "shape" : "2-for-2",
-    "give" : [ {
-      "kind" : "PLAYER",
-      "id" : "7611",
-      "name" : "Rhamondre Stevenson",
-      "position" : "RB",
-      "nflTeam" : "NE",
-      "age" : 28.8,
-      "marketValue" : 2129,
-      "pick" : false
-    }, {
-      "kind" : "PLAYER",
-      "id" : "5859",
-      "name" : "A.J. Brown",
-      "position" : "WR",
-      "nflTeam" : "NE",
-      "age" : 29.5,
-      "marketValue" : 1816,
-      "pick" : false
-    } ],
-    "get" : [ {
-      "kind" : "PICK",
-      "id" : "pick:2027:1:7",
-      "name" : "2027 1st (Late)",
-      "position" : null,
-      "nflTeam" : null,
-      "age" : null,
-      "marketValue" : 2572,
-      "pick" : true
-    }, {
-      "kind" : "PICK",
-      "id" : "pick:2027:2:7",
-      "name" : "2027 2nd (Late)",
-      "position" : null,
-      "nflTeam" : null,
-      "age" : null,
-      "marketValue" : 1490,
-      "pick" : true
-    } ],
-    "positions" : [ "RB", "WR" ],
-    "mine" : {
-      "before" : 30408,
-      "after" : 31017,
-      "changePct" : 2.0,
-      "perSeasonChange" : [ -1907, 1388, 1516 ]
-    },
-    "partner" : {
-      "before" : 44586,
-      "after" : 45019,
-      "changePct" : 0.97,
-      "perSeasonChange" : [ 1668, -1388, -1516 ]
-    },
-    "fairness" : {
-      "giveValue" : 3945,
-      "getValue" : 4062,
-      "premium" : 166,
-      "bestAssetTo" : "you",
-      "ratio" : 0.933
-    },
-    "partnerWindowFit" : 1.0,
-    "profileNudge" : -0.3,
-    "acceptance" : 1.67,
-    "score" : 2.233,
-    "reasons" : [ "They're contending and thin at RB (RB1 below the league median, the 10th-best RB room); Rhamondre Stevenson is spare on your roster.", "They're contending, and Rhamondre Stevenson (28) and A.J. Brown (29) help win now.", "You're retooling, and the 2027 1st (Late) and the 2027 2nd (Late) fit the timeline.", "Window-weighted strength rises 2.0% for you and 1.0% for them.", "You get the best asset in the deal, worth a 166 consolidation premium; adjusted values are within 7%." ]
-  }, {
-    "id" : "12:5859,7611>pick:2027:1:12,pick:2027:2:12",
-    "partnerRosterId" : 12,
-    "partnerTeamName" : "Team 8",
-    "partnerOwnerName" : "manager8",
-    "partnerTier" : "CONTENDER",
-    "shape" : "2-for-2",
-    "give" : [ {
-      "kind" : "PLAYER",
-      "id" : "7611",
-      "name" : "Rhamondre Stevenson",
-      "position" : "RB",
-      "nflTeam" : "NE",
-      "age" : 28.8,
-      "marketValue" : 2129,
-      "pick" : false
-    }, {
-      "kind" : "PLAYER",
-      "id" : "5859",
-      "name" : "A.J. Brown",
-      "position" : "WR",
-      "nflTeam" : "NE",
-      "age" : 29.5,
-      "marketValue" : 1816,
-      "pick" : false
-    } ],
-    "get" : [ {
-      "kind" : "PICK",
-      "id" : "pick:2027:1:12",
-      "name" : "2027 1st (Late)",
-      "position" : null,
-      "nflTeam" : null,
-      "age" : null,
-      "marketValue" : 2572,
-      "pick" : true
-    }, {
-      "kind" : "PICK",
-      "id" : "pick:2027:2:12",
-      "name" : "2027 2nd (Late)",
-      "position" : null,
-      "nflTeam" : null,
-      "age" : null,
-      "marketValue" : 1490,
-      "pick" : true
-    } ],
-    "positions" : [ "RB", "WR" ],
-    "mine" : {
-      "before" : 30408,
-      "after" : 31017,
-      "changePct" : 2.0,
-      "perSeasonChange" : [ -1907, 1388, 1516 ]
-    },
-    "partner" : {
-      "before" : 38225,
-      "after" : 38415,
-      "changePct" : 0.5,
-      "perSeasonChange" : [ 1264, -1388, -1516 ]
-    },
-    "fairness" : {
-      "giveValue" : 3945,
-      "getValue" : 4062,
-      "premium" : 166,
-      "bestAssetTo" : "you",
-      "ratio" : 0.933
-    },
-    "partnerWindowFit" : 1.0,
-    "profileNudge" : -0.3,
-    "acceptance" : 1.2,
-    "score" : 2.052,
-    "reasons" : [ "They're contending, and Rhamondre Stevenson (28) and A.J. Brown (29) help win now.", "You're retooling, and the 2027 1st (Late) and the 2027 2nd (Late) fit the timeline.", "Window-weighted strength rises 2.0% for you and 0.5% for them.", "You get the best asset in the deal, worth a 166 consolidation premium; adjusted values are within 7%." ]
-  }, {
-    "id" : "7:12474,7611>13288,pick:2027:1:7",
-    "partnerRosterId" : 7,
-    "partnerTeamName" : "Team 10",
-    "partnerOwnerName" : "manager10",
-    "partnerTier" : "CONTENDER",
-    "shape" : "2-for-2",
-    "give" : [ {
-      "kind" : "PLAYER",
-      "id" : "7611",
-      "name" : "Rhamondre Stevenson",
-      "position" : "RB",
-      "nflTeam" : "NE",
-      "age" : 28.8,
-      "marketValue" : 2129,
-      "pick" : false
-    }, {
-      "kind" : "PLAYER",
-      "id" : "12474",
-      "name" : "Woody Marks",
-      "position" : "RB",
-      "nflTeam" : "HOU",
-      "age" : 26.0,
-      "marketValue" : 1613,
-      "pick" : false
-    } ],
-    "get" : [ {
-      "kind" : "PLAYER",
-      "id" : "13288",
-      "name" : "Nicholas Singleton",
-      "position" : "RB",
-      "nflTeam" : "TEN",
-      "age" : 22.9,
-      "marketValue" : 1062,
-      "pick" : false
-    }, {
-      "kind" : "PICK",
-      "id" : "pick:2027:1:7",
-      "name" : "2027 1st (Late)",
-      "position" : null,
-      "nflTeam" : null,
-      "age" : null,
-      "marketValue" : 2572,
-      "pick" : true
-    } ],
-    "positions" : [ "RB" ],
-    "mine" : {
-      "before" : 30408,
-      "after" : 30594,
-      "changePct" : 0.61,
-      "perSeasonChange" : [ -2118, 895, 1021 ]
-    },
-    "partner" : {
-      "before" : 44586,
-      "after" : 45190,
-      "changePct" : 1.36,
-      "perSeasonChange" : [ 1626, -895, -1021 ]
-    },
-    "fairness" : {
-      "giveValue" : 3742,
-      "getValue" : 3634,
-      "premium" : 166,
-      "bestAssetTo" : "you",
-      "ratio" : 0.985
-    },
-    "partnerWindowFit" : 1.0,
-    "profileNudge" : -0.3,
-    "acceptance" : 2.06,
-    "score" : 1.894,
-    "reasons" : [ "They're contending and thin at RB (RB1 below the league median, the 10th-best RB room); Rhamondre Stevenson is spare on your roster.", "They're contending, and Rhamondre Stevenson (28) and Woody Marks (26) help win now.", "You're retooling, and Nicholas Singleton (22) and the 2027 1st (Late) fit the timeline.", "Window-weighted strength rises 0.6% for you and 1.4% for them.", "You get the best asset in the deal, worth a 166 consolidation premium; adjusted values are within 2%." ]
-  }, {
-    "id" : "12:12474,7611>11624,pick:2027:1:12",
-    "partnerRosterId" : 12,
-    "partnerTeamName" : "Team 8",
-    "partnerOwnerName" : "manager8",
-    "partnerTier" : "CONTENDER",
-    "shape" : "2-for-2",
-    "give" : [ {
-      "kind" : "PLAYER",
-      "id" : "7611",
-      "name" : "Rhamondre Stevenson",
-      "position" : "RB",
-      "nflTeam" : "NE",
-      "age" : 28.8,
-      "marketValue" : 2129,
-      "pick" : false
-    }, {
-      "kind" : "PLAYER",
-      "id" : "12474",
-      "name" : "Woody Marks",
-      "position" : "RB",
-      "nflTeam" : "HOU",
-      "age" : 26.0,
-      "marketValue" : 1613,
-      "pick" : false
-    } ],
-    "get" : [ {
-      "kind" : "PLAYER",
-      "id" : "11624",
-      "name" : "Xavier Worthy",
-      "position" : "WR",
-      "nflTeam" : "KC",
-      "age" : 23.6,
-      "marketValue" : 1047,
-      "pick" : false
-    }, {
-      "kind" : "PICK",
-      "id" : "pick:2027:1:12",
-      "name" : "2027 1st (Late)",
-      "position" : null,
-      "nflTeam" : null,
-      "age" : null,
-      "marketValue" : 2572,
-      "pick" : true
-    } ],
-    "positions" : [ "RB", "WR" ],
-    "mine" : {
-      "before" : 30408,
-      "after" : 30599,
-      "changePct" : 0.63,
-      "perSeasonChange" : [ -2105, 897, 1025 ]
-    },
-    "partner" : {
-      "before" : 38225,
-      "after" : 38578,
-      "changePct" : 0.93,
-      "perSeasonChange" : [ 1209, -897, -1025 ]
-    },
-    "fairness" : {
-      "giveValue" : 3742,
-      "getValue" : 3619,
-      "premium" : 166,
-      "bestAssetTo" : "you",
-      "ratio" : 0.989
-    },
-    "partnerWindowFit" : 1.0,
-    "profileNudge" : -0.3,
-    "acceptance" : 1.63,
-    "score" : 1.771,
-    "reasons" : [ "You're thin at WR (WR2 below the league median, the 8th-best WR room), and they can spare Xavier Worthy.", "They're contending, and Rhamondre Stevenson (28) and Woody Marks (26) help win now.", "You're retooling, and Xavier Worthy (23) and the 2027 1st (Late) fit the timeline.", "Window-weighted strength rises 0.6% for you and 0.9% for them.", "You get the best asset in the deal, worth a 166 consolidation premium; adjusted values are within 1%." ]
-  }, {
-    "id" : "11:pick:2028:1:1>12487,13421",
+    "id" : "11:12469>12487,13421",
     "partnerRosterId" : 11,
     "partnerTeamName" : "Team 12",
     "partnerOwnerName" : "manager12",
     "partnerTier" : "REBUILD",
     "shape" : "1-for-2",
     "give" : [ {
-      "kind" : "PICK",
-      "id" : "pick:2028:1:1",
-      "name" : "2028 1st",
-      "position" : null,
-      "nflTeam" : null,
-      "age" : null,
-      "marketValue" : 2290,
-      "pick" : true
+      "kind" : "PLAYER",
+      "id" : "12469",
+      "name" : "Dylan Sampson",
+      "position" : "RB",
+      "nflTeam" : "CLE",
+      "age" : 22.2,
+      "marketValue" : 1525,
+      "pick" : false
     } ],
     "get" : [ {
       "kind" : "PLAYER",
@@ -1352,160 +1072,42 @@
       "marketValue" : 1271,
       "pick" : false
     } ],
-    "positions" : [ "TE" ],
+    "positions" : [ "RB", "TE" ],
     "mine" : {
       "before" : 30408,
-      "after" : 30505,
-      "changePct" : 0.32,
-      "perSeasonChange" : [ 262, 566, -555 ]
+      "after" : 30620,
+      "changePct" : 0.7,
+      "perSeasonChange" : [ 52, 254, 278 ]
     },
     "partner" : {
       "before" : 31604,
-      "after" : 31685,
-      "changePct" : 0.26,
-      "perSeasonChange" : [ -262, -566, 555 ]
+      "after" : 31753,
+      "changePct" : 0.47,
+      "perSeasonChange" : [ -52, 71, 236 ]
     },
     "fairness" : {
-      "giveValue" : 2290,
+      "giveValue" : 1525,
       "getValue" : 2615,
-      "premium" : 344,
+      "premium" : 68,
       "bestAssetTo" : "partner",
-      "ratio" : 0.993
-    },
-    "partnerWindowFit" : 1.0,
-    "profileNudge" : 0.5,
-    "acceptance" : 1.76,
-    "score" : 1.725,
-    "reasons" : [ "They're rebuilding, and the 2028 1st fits the timeline.", "You're retooling, and Eli Raridon (22) and Terrance Ferguson (23) fit the timeline.", "Window-weighted strength rises 0.3% for you and 0.3% for them.", "They get the best asset in the deal, worth a 344 consolidation premium; adjusted values are within 1%.", "They're one of the league's active traders (2.0 trades a season).", "They've traded for 3 picks before." ]
-  }, {
-    "id" : "11:12469,pick:2027:2:1>pick:2027:1:10",
-    "partnerRosterId" : 11,
-    "partnerTeamName" : "Team 12",
-    "partnerOwnerName" : "manager12",
-    "partnerTier" : "REBUILD",
-    "shape" : "2-for-1",
-    "give" : [ {
-      "kind" : "PLAYER",
-      "id" : "12469",
-      "name" : "Dylan Sampson",
-      "position" : "RB",
-      "nflTeam" : "CLE",
-      "age" : 22.2,
-      "marketValue" : 1525,
-      "pick" : false
-    }, {
-      "kind" : "PICK",
-      "id" : "pick:2027:2:1",
-      "name" : "2027 2nd (Early)",
-      "position" : null,
-      "nflTeam" : null,
-      "age" : null,
-      "marketValue" : 2093,
-      "pick" : true
-    } ],
-    "get" : [ {
-      "kind" : "PICK",
-      "id" : "pick:2027:1:10",
-      "name" : "2027 1st (Mid)",
-      "position" : null,
-      "nflTeam" : null,
-      "age" : null,
-      "marketValue" : 3296,
-      "pick" : true
-    } ],
-    "positions" : [ "RB" ],
-    "mine" : {
-      "before" : 30408,
-      "after" : 30573,
-      "changePct" : 0.54,
-      "perSeasonChange" : [ -209, 290, 290 ]
-    },
-    "partner" : {
-      "before" : 31604,
-      "after" : 31760,
-      "changePct" : 0.5,
-      "perSeasonChange" : [ 209, 35, 224 ]
-    },
-    "fairness" : {
-      "giveValue" : 3618,
-      "getValue" : 3296,
-      "premium" : 451,
-      "bestAssetTo" : "you",
-      "ratio" : 0.966
+      "waiverCredit" : 1126,
+      "rosterSpots" : 1,
+      "spotsFreedBy" : "partner",
+      "waiverValue" : 1126,
+      "ratio" : 0.962
     },
     "partnerWindowFit" : 1.0,
     "profileNudge" : 0.3,
-    "acceptance" : 1.8,
-    "score" : 1.711,
-    "reasons" : [ "They're rebuilding and thin at RB (RB2 below the league median, the 9th-best RB room); Dylan Sampson is spare on your roster.", "They're rebuilding, and Dylan Sampson (22) and the 2027 2nd (Early) fit the timeline.", "You're retooling, and the 2027 1st (Mid) fits the timeline.", "Window-weighted strength rises 0.5% for you and 0.5% for them.", "You get the best asset in the deal, worth a 451 consolidation premium; adjusted values are within 3%.", "They're one of the league's active traders (2.0 trades a season)." ]
+    "acceptance" : 1.77,
+    "score" : 1.762,
+    "reasons" : [ "They're rebuilding and thin at RB (RB2 below the league median, the 9th-best RB room); Dylan Sampson is spare on your roster.", "They're rebuilding, and Dylan Sampson (22) fits the timeline.", "You're retooling, and Eli Raridon (22) and Terrance Ferguson (23) fit the timeline.", "Window-weighted strength rises 0.7% for you and 0.5% for them.", "They get the best asset in the deal, worth a 68 consolidation premium, and they free a roster spot for a waiver pickup, worth 1,126; adjusted values are within 4%.", "They're one of the league's active traders (2.0 trades a season)." ]
   }, {
-    "id" : "2:5849,7611>pick:2027:1:2",
-    "partnerRosterId" : 2,
-    "partnerTeamName" : "Team 3",
-    "partnerOwnerName" : "manager3",
-    "partnerTier" : "CONTENDER",
-    "shape" : "2-for-1",
-    "give" : [ {
-      "kind" : "PLAYER",
-      "id" : "7611",
-      "name" : "Rhamondre Stevenson",
-      "position" : "RB",
-      "nflTeam" : "NE",
-      "age" : 28.8,
-      "marketValue" : 2129,
-      "pick" : false
-    }, {
-      "kind" : "PLAYER",
-      "id" : "5849",
-      "name" : "Kyler Murray",
-      "position" : "QB",
-      "nflTeam" : "MIN",
-      "age" : 29.4,
-      "marketValue" : 554,
-      "pick" : false
-    } ],
-    "get" : [ {
-      "kind" : "PICK",
-      "id" : "pick:2027:1:2",
-      "name" : "2027 1st (Late)",
-      "position" : null,
-      "nflTeam" : null,
-      "age" : null,
-      "marketValue" : 2572,
-      "pick" : true
-    } ],
-    "positions" : [ "QB", "RB" ],
-    "mine" : {
-      "before" : 30408,
-      "after" : 30638,
-      "changePct" : 0.76,
-      "perSeasonChange" : [ -1732, 848, 926 ]
-    },
-    "partner" : {
-      "before" : 39612,
-      "after" : 39796,
-      "changePct" : 0.46,
-      "perSeasonChange" : [ 885, -848, -926 ]
-    },
-    "fairness" : {
-      "giveValue" : 2683,
-      "getValue" : 2572,
-      "premium" : 166,
-      "bestAssetTo" : "you",
-      "ratio" : 0.98
-    },
-    "partnerWindowFit" : 1.0,
-    "profileNudge" : -0.3,
-    "acceptance" : 1.16,
-    "score" : 1.65,
-    "reasons" : [ "They're contending, and Rhamondre Stevenson (28) and Kyler Murray (29) help win now.", "You're retooling, and the 2027 1st (Late) fits the timeline.", "Window-weighted strength rises 0.8% for you and 0.5% for them.", "You get the best asset in the deal, worth a 166 consolidation premium; adjusted values are within 2%." ]
-  }, {
-    "id" : "7:12469,7611>5927,pick:2027:1:7",
+    "id" : "7:7611>12495,13274",
     "partnerRosterId" : 7,
     "partnerTeamName" : "Team 10",
     "partnerOwnerName" : "manager10",
     "partnerTier" : "CONTENDER",
-    "shape" : "2-for-2",
+    "shape" : "1-for-2",
     "give" : [ {
       "kind" : "PLAYER",
       "id" : "7611",
@@ -1515,7 +1117,63 @@
       "age" : 28.8,
       "marketValue" : 2129,
       "pick" : false
+    } ],
+    "get" : [ {
+      "kind" : "PLAYER",
+      "id" : "12495",
+      "name" : "Ollie Gordon II",
+      "position" : "RB",
+      "nflTeam" : "MIA",
+      "age" : 22.9,
+      "marketValue" : 1849,
+      "pick" : false
     }, {
+      "kind" : "PLAYER",
+      "id" : "13274",
+      "name" : "Germie Bernard",
+      "position" : "WR",
+      "nflTeam" : "PIT",
+      "age" : 23.0,
+      "marketValue" : 1504,
+      "pick" : false
+    } ],
+    "positions" : [ "RB", "WR" ],
+    "mine" : {
+      "before" : 30408,
+      "after" : 30488,
+      "changePct" : 0.26,
+      "perSeasonChange" : [ -900, 352, 469 ]
+    },
+    "partner" : {
+      "before" : 44586,
+      "after" : 44906,
+      "changePct" : 0.72,
+      "perSeasonChange" : [ 899, -467, -788 ]
+    },
+    "fairness" : {
+      "giveValue" : 2129,
+      "getValue" : 3353,
+      "premium" : 105,
+      "bestAssetTo" : "partner",
+      "waiverCredit" : 1126,
+      "rosterSpots" : 1,
+      "spotsFreedBy" : "partner",
+      "waiverValue" : 1126,
+      "ratio" : 0.998
+    },
+    "partnerWindowFit" : 1.0,
+    "profileNudge" : -0.3,
+    "acceptance" : 1.42,
+    "score" : 1.611,
+    "reasons" : [ "They're contending and thin at RB (RB1 below the league median, the 10th-best RB room); Rhamondre Stevenson is spare on your roster.", "You're thin at WR (WR2 below the league median, the 8th-best WR room), and they can spare Germie Bernard.", "They're contending, and Rhamondre Stevenson (28) helps win now.", "You're retooling, and Ollie Gordon II (22) and Germie Bernard (23) fit the timeline.", "Window-weighted strength rises 0.3% for you and 0.7% for them.", "They get the best asset in the deal, worth a 105 consolidation premium, and they free a roster spot for a waiver pickup, worth 1,126; adjusted values are even." ]
+  }, {
+    "id" : "8:12469>13293,5872",
+    "partnerRosterId" : 8,
+    "partnerTeamName" : "Team 7",
+    "partnerOwnerName" : "manager7",
+    "partnerTier" : "REBUILD",
+    "shape" : "1-for-2",
+    "give" : [ {
       "kind" : "PLAYER",
       "id" : "12469",
       "name" : "Dylan Sampson",
@@ -1527,118 +1185,52 @@
     } ],
     "get" : [ {
       "kind" : "PLAYER",
-      "id" : "5927",
-      "name" : "Terry McLaurin",
+      "id" : "5872",
+      "name" : "Deebo Samuel Sr.",
       "position" : "WR",
-      "nflTeam" : "WAS",
-      "age" : 31.2,
-      "marketValue" : 1101,
+      "nflTeam" : "SF",
+      "age" : 30.9,
+      "marketValue" : 1279,
       "pick" : false
     }, {
-      "kind" : "PICK",
-      "id" : "pick:2027:1:7",
-      "name" : "2027 1st (Late)",
-      "position" : null,
-      "nflTeam" : null,
-      "age" : null,
-      "marketValue" : 2572,
-      "pick" : true
+      "kind" : "PLAYER",
+      "id" : "13293",
+      "name" : "Ja'Kobi Lane",
+      "position" : "WR",
+      "nflTeam" : "BAL",
+      "age" : 22.6,
+      "marketValue" : 1244,
+      "pick" : false
     } ],
     "positions" : [ "RB", "WR" ],
     "mine" : {
       "before" : 30408,
-      "after" : 30600,
-      "changePct" : 0.63,
-      "perSeasonChange" : [ -1776, 828, 870 ]
+      "after" : 30562,
+      "changePct" : 0.51,
+      "perSeasonChange" : [ 190, 158, 124 ]
     },
     "partner" : {
-      "before" : 44586,
-      "after" : 45173,
-      "changePct" : 1.32,
-      "perSeasonChange" : [ 1537, -828, -870 ]
+      "before" : 23087,
+      "after" : 23699,
+      "changePct" : 2.65,
+      "perSeasonChange" : [ -99, 631, 728 ]
     },
     "fairness" : {
-      "giveValue" : 3654,
-      "getValue" : 3673,
-      "premium" : 166,
-      "bestAssetTo" : "you",
-      "ratio" : 0.952
+      "giveValue" : 1525,
+      "getValue" : 2523,
+      "premium" : 92,
+      "bestAssetTo" : "partner",
+      "waiverCredit" : 1126,
+      "rosterSpots" : 1,
+      "spotsFreedBy" : "partner",
+      "waiverValue" : 1126,
+      "ratio" : 0.92
     },
-    "partnerWindowFit" : 0.58,
-    "profileNudge" : -0.3,
-    "acceptance" : 1.6,
-    "score" : 1.619,
-    "reasons" : [ "They're contending and thin at RB (RB1 below the league median, the 10th-best RB room); Rhamondre Stevenson is spare on your roster.", "You're thin at WR (WR2 below the league median, the 8th-best WR room), and they can spare Terry McLaurin.", "They're contending, and Rhamondre Stevenson (28) help win now.", "You're retooling, and the 2027 1st (Late) fit the timeline.", "Window-weighted strength rises 0.6% for you and 1.3% for them.", "You get the best asset in the deal, worth a 166 consolidation premium; adjusted values are within 5%." ]
-  }, {
-    "id" : "12:13285,7611>4993,pick:2027:1:12",
-    "partnerRosterId" : 12,
-    "partnerTeamName" : "Team 8",
-    "partnerOwnerName" : "manager8",
-    "partnerTier" : "CONTENDER",
-    "shape" : "2-for-2",
-    "give" : [ {
-      "kind" : "PLAYER",
-      "id" : "7611",
-      "name" : "Rhamondre Stevenson",
-      "position" : "RB",
-      "nflTeam" : "NE",
-      "age" : 28.8,
-      "marketValue" : 2129,
-      "pick" : false
-    }, {
-      "kind" : "PLAYER",
-      "id" : "13285",
-      "name" : "Malachi Fields",
-      "position" : "WR",
-      "nflTeam" : "NYG",
-      "age" : 23.3,
-      "marketValue" : 1500,
-      "pick" : false
-    } ],
-    "get" : [ {
-      "kind" : "PLAYER",
-      "id" : "4993",
-      "name" : "Mike Gesicki",
-      "position" : "TE",
-      "nflTeam" : "CIN",
-      "age" : 31.2,
-      "marketValue" : 832,
-      "pick" : false
-    }, {
-      "kind" : "PICK",
-      "id" : "pick:2027:1:12",
-      "name" : "2027 1st (Late)",
-      "position" : null,
-      "nflTeam" : null,
-      "age" : null,
-      "marketValue" : 2572,
-      "pick" : true
-    } ],
-    "positions" : [ "RB", "WR", "TE" ],
-    "mine" : {
-      "before" : 30408,
-      "after" : 30581,
-      "changePct" : 0.57,
-      "perSeasonChange" : [ -1749, 791, 840 ]
-    },
-    "partner" : {
-      "before" : 38225,
-      "after" : 38567,
-      "changePct" : 0.9,
-      "perSeasonChange" : [ 1106, -791, -840 ]
-    },
-    "fairness" : {
-      "giveValue" : 3629,
-      "getValue" : 3404,
-      "premium" : 166,
-      "bestAssetTo" : "you",
-      "ratio" : 0.984
-    },
-    "partnerWindowFit" : 0.59,
-    "profileNudge" : -0.3,
-    "acceptance" : 1.18,
-    "score" : 1.584,
-    "reasons" : [ "They're contending, and Rhamondre Stevenson (28) help win now.", "You're retooling, and the 2027 1st (Late) fit the timeline.", "Window-weighted strength rises 0.6% for you and 0.9% for them.", "You get the best asset in the deal, worth a 166 consolidation premium; adjusted values are within 2%." ]
+    "partnerWindowFit" : 1.0,
+    "profileNudge" : 0.3,
+    "acceptance" : 3.95,
+    "score" : 1.562,
+    "reasons" : [ "They're rebuilding and thin at RB (RB1 below the league median, the 12th-best RB room); Dylan Sampson is spare on your roster.", "You're thin at WR (WR2 below the league median, the 8th-best WR room), and they can spare Deebo Samuel Sr..", "They're rebuilding, and Dylan Sampson (22) fits the timeline.", "Window-weighted strength rises 0.5% for you and 2.6% for them.", "They get the best asset in the deal, worth a 92 consolidation premium, and they free a roster spot for a waiver pickup, worth 1,126; adjusted values are within 8%." ]
   }, {
     "id" : "7:7611,pick:2028:1:1>12495,pick:2027:1:7",
     "partnerRosterId" : 7,
@@ -1702,6 +1294,10 @@
       "getValue" : 4421,
       "premium" : 106,
       "bestAssetTo" : "you",
+      "waiverCredit" : 0,
+      "rosterSpots" : 0,
+      "spotsFreedBy" : null,
+      "waiverValue" : 1126,
       "ratio" : 0.976
     },
     "partnerWindowFit" : -0.04,
@@ -1710,7 +1306,7 @@
     "score" : 1.546,
     "reasons" : [ "They're contending and thin at RB (RB1 below the league median, the 10th-best RB room); Rhamondre Stevenson is spare on your roster.", "You're retooling, and Ollie Gordon II (22) and the 2027 1st (Late) fit the timeline.", "Window-weighted strength rises 1.2% for you and 0.4% for them.", "You get the best asset in the deal, worth a 106 consolidation premium; adjusted values are within 2%." ]
   }, {
-    "id" : "12:12469,7611>13320,pick:2027:1:12",
+    "id" : "12:7611,pick:2028:2:1>13320,pick:2027:1:12",
     "partnerRosterId" : 12,
     "partnerTeamName" : "Team 8",
     "partnerOwnerName" : "manager8",
@@ -1726,14 +1322,14 @@
       "marketValue" : 2129,
       "pick" : false
     }, {
-      "kind" : "PLAYER",
-      "id" : "12469",
-      "name" : "Dylan Sampson",
-      "position" : "RB",
-      "nflTeam" : "CLE",
-      "age" : 22.2,
-      "marketValue" : 1525,
-      "pick" : false
+      "kind" : "PICK",
+      "id" : "pick:2028:2:1",
+      "name" : "2028 2nd",
+      "position" : null,
+      "nflTeam" : null,
+      "age" : null,
+      "marketValue" : 1437,
+      "pick" : true
     } ],
     "get" : [ {
       "kind" : "PLAYER",
@@ -1757,168 +1353,32 @@
     "positions" : [ "RB", "WR" ],
     "mine" : {
       "before" : 30408,
-      "after" : 30594,
-      "changePct" : 0.61,
-      "perSeasonChange" : [ -1806, 812, 894 ]
+      "after" : 30629,
+      "changePct" : 0.73,
+      "perSeasonChange" : [ -1597, 1124, 488 ]
     },
     "partner" : {
       "before" : 38225,
-      "after" : 38590,
-      "changePct" : 0.95,
-      "perSeasonChange" : [ 1163, -812, -894 ]
+      "after" : 38411,
+      "changePct" : 0.49,
+      "perSeasonChange" : [ 954, -1124, -487 ]
     },
     "fairness" : {
-      "giveValue" : 3654,
+      "giveValue" : 3566,
       "getValue" : 3371,
       "premium" : 166,
       "bestAssetTo" : "you",
-      "ratio" : 0.968
-    },
-    "partnerWindowFit" : 0.58,
-    "profileNudge" : -0.3,
-    "acceptance" : 1.24,
-    "score" : 1.543,
-    "reasons" : [ "You're thin at WR (WR2 below the league median, the 8th-best WR room), and they can spare Zachariah Branch.", "They're contending, and Rhamondre Stevenson (28) help win now.", "You're retooling, and Zachariah Branch (22) and the 2027 1st (Late) fit the timeline.", "Window-weighted strength rises 0.6% for you and 1.0% for them.", "You get the best asset in the deal, worth a 166 consolidation premium; adjusted values are within 3%." ]
-  }, {
-    "id" : "2:11603,7611>11646,pick:2027:2:2",
-    "partnerRosterId" : 2,
-    "partnerTeamName" : "Team 3",
-    "partnerOwnerName" : "manager3",
-    "partnerTier" : "CONTENDER",
-    "shape" : "2-for-2",
-    "give" : [ {
-      "kind" : "PLAYER",
-      "id" : "7611",
-      "name" : "Rhamondre Stevenson",
-      "position" : "RB",
-      "nflTeam" : "NE",
-      "age" : 28.8,
-      "marketValue" : 2129,
-      "pick" : false
-    }, {
-      "kind" : "PLAYER",
-      "id" : "11603",
-      "name" : "AJ Barner",
-      "position" : "TE",
-      "nflTeam" : "SEA",
-      "age" : 24.6,
-      "marketValue" : 1124,
-      "pick" : false
-    } ],
-    "get" : [ {
-      "kind" : "PLAYER",
-      "id" : "11646",
-      "name" : "Jalen Coker",
-      "position" : "WR",
-      "nflTeam" : "CAR",
-      "age" : 25.1,
-      "marketValue" : 1844,
-      "pick" : false
-    }, {
-      "kind" : "PICK",
-      "id" : "pick:2027:2:2",
-      "name" : "2027 2nd (Late)",
-      "position" : null,
-      "nflTeam" : null,
-      "age" : null,
-      "marketValue" : 1490,
-      "pick" : true
-    } ],
-    "positions" : [ "RB", "WR", "TE" ],
-    "mine" : {
-      "before" : 30408,
-      "after" : 30551,
-      "changePct" : 0.47,
-      "perSeasonChange" : [ -1237, 556, 657 ]
-    },
-    "partner" : {
-      "before" : 39612,
-      "after" : 39745,
-      "changePct" : 0.33,
-      "perSeasonChange" : [ 605, -556, -634 ]
-    },
-    "fairness" : {
-      "giveValue" : 3253,
-      "getValue" : 3334,
-      "premium" : 107,
-      "bestAssetTo" : "partner",
+      "waiverCredit" : 0,
+      "rosterSpots" : 0,
+      "spotsFreedBy" : null,
+      "waiverValue" : 1126,
       "ratio" : 0.992
     },
-    "partnerWindowFit" : 1.0,
+    "partnerWindowFit" : 0.19,
     "profileNudge" : -0.3,
-    "acceptance" : 1.03,
-    "score" : 1.53,
-    "reasons" : [ "They're contending and thin at TE (TE below the league median, the 9th-best TE room); AJ Barner is spare on your roster.", "You're thin at WR (WR2 below the league median, the 8th-best WR room), and they have the 2nd-best WR room with 1 startable backup, so they can spare Jalen Coker.", "They're contending, and Rhamondre Stevenson (28) and AJ Barner (24) help win now.", "You're retooling, and the 2027 2nd (Late) fit the timeline.", "Window-weighted strength rises 0.5% for you and 0.3% for them.", "They get the best asset in the deal, worth a 107 consolidation premium; adjusted values are within 1%." ]
-  }, {
-    "id" : "7:13285,7611>11583,pick:2027:1:7",
-    "partnerRosterId" : 7,
-    "partnerTeamName" : "Team 10",
-    "partnerOwnerName" : "manager10",
-    "partnerTier" : "CONTENDER",
-    "shape" : "2-for-2",
-    "give" : [ {
-      "kind" : "PLAYER",
-      "id" : "7611",
-      "name" : "Rhamondre Stevenson",
-      "position" : "RB",
-      "nflTeam" : "NE",
-      "age" : 28.8,
-      "marketValue" : 2129,
-      "pick" : false
-    }, {
-      "kind" : "PLAYER",
-      "id" : "13285",
-      "name" : "Malachi Fields",
-      "position" : "WR",
-      "nflTeam" : "NYG",
-      "age" : 23.3,
-      "marketValue" : 1500,
-      "pick" : false
-    } ],
-    "get" : [ {
-      "kind" : "PLAYER",
-      "id" : "11583",
-      "name" : "Jonathon Brooks",
-      "position" : "RB",
-      "nflTeam" : "CAR",
-      "age" : 23.4,
-      "marketValue" : 1226,
-      "pick" : false
-    }, {
-      "kind" : "PICK",
-      "id" : "pick:2027:1:7",
-      "name" : "2027 1st (Late)",
-      "position" : null,
-      "nflTeam" : null,
-      "age" : null,
-      "marketValue" : 2572,
-      "pick" : true
-    } ],
-    "positions" : [ "RB", "WR" ],
-    "mine" : {
-      "before" : 30408,
-      "after" : 30669,
-      "changePct" : 0.86,
-      "perSeasonChange" : [ -1746, 896, 968 ]
-    },
-    "partner" : {
-      "before" : 44586,
-      "after" : 45124,
-      "changePct" : 1.21,
-      "perSeasonChange" : [ 1507, -896, -968 ]
-    },
-    "fairness" : {
-      "giveValue" : 3629,
-      "getValue" : 3798,
-      "premium" : 166,
-      "bestAssetTo" : "you",
-      "ratio" : 0.915
-    },
-    "partnerWindowFit" : 0.59,
-    "profileNudge" : -0.3,
-    "acceptance" : 1.5,
-    "score" : 1.519,
-    "reasons" : [ "They're contending and thin at RB (RB1 below the league median, the 10th-best RB room); Rhamondre Stevenson is spare on your roster.", "They're contending, and Rhamondre Stevenson (28) help win now.", "You're retooling, and Jonathon Brooks (23) and the 2027 1st (Late) fit the timeline.", "Window-weighted strength rises 0.9% for you and 1.2% for them.", "You get the best asset in the deal, worth a 166 consolidation premium; adjusted values are within 8%." ]
+    "acceptance" : 0.38,
+    "score" : 1.463,
+    "reasons" : [ "You're thin at WR (WR2 below the league median, the 8th-best WR room), and they can spare Zachariah Branch.", "You're retooling, and Zachariah Branch (22) and the 2027 1st (Late) fit the timeline.", "Window-weighted strength rises 0.7% for you and 0.5% for them.", "You get the best asset in the deal, worth a 166 consolidation premium; adjusted values are within 1%." ]
   }, {
     "id" : "11:12469,12474>13301,13421",
     "partnerRosterId" : 11,
@@ -1982,6 +1442,10 @@
       "getValue" : 3144,
       "premium" : 70,
       "bestAssetTo" : "you",
+      "waiverCredit" : 0,
+      "rosterSpots" : 0,
+      "spotsFreedBy" : null,
+      "waiverValue" : 1126,
       "ratio" : 0.976
     },
     "partnerWindowFit" : 0.49,
@@ -1990,11 +1454,11 @@
     "score" : 1.452,
     "reasons" : [ "They're rebuilding and thin at RB (RB2 below the league median, the 9th-best RB room); Woody Marks is spare on your roster.", "You're thin at WR (WR2 below the league median, the 8th-best WR room), and they can spare Antonio Williams.", "They're rebuilding, and Dylan Sampson (22) fit the timeline.", "You're retooling, and Antonio Williams (22) and Eli Raridon (22) fit the timeline.", "Window-weighted strength rises 0.3% for you and 0.4% for them.", "You get the best asset in the deal, worth a 70 consolidation premium; adjusted values are within 2%.", "They're one of the league's active traders (2.0 trades a season)." ]
   }, {
-    "id" : "8:12474,5859>9482,pick:2028:1:8",
-    "partnerRosterId" : 8,
-    "partnerTeamName" : "Team 7",
-    "partnerOwnerName" : "manager7",
-    "partnerTier" : "REBUILD",
+    "id" : "12:12474,5859>4993,pick:2027:2:12",
+    "partnerRosterId" : 12,
+    "partnerTeamName" : "Team 8",
+    "partnerOwnerName" : "manager8",
+    "partnerTier" : "CONTENDER",
     "shape" : "2-for-2",
     "give" : [ {
       "kind" : "PLAYER",
@@ -2017,48 +1481,126 @@
     } ],
     "get" : [ {
       "kind" : "PLAYER",
-      "id" : "9482",
-      "name" : "Michael Mayer",
+      "id" : "4993",
+      "name" : "Mike Gesicki",
       "position" : "TE",
-      "nflTeam" : "LV",
-      "age" : 25.4,
-      "marketValue" : 1215,
+      "nflTeam" : "CIN",
+      "age" : 31.2,
+      "marketValue" : 832,
       "pick" : false
     }, {
       "kind" : "PICK",
-      "id" : "pick:2028:1:8",
-      "name" : "2028 1st",
+      "id" : "pick:2027:2:12",
+      "name" : "2027 2nd (Late)",
       "position" : null,
       "nflTeam" : null,
       "age" : null,
-      "marketValue" : 2290,
+      "marketValue" : 1490,
       "pick" : true
     } ],
     "positions" : [ "RB", "WR", "TE" ],
     "mine" : {
       "before" : 30408,
-      "after" : 30488,
-      "changePct" : 0.27,
-      "perSeasonChange" : [ -373, -349, 895 ]
+      "after" : 30556,
+      "changePct" : 0.49,
+      "perSeasonChange" : [ -396, 294, 369 ]
     },
     "partner" : {
-      "before" : 23087,
-      "after" : 23529,
-      "changePct" : 1.92,
-      "perSeasonChange" : [ 1520, 1284, -289 ]
+      "before" : 38225,
+      "after" : 38337,
+      "changePct" : 0.29,
+      "perSeasonChange" : [ 396, -294, -369 ]
     },
     "fairness" : {
       "giveValue" : 3429,
-      "getValue" : 3505,
-      "premium" : 178,
-      "bestAssetTo" : "you",
-      "ratio" : 0.931
+      "getValue" : 2322,
+      "premium" : 122,
+      "bestAssetTo" : "partner",
+      "waiverCredit" : 1126,
+      "rosterSpots" : 1,
+      "spotsFreedBy" : "you",
+      "waiverValue" : 1126,
+      "ratio" : 0.971
     },
-    "partnerWindowFit" : -0.53,
-    "profileNudge" : 0.43,
-    "acceptance" : 1.82,
-    "score" : 1.442,
-    "reasons" : [ "They're rebuilding and thin at WR (WR1 below the league median, the 11th-best WR room); A.J. Brown is spare on your roster.", "You're retooling, and the 2028 1st fit the timeline.", "Window-weighted strength rises 0.3% for you and 1.9% for them.", "You get the best asset in the deal, worth a 178 consolidation premium; adjusted values are within 7%.", "They've sold 2 picks before." ]
+    "partnerWindowFit" : 1.0,
+    "profileNudge" : -0.3,
+    "acceptance" : 0.99,
+    "score" : 1.422,
+    "reasons" : [ "They're contending, and A.J. Brown (29) and Woody Marks (26) help win now.", "Window-weighted strength rises 0.5% for you and 0.3% for them.", "They get the best asset in the deal, worth a 122 consolidation premium, and you free a roster spot for a waiver pickup, worth 1,126; adjusted values are within 3%." ]
+  }, {
+    "id" : "7:7611,pick:2028:2:1>13288,pick:2027:1:7",
+    "partnerRosterId" : 7,
+    "partnerTeamName" : "Team 10",
+    "partnerOwnerName" : "manager10",
+    "partnerTier" : "CONTENDER",
+    "shape" : "2-for-2",
+    "give" : [ {
+      "kind" : "PLAYER",
+      "id" : "7611",
+      "name" : "Rhamondre Stevenson",
+      "position" : "RB",
+      "nflTeam" : "NE",
+      "age" : 28.8,
+      "marketValue" : 2129,
+      "pick" : false
+    }, {
+      "kind" : "PICK",
+      "id" : "pick:2028:2:1",
+      "name" : "2028 2nd",
+      "position" : null,
+      "nflTeam" : null,
+      "age" : null,
+      "marketValue" : 1437,
+      "pick" : true
+    } ],
+    "get" : [ {
+      "kind" : "PLAYER",
+      "id" : "13288",
+      "name" : "Nicholas Singleton",
+      "position" : "RB",
+      "nflTeam" : "TEN",
+      "age" : 22.9,
+      "marketValue" : 1062,
+      "pick" : false
+    }, {
+      "kind" : "PICK",
+      "id" : "pick:2027:1:7",
+      "name" : "2027 1st (Late)",
+      "position" : null,
+      "nflTeam" : null,
+      "age" : null,
+      "marketValue" : 2572,
+      "pick" : true
+    } ],
+    "positions" : [ "RB" ],
+    "mine" : {
+      "before" : 30408,
+      "after" : 30670,
+      "changePct" : 0.86,
+      "perSeasonChange" : [ -1570, 1171, 531 ]
+    },
+    "partner" : {
+      "before" : 44586,
+      "after" : 44980,
+      "changePct" : 0.89,
+      "perSeasonChange" : [ 1332, -1171, -531 ]
+    },
+    "fairness" : {
+      "giveValue" : 3566,
+      "getValue" : 3634,
+      "premium" : 166,
+      "bestAssetTo" : "you",
+      "waiverCredit" : 0,
+      "rosterSpots" : 0,
+      "spotsFreedBy" : null,
+      "waiverValue" : 1126,
+      "ratio" : 0.938
+    },
+    "partnerWindowFit" : 0.19,
+    "profileNudge" : -0.3,
+    "acceptance" : 0.78,
+    "score" : 1.421,
+    "reasons" : [ "They're contending and thin at RB (RB1 below the league median, the 10th-best RB room); Rhamondre Stevenson is spare on your roster.", "You're retooling, and Nicholas Singleton (22) and the 2027 1st (Late) fit the timeline.", "Window-weighted strength rises 0.9% for you and 0.9% for them.", "You get the best asset in the deal, worth a 166 consolidation premium; adjusted values are within 6%." ]
   }, {
     "id" : "11:12469,pick:2028:1:1>13301,pick:2028:1:10",
     "partnerRosterId" : 11,
@@ -2122,6 +1664,10 @@
       "getValue" : 4090,
       "premium" : 0,
       "bestAssetTo" : null,
+      "waiverCredit" : 0,
+      "rosterSpots" : 0,
+      "spotsFreedBy" : null,
+      "waiverValue" : 1126,
       "ratio" : 0.933
     },
     "partnerWindowFit" : 1.0,
@@ -2130,7 +1676,220 @@
     "score" : 1.417,
     "reasons" : [ "They're rebuilding and thin at RB (RB2 below the league median, the 9th-best RB room); Dylan Sampson is spare on your roster.", "You're thin at WR (WR2 below the league median, the 8th-best WR room), and they can spare Antonio Williams.", "They're rebuilding, and Dylan Sampson (22) and the 2028 1st fit the timeline.", "You're retooling, and Antonio Williams (22) and the 2028 1st fit the timeline.", "Window-weighted strength rises 0.3% for you and 0.5% for them.", "Market values are within 7%.", "They're one of the league's active traders (2.0 trades a season)." ]
   }, {
-    "id" : "12:12474,5859>pick:2027:2:12,pick:2028:1:12",
+    "id" : "7:12474,13285>9508,pick:2027:2:7",
+    "partnerRosterId" : 7,
+    "partnerTeamName" : "Team 10",
+    "partnerOwnerName" : "manager10",
+    "partnerTier" : "CONTENDER",
+    "shape" : "2-for-2",
+    "give" : [ {
+      "kind" : "PLAYER",
+      "id" : "12474",
+      "name" : "Woody Marks",
+      "position" : "RB",
+      "nflTeam" : "HOU",
+      "age" : 26.0,
+      "marketValue" : 1613,
+      "pick" : false
+    }, {
+      "kind" : "PLAYER",
+      "id" : "13285",
+      "name" : "Malachi Fields",
+      "position" : "WR",
+      "nflTeam" : "NYG",
+      "age" : 23.3,
+      "marketValue" : 1500,
+      "pick" : false
+    } ],
+    "get" : [ {
+      "kind" : "PLAYER",
+      "id" : "9508",
+      "name" : "Tyjae Spears",
+      "position" : "RB",
+      "nflTeam" : "TEN",
+      "age" : 25.5,
+      "marketValue" : 543,
+      "pick" : false
+    }, {
+      "kind" : "PICK",
+      "id" : "pick:2027:2:7",
+      "name" : "2027 2nd (Late)",
+      "position" : null,
+      "nflTeam" : null,
+      "age" : null,
+      "marketValue" : 1490,
+      "pick" : true
+    } ],
+    "positions" : [ "RB", "WR" ],
+    "mine" : {
+      "before" : 30408,
+      "after" : 30503,
+      "changePct" : 0.31,
+      "perSeasonChange" : [ -439, 261, 288 ]
+    },
+    "partner" : {
+      "before" : 44586,
+      "after" : 44742,
+      "changePct" : 0.35,
+      "perSeasonChange" : [ 439, -261, -288 ]
+    },
+    "fairness" : {
+      "giveValue" : 3113,
+      "getValue" : 2033,
+      "premium" : 46,
+      "bestAssetTo" : "partner",
+      "waiverCredit" : 1126,
+      "rosterSpots" : 1,
+      "spotsFreedBy" : "you",
+      "waiverValue" : 1126,
+      "ratio" : 1.0
+    },
+    "partnerWindowFit" : 0.52,
+    "profileNudge" : -0.3,
+    "acceptance" : 0.57,
+    "score" : 1.392,
+    "reasons" : [ "They're contending and thin at RB (RB1 below the league median, the 10th-best RB room); Woody Marks is spare on your roster.", "They're contending, and Woody Marks (26) help win now.", "You're retooling, and the 2027 2nd (Late) fit the timeline.", "Window-weighted strength rises 0.3% for you and 0.4% for them.", "They get the best asset in the deal, worth a 46 consolidation premium, and you free a roster spot for a waiver pickup, worth 1,126; adjusted values are even." ]
+  }, {
+    "id" : "7:5859,7611>9508,pick:2027:1:7",
+    "partnerRosterId" : 7,
+    "partnerTeamName" : "Team 10",
+    "partnerOwnerName" : "manager10",
+    "partnerTier" : "CONTENDER",
+    "shape" : "2-for-2",
+    "give" : [ {
+      "kind" : "PLAYER",
+      "id" : "7611",
+      "name" : "Rhamondre Stevenson",
+      "position" : "RB",
+      "nflTeam" : "NE",
+      "age" : 28.8,
+      "marketValue" : 2129,
+      "pick" : false
+    }, {
+      "kind" : "PLAYER",
+      "id" : "5859",
+      "name" : "A.J. Brown",
+      "position" : "WR",
+      "nflTeam" : "NE",
+      "age" : 29.5,
+      "marketValue" : 1816,
+      "pick" : false
+    } ],
+    "get" : [ {
+      "kind" : "PLAYER",
+      "id" : "9508",
+      "name" : "Tyjae Spears",
+      "position" : "RB",
+      "nflTeam" : "TEN",
+      "age" : 25.5,
+      "marketValue" : 543,
+      "pick" : false
+    }, {
+      "kind" : "PICK",
+      "id" : "pick:2027:1:7",
+      "name" : "2027 1st (Late)",
+      "position" : null,
+      "nflTeam" : null,
+      "age" : null,
+      "marketValue" : 2572,
+      "pick" : true
+    } ],
+    "positions" : [ "RB", "WR" ],
+    "mine" : {
+      "before" : 30408,
+      "after" : 30542,
+      "changePct" : 0.44,
+      "perSeasonChange" : [ -1852, 744, 855 ]
+    },
+    "partner" : {
+      "before" : 44586,
+      "after" : 45245,
+      "changePct" : 1.48,
+      "perSeasonChange" : [ 1614, -744, -855 ]
+    },
+    "fairness" : {
+      "giveValue" : 3945,
+      "getValue" : 3115,
+      "premium" : 166,
+      "bestAssetTo" : "you",
+      "waiverCredit" : 1126,
+      "rosterSpots" : 1,
+      "spotsFreedBy" : "you",
+      "waiverValue" : 1126,
+      "ratio" : 0.895
+    },
+    "partnerWindowFit" : 1.0,
+    "profileNudge" : -0.3,
+    "acceptance" : 2.18,
+    "score" : 1.36,
+    "reasons" : [ "They're contending and thin at RB (RB1 below the league median, the 10th-best RB room); Rhamondre Stevenson is spare on your roster.", "They're contending, and Rhamondre Stevenson (28) and A.J. Brown (29) help win now.", "You're retooling, and the 2027 1st (Late) fit the timeline.", "Window-weighted strength rises 0.4% for you and 1.5% for them.", "You get the best asset in the deal, worth a 166 consolidation premium, and you free a roster spot for a waiver pickup, worth 1,126; adjusted values are within 10%." ]
+  }, {
+    "id" : "8:12474>5872,9482",
+    "partnerRosterId" : 8,
+    "partnerTeamName" : "Team 7",
+    "partnerOwnerName" : "manager7",
+    "partnerTier" : "REBUILD",
+    "shape" : "1-for-2",
+    "give" : [ {
+      "kind" : "PLAYER",
+      "id" : "12474",
+      "name" : "Woody Marks",
+      "position" : "RB",
+      "nflTeam" : "HOU",
+      "age" : 26.0,
+      "marketValue" : 1613,
+      "pick" : false
+    } ],
+    "get" : [ {
+      "kind" : "PLAYER",
+      "id" : "5872",
+      "name" : "Deebo Samuel Sr.",
+      "position" : "WR",
+      "nflTeam" : "SF",
+      "age" : 30.9,
+      "marketValue" : 1279,
+      "pick" : false
+    }, {
+      "kind" : "PLAYER",
+      "id" : "9482",
+      "name" : "Michael Mayer",
+      "position" : "TE",
+      "nflTeam" : "LV",
+      "age" : 25.4,
+      "marketValue" : 1215,
+      "pick" : false
+    } ],
+    "positions" : [ "RB", "WR", "TE" ],
+    "mine" : {
+      "before" : 30408,
+      "after" : 30578,
+      "changePct" : 0.56,
+      "perSeasonChange" : [ 133, 179, 187 ]
+    },
+    "partner" : {
+      "before" : 23087,
+      "after" : 23519,
+      "changePct" : 1.87,
+      "perSeasonChange" : [ 189, 527, 416 ]
+    },
+    "fairness" : {
+      "giveValue" : 1613,
+      "getValue" : 2494,
+      "premium" : 125,
+      "bestAssetTo" : "partner",
+      "waiverCredit" : 1126,
+      "rosterSpots" : 1,
+      "spotsFreedBy" : "partner",
+      "waiverValue" : 1126,
+      "ratio" : 0.871
+    },
+    "partnerWindowFit" : 0.0,
+    "profileNudge" : 0.3,
+    "acceptance" : 2.17,
+    "score" : 1.343,
+    "reasons" : [ "They're rebuilding and thin at RB (RB1 below the league median, the 12th-best RB room); Woody Marks is spare on your roster.", "You're thin at WR (WR2 below the league median, the 8th-best WR room), and they can spare Deebo Samuel Sr..", "Window-weighted strength rises 0.6% for you and 1.9% for them.", "They get the best asset in the deal, worth a 125 consolidation premium, and they free a roster spot for a waiver pickup, worth 1,126; adjusted values are within 13%." ]
+  }, {
+    "id" : "12:12469,5859>13320,pick:2027:2:12",
     "partnerRosterId" : 12,
     "partnerTeamName" : "Team 8",
     "partnerOwnerName" : "manager8",
@@ -2147,23 +1906,23 @@
       "pick" : false
     }, {
       "kind" : "PLAYER",
-      "id" : "12474",
-      "name" : "Woody Marks",
+      "id" : "12469",
+      "name" : "Dylan Sampson",
       "position" : "RB",
-      "nflTeam" : "HOU",
-      "age" : 26.0,
-      "marketValue" : 1613,
+      "nflTeam" : "CLE",
+      "age" : 22.2,
+      "marketValue" : 1525,
       "pick" : false
     } ],
     "get" : [ {
-      "kind" : "PICK",
-      "id" : "pick:2028:1:12",
-      "name" : "2028 1st",
-      "position" : null,
-      "nflTeam" : null,
-      "age" : null,
-      "marketValue" : 2290,
-      "pick" : true
+      "kind" : "PLAYER",
+      "id" : "13320",
+      "name" : "Zachariah Branch",
+      "position" : "WR",
+      "nflTeam" : "ATL",
+      "age" : 22.7,
+      "marketValue" : 799,
+      "pick" : false
     }, {
       "kind" : "PICK",
       "id" : "pick:2027:2:12",
@@ -2177,105 +1936,39 @@
     "positions" : [ "RB", "WR" ],
     "mine" : {
       "before" : 30408,
-      "after" : 30827,
-      "changePct" : 1.38,
-      "perSeasonChange" : [ -524, 153, 1397 ]
+      "after" : 30549,
+      "changePct" : 0.46,
+      "perSeasonChange" : [ -359, 283, 337 ]
     },
     "partner" : {
       "before" : 38225,
-      "after" : 38353,
-      "changePct" : 0.34,
-      "perSeasonChange" : [ 524, -153, -1397 ]
+      "after" : 38322,
+      "changePct" : 0.25,
+      "perSeasonChange" : [ 359, -283, -337 ]
     },
     "fairness" : {
-      "giveValue" : 3429,
-      "getValue" : 3780,
-      "premium" : 178,
-      "bestAssetTo" : "you",
-      "ratio" : 0.866
-    },
-    "partnerWindowFit" : 1.0,
-    "profileNudge" : -0.3,
-    "acceptance" : 1.04,
-    "score" : 1.358,
-    "reasons" : [ "They're contending, and A.J. Brown (29) and Woody Marks (26) help win now.", "You're retooling, and the 2028 1st and the 2027 2nd (Late) fit the timeline.", "Window-weighted strength rises 1.4% for you and 0.3% for them.", "You get the best asset in the deal, worth a 178 consolidation premium; adjusted values are within 13%." ]
-  }, {
-    "id" : "5:10232,12469>8142,pick:2027:2:5",
-    "partnerRosterId" : 5,
-    "partnerTeamName" : "Team 6",
-    "partnerOwnerName" : "manager6",
-    "partnerTier" : "REBUILD",
-    "shape" : "2-for-2",
-    "give" : [ {
-      "kind" : "PLAYER",
-      "id" : "10232",
-      "name" : "Michael Wilson",
-      "position" : "WR",
-      "nflTeam" : "ARI",
-      "age" : 26.8,
-      "marketValue" : 2100,
-      "pick" : false
-    }, {
-      "kind" : "PLAYER",
-      "id" : "12469",
-      "name" : "Dylan Sampson",
-      "position" : "RB",
-      "nflTeam" : "CLE",
-      "age" : 22.2,
-      "marketValue" : 1525,
-      "pick" : false
-    } ],
-    "get" : [ {
-      "kind" : "PLAYER",
-      "id" : "8142",
-      "name" : "Alec Pierce",
-      "position" : "WR",
-      "nflTeam" : "IND",
-      "age" : 26.6,
-      "marketValue" : 1633,
-      "pick" : false
-    }, {
-      "kind" : "PICK",
-      "id" : "pick:2027:2:5",
-      "name" : "2027 2nd (Early)",
-      "position" : null,
-      "nflTeam" : null,
-      "age" : null,
-      "marketValue" : 2093,
-      "pick" : true
-    } ],
-    "positions" : [ "RB", "WR" ],
-    "mine" : {
-      "before" : 30408,
-      "after" : 30546,
-      "changePct" : 0.45,
-      "perSeasonChange" : [ -256, 271, 268 ]
-    },
-    "partner" : {
-      "before" : 22874,
-      "after" : 23034,
-      "changePct" : 0.7,
-      "perSeasonChange" : [ 538, 113, 121 ]
-    },
-    "fairness" : {
-      "giveValue" : 3625,
-      "getValue" : 3726,
-      "premium" : 3,
+      "giveValue" : 3341,
+      "getValue" : 2289,
+      "premium" : 122,
       "bestAssetTo" : "partner",
-      "ratio" : 0.974
+      "waiverCredit" : 1126,
+      "rosterSpots" : 1,
+      "spotsFreedBy" : "you",
+      "waiverValue" : 1126,
+      "ratio" : 0.986
     },
-    "partnerWindowFit" : 0.42,
+    "partnerWindowFit" : 0.54,
     "profileNudge" : -0.3,
-    "acceptance" : 0.82,
-    "score" : 1.341,
-    "reasons" : [ "They're rebuilding and thin at WR (WR1 below the league median, the 12th-best WR room); Michael Wilson is spare on your roster.", "You're thin at WR (WR2 below the league median, the 8th-best WR room), and they can spare Alec Pierce.", "They're rebuilding, and Dylan Sampson (22) fit the timeline.", "You're retooling, and the 2027 2nd (Early) fit the timeline.", "Window-weighted strength rises 0.5% for you and 0.7% for them.", "They get the best asset in the deal, worth a 3 consolidation premium; adjusted values are within 3%." ]
+    "acceptance" : 0.5,
+    "score" : 1.338,
+    "reasons" : [ "You're thin at WR (WR2 below the league median, the 8th-best WR room), and they can spare Zachariah Branch.", "They're contending, and A.J. Brown (29) help win now.", "You're retooling, and Zachariah Branch (22) and the 2027 2nd (Late) fit the timeline.", "Window-weighted strength rises 0.5% for you and 0.3% for them.", "They get the best asset in the deal, worth a 122 consolidation premium, and you free a roster spot for a waiver pickup, worth 1,126; adjusted values are within 1%." ]
   }, {
-    "id" : "2:7611,pick:2027:2:1>pick:2027:1:2,pick:2027:2:2",
-    "partnerRosterId" : 2,
-    "partnerTeamName" : "Team 3",
-    "partnerOwnerName" : "manager3",
+    "id" : "12:7611>11624,pick:2027:2:12",
+    "partnerRosterId" : 12,
+    "partnerTeamName" : "Team 8",
+    "partnerOwnerName" : "manager8",
     "partnerTier" : "CONTENDER",
-    "shape" : "2-for-2",
+    "shape" : "1-for-2",
     "give" : [ {
       "kind" : "PLAYER",
       "id" : "7611",
@@ -2285,28 +1978,19 @@
       "age" : 28.8,
       "marketValue" : 2129,
       "pick" : false
-    }, {
-      "kind" : "PICK",
-      "id" : "pick:2027:2:1",
-      "name" : "2027 2nd (Early)",
-      "position" : null,
-      "nflTeam" : null,
-      "age" : null,
-      "marketValue" : 2093,
-      "pick" : true
     } ],
     "get" : [ {
-      "kind" : "PICK",
-      "id" : "pick:2027:1:2",
-      "name" : "2027 1st (Late)",
-      "position" : null,
-      "nflTeam" : null,
-      "age" : null,
-      "marketValue" : 2572,
-      "pick" : true
+      "kind" : "PLAYER",
+      "id" : "11624",
+      "name" : "Xavier Worthy",
+      "position" : "WR",
+      "nflTeam" : "KC",
+      "age" : 23.6,
+      "marketValue" : 1047,
+      "pick" : false
     }, {
       "kind" : "PICK",
-      "id" : "pick:2027:2:2",
+      "id" : "pick:2027:2:12",
       "name" : "2027 2nd (Late)",
       "position" : null,
       "nflTeam" : null,
@@ -2314,31 +1998,35 @@
       "marketValue" : 1490,
       "pick" : true
     } ],
-    "positions" : [ "RB" ],
+    "positions" : [ "RB", "WR" ],
     "mine" : {
       "before" : 30408,
-      "after" : 30509,
-      "changePct" : 0.33,
-      "perSeasonChange" : [ -1677, 657, 735 ]
+      "after" : 30521,
+      "changePct" : 0.37,
+      "perSeasonChange" : [ -1558, 632, 712 ]
     },
     "partner" : {
-      "before" : 39612,
-      "after" : 39839,
-      "changePct" : 0.57,
-      "perSeasonChange" : [ 829, -657, -735 ]
+      "before" : 38225,
+      "after" : 38513,
+      "changePct" : 0.75,
+      "perSeasonChange" : [ 915, -632, -712 ]
     },
     "fairness" : {
-      "giveValue" : 4222,
-      "getValue" : 4062,
-      "premium" : 166,
-      "bestAssetTo" : "you",
-      "ratio" : 0.999
+      "giveValue" : 2129,
+      "getValue" : 2537,
+      "premium" : 240,
+      "bestAssetTo" : "partner",
+      "waiverCredit" : 0,
+      "rosterSpots" : 0,
+      "spotsFreedBy" : null,
+      "waiverValue" : 1126,
+      "ratio" : 0.934
     },
-    "partnerWindowFit" : 0.01,
+    "partnerWindowFit" : 1.0,
     "profileNudge" : -0.3,
-    "acceptance" : 0.28,
-    "score" : 1.266,
-    "reasons" : [ "You're retooling, and the 2027 1st (Late) and the 2027 2nd (Late) fit the timeline.", "Window-weighted strength rises 0.3% for you and 0.6% for them.", "You get the best asset in the deal, worth a 166 consolidation premium; adjusted values are even." ]
+    "acceptance" : 1.45,
+    "score" : 1.316,
+    "reasons" : [ "You're thin at WR (WR2 below the league median, the 8th-best WR room), and they can spare Xavier Worthy.", "They're contending, and Rhamondre Stevenson (28) helps win now.", "You're retooling, and Xavier Worthy (23) and the 2027 2nd (Late) fit the timeline.", "Window-weighted strength rises 0.4% for you and 0.8% for them.", "They get the best asset in the deal, worth a 240 consolidation premium; adjusted values are within 7%." ]
   }, {
     "id" : "5:12469,pick:2028:1:1>11625,pick:2027:2:5",
     "partnerRosterId" : 5,
@@ -2402,6 +2090,10 @@
       "getValue" : 3351,
       "premium" : 74,
       "bestAssetTo" : "partner",
+      "waiverCredit" : 0,
+      "rosterSpots" : 0,
+      "spotsFreedBy" : null,
+      "waiverValue" : 1126,
       "ratio" : 0.862
     },
     "partnerWindowFit" : 1.0,
@@ -2410,75 +2102,79 @@
     "score" : 1.203,
     "reasons" : [ "They're rebuilding and thin at RB (RB1 below the league median, the 11th-best RB room); Dylan Sampson is spare on your roster.", "You're thin at WR (WR2 below the league median, the 8th-best WR room), and they can spare Adonai Mitchell.", "They're rebuilding, and Dylan Sampson (22) and the 2028 1st fit the timeline.", "You're retooling, and Adonai Mitchell (24) and the 2027 2nd (Early) fit the timeline.", "Window-weighted strength rises 1.1% for you and 0.5% for them.", "They get the best asset in the deal, worth a 74 consolidation premium; adjusted values are within 14%." ]
   }, {
-    "id" : "5:10232,pick:2028:2:1>13349,pick:2027:2:5",
-    "partnerRosterId" : 5,
-    "partnerTeamName" : "Team 6",
-    "partnerOwnerName" : "manager6",
-    "partnerTier" : "REBUILD",
+    "id" : "2:12474,7611>2216,pick:2027:2:2",
+    "partnerRosterId" : 2,
+    "partnerTeamName" : "Team 3",
+    "partnerOwnerName" : "manager3",
+    "partnerTier" : "CONTENDER",
     "shape" : "2-for-2",
     "give" : [ {
       "kind" : "PLAYER",
-      "id" : "10232",
-      "name" : "Michael Wilson",
-      "position" : "WR",
-      "nflTeam" : "ARI",
-      "age" : 26.8,
-      "marketValue" : 2100,
+      "id" : "7611",
+      "name" : "Rhamondre Stevenson",
+      "position" : "RB",
+      "nflTeam" : "NE",
+      "age" : 28.8,
+      "marketValue" : 2129,
       "pick" : false
     }, {
-      "kind" : "PICK",
-      "id" : "pick:2028:2:1",
-      "name" : "2028 2nd",
-      "position" : null,
-      "nflTeam" : null,
-      "age" : null,
-      "marketValue" : 1437,
-      "pick" : true
+      "kind" : "PLAYER",
+      "id" : "12474",
+      "name" : "Woody Marks",
+      "position" : "RB",
+      "nflTeam" : "HOU",
+      "age" : 26.0,
+      "marketValue" : 1613,
+      "pick" : false
     } ],
     "get" : [ {
       "kind" : "PLAYER",
-      "id" : "13349",
-      "name" : "Eli Stowers",
-      "position" : "TE",
-      "nflTeam" : "PHI",
-      "age" : 23.7,
-      "marketValue" : 1326,
+      "id" : "2216",
+      "name" : "Mike Evans",
+      "position" : "WR",
+      "nflTeam" : "SF",
+      "age" : 33.3,
+      "marketValue" : 1709,
       "pick" : false
     }, {
       "kind" : "PICK",
-      "id" : "pick:2027:2:5",
-      "name" : "2027 2nd (Early)",
+      "id" : "pick:2027:2:2",
+      "name" : "2027 2nd (Late)",
       "position" : null,
       "nflTeam" : null,
       "age" : null,
-      "marketValue" : 2093,
+      "marketValue" : 1490,
       "pick" : true
     } ],
-    "positions" : [ "WR", "TE" ],
+    "positions" : [ "RB", "WR" ],
     "mine" : {
       "before" : 30408,
-      "after" : 30525,
-      "changePct" : 0.39,
-      "perSeasonChange" : [ -77, 541, -228 ]
+      "after" : 30597,
+      "changePct" : 0.62,
+      "perSeasonChange" : [ -580, 410, 486 ]
     },
     "partner" : {
-      "before" : 22874,
-      "after" : 22946,
-      "changePct" : 0.31,
-      "perSeasonChange" : [ 252, -369, 320 ]
+      "before" : 39612,
+      "after" : 39788,
+      "changePct" : 0.44,
+      "perSeasonChange" : [ 580, -410, -486 ]
     },
     "fairness" : {
-      "giveValue" : 3537,
-      "getValue" : 3419,
-      "premium" : 3,
+      "giveValue" : 3742,
+      "getValue" : 3199,
+      "premium" : 158,
       "bestAssetTo" : "partner",
-      "ratio" : 0.966
+      "waiverCredit" : 1126,
+      "rosterSpots" : 1,
+      "spotsFreedBy" : "you",
+      "waiverValue" : 1126,
+      "ratio" : 0.902
     },
-    "partnerWindowFit" : 0.41,
+    "partnerWindowFit" : 1.0,
     "profileNudge" : -0.3,
-    "acceptance" : 0.42,
-    "score" : 1.148,
-    "reasons" : [ "They're rebuilding and thin at WR (WR1 below the league median, the 12th-best WR room); Michael Wilson is spare on your roster.", "They're rebuilding, and the 2028 2nd fit the timeline.", "You're retooling, and Eli Stowers (23) and the 2027 2nd (Early) fit the timeline.", "Window-weighted strength rises 0.4% for you and 0.3% for them.", "They get the best asset in the deal, worth a 3 consolidation premium; adjusted values are within 3%." ]
+    "acceptance" : 1.14,
+    "score" : 1.187,
+    "reasons" : [ "You're thin at WR (WR2 below the league median, the 8th-best WR room), and they have the 2nd-best WR room with 1 startable backup, so they can spare Mike Evans.", "They're contending, and Rhamondre Stevenson (28) and Woody Marks (26) help win now.", "Window-weighted strength rises 0.6% for you and 0.4% for them.", "They get the best asset in the deal, worth a 158 consolidation premium, and you free a roster spot for a waiver pickup, worth 1,126; adjusted values are within 10%." ]
   }, {
     "id" : "11:12469,pick:2028:2:1>13301,13417",
     "partnerRosterId" : 11,
@@ -2542,30 +2238,99 @@
       "getValue" : 3426,
       "premium" : 103,
       "bestAssetTo" : "you",
-      "ratio" : 0.839
+      "waiverCredit" : 1126,
+      "rosterSpots" : 1,
+      "spotsFreedBy" : "partner",
+      "waiverValue" : 1126,
+      "ratio" : 0.863
     },
     "partnerWindowFit" : 1.0,
     "profileNudge" : 0.5,
     "acceptance" : 1.95,
-    "score" : 1.057,
-    "reasons" : [ "They're rebuilding and thin at RB (RB2 below the league median, the 9th-best RB room); Dylan Sampson is spare on your roster.", "You're thin at WR (WR2 below the league median, the 8th-best WR room), and they can spare Antonio Williams.", "They're rebuilding, and Dylan Sampson (22) and the 2028 2nd fit the timeline.", "You're retooling, and Antonio Williams (22) and De'Zhaun Stribling (24) fit the timeline.", "Window-weighted strength rises 0.4% for you and 0.4% for them.", "You get the best asset in the deal, worth a 103 consolidation premium; adjusted values are within 16%.", "They're one of the league's active traders (2.0 trades a season).", "They've traded for 3 picks before." ]
+    "score" : 1.177,
+    "reasons" : [ "They're rebuilding and thin at RB (RB2 below the league median, the 9th-best RB room); Dylan Sampson is spare on your roster.", "You're thin at WR (WR2 below the league median, the 8th-best WR room), and they can spare Antonio Williams.", "They're rebuilding, and Dylan Sampson (22) and the 2028 2nd fit the timeline.", "You're retooling, and Antonio Williams (22) and De'Zhaun Stribling (24) fit the timeline.", "Window-weighted strength rises 0.4% for you and 0.4% for them.", "You get the best asset in the deal, worth a 103 consolidation premium, and they free a roster spot for a waiver pickup, worth 1,126; adjusted values are within 14%.", "They're one of the league's active traders (2.0 trades a season).", "They've traded for 3 picks before." ]
   }, {
-    "id" : "8:12469,12474>13293,pick:2028:1:8",
-    "partnerRosterId" : 8,
-    "partnerTeamName" : "Team 7",
-    "partnerOwnerName" : "manager7",
+    "id" : "5:10232,pick:2028:2:1>13349,pick:2027:2:5",
+    "partnerRosterId" : 5,
+    "partnerTeamName" : "Team 6",
+    "partnerOwnerName" : "manager6",
     "partnerTier" : "REBUILD",
     "shape" : "2-for-2",
     "give" : [ {
       "kind" : "PLAYER",
-      "id" : "12474",
-      "name" : "Woody Marks",
-      "position" : "RB",
-      "nflTeam" : "HOU",
-      "age" : 26.0,
-      "marketValue" : 1613,
+      "id" : "10232",
+      "name" : "Michael Wilson",
+      "position" : "WR",
+      "nflTeam" : "ARI",
+      "age" : 26.8,
+      "marketValue" : 2100,
       "pick" : false
     }, {
+      "kind" : "PICK",
+      "id" : "pick:2028:2:1",
+      "name" : "2028 2nd",
+      "position" : null,
+      "nflTeam" : null,
+      "age" : null,
+      "marketValue" : 1437,
+      "pick" : true
+    } ],
+    "get" : [ {
+      "kind" : "PLAYER",
+      "id" : "13349",
+      "name" : "Eli Stowers",
+      "position" : "TE",
+      "nflTeam" : "PHI",
+      "age" : 23.7,
+      "marketValue" : 1326,
+      "pick" : false
+    }, {
+      "kind" : "PICK",
+      "id" : "pick:2027:2:5",
+      "name" : "2027 2nd (Early)",
+      "position" : null,
+      "nflTeam" : null,
+      "age" : null,
+      "marketValue" : 2093,
+      "pick" : true
+    } ],
+    "positions" : [ "WR", "TE" ],
+    "mine" : {
+      "before" : 30408,
+      "after" : 30525,
+      "changePct" : 0.39,
+      "perSeasonChange" : [ -77, 541, -228 ]
+    },
+    "partner" : {
+      "before" : 22874,
+      "after" : 22946,
+      "changePct" : 0.31,
+      "perSeasonChange" : [ 252, -369, 320 ]
+    },
+    "fairness" : {
+      "giveValue" : 3537,
+      "getValue" : 3419,
+      "premium" : 3,
+      "bestAssetTo" : "partner",
+      "waiverCredit" : 0,
+      "rosterSpots" : 0,
+      "spotsFreedBy" : null,
+      "waiverValue" : 1126,
+      "ratio" : 0.966
+    },
+    "partnerWindowFit" : 0.41,
+    "profileNudge" : -0.3,
+    "acceptance" : 0.42,
+    "score" : 1.148,
+    "reasons" : [ "They're rebuilding and thin at WR (WR1 below the league median, the 12th-best WR room); Michael Wilson is spare on your roster.", "They're rebuilding, and the 2028 2nd fit the timeline.", "You're retooling, and Eli Stowers (23) and the 2027 2nd (Early) fit the timeline.", "Window-weighted strength rises 0.4% for you and 0.3% for them.", "They get the best asset in the deal, worth a 3 consolidation premium; adjusted values are within 3%." ]
+  }, {
+    "id" : "5:12469,pick:2028:2:1>pick:2027:2:5",
+    "partnerRosterId" : 5,
+    "partnerTeamName" : "Team 6",
+    "partnerOwnerName" : "manager6",
+    "partnerTier" : "REBUILD",
+    "shape" : "2-for-1",
+    "give" : [ {
       "kind" : "PLAYER",
       "id" : "12469",
       "name" : "Dylan Sampson",
@@ -2574,51 +2339,129 @@
       "age" : 22.2,
       "marketValue" : 1525,
       "pick" : false
-    } ],
-    "get" : [ {
-      "kind" : "PLAYER",
-      "id" : "13293",
-      "name" : "Ja'Kobi Lane",
-      "position" : "WR",
-      "nflTeam" : "BAL",
-      "age" : 22.6,
-      "marketValue" : 1244,
-      "pick" : false
     }, {
       "kind" : "PICK",
-      "id" : "pick:2028:1:8",
-      "name" : "2028 1st",
+      "id" : "pick:2028:2:1",
+      "name" : "2028 2nd",
       "position" : null,
       "nflTeam" : null,
       "age" : null,
-      "marketValue" : 2290,
+      "marketValue" : 1437,
       "pick" : true
     } ],
-    "positions" : [ "RB", "WR" ],
+    "get" : [ {
+      "kind" : "PICK",
+      "id" : "pick:2027:2:5",
+      "name" : "2027 2nd (Early)",
+      "position" : null,
+      "nflTeam" : null,
+      "age" : null,
+      "marketValue" : 2093,
+      "pick" : true
+    } ],
+    "positions" : [ "RB" ],
     "mine" : {
       "before" : 30408,
-      "after" : 30486,
-      "changePct" : 0.26,
-      "perSeasonChange" : [ -378, -330, 870 ]
+      "after" : 30655,
+      "changePct" : 0.81,
+      "perSeasonChange" : [ -209, 735, 16 ]
     },
     "partner" : {
-      "before" : 23087,
-      "after" : 23660,
-      "changePct" : 2.48,
-      "perSeasonChange" : [ 1442, 1252, -17 ]
+      "before" : 22874,
+      "after" : 22993,
+      "changePct" : 0.52,
+      "perSeasonChange" : [ 380, -354, 372 ]
     },
     "fairness" : {
-      "giveValue" : 3138,
-      "getValue" : 3534,
-      "premium" : 254,
+      "giveValue" : 2962,
+      "getValue" : 2093,
+      "premium" : 213,
       "bestAssetTo" : "you",
-      "ratio" : 0.828
+      "waiverCredit" : 1126,
+      "rosterSpots" : 1,
+      "spotsFreedBy" : "you",
+      "waiverValue" : 1126,
+      "ratio" : 0.863
     },
-    "partnerWindowFit" : 0.49,
-    "profileNudge" : 0.43,
-    "acceptance" : 3.4,
-    "score" : 0.979,
-    "reasons" : [ "They're rebuilding and thin at RB (RB1 below the league median, the 12th-best RB room); Woody Marks is spare on your roster.", "You're thin at WR (WR2 below the league median, the 8th-best WR room), and they can spare Ja'Kobi Lane.", "They're rebuilding, and Dylan Sampson (22) fit the timeline.", "You're retooling, and Ja'Kobi Lane (22) and the 2028 1st fit the timeline.", "Window-weighted strength rises 0.3% for you and 2.5% for them.", "You get the best asset in the deal, worth a 254 consolidation premium; adjusted values are within 17%.", "They've sold 2 picks before." ]
+    "partnerWindowFit" : 1.0,
+    "profileNudge" : -0.3,
+    "acceptance" : 1.22,
+    "score" : 1.087,
+    "reasons" : [ "They're rebuilding and thin at RB (RB1 below the league median, the 11th-best RB room); Dylan Sampson is spare on your roster.", "They're rebuilding, and Dylan Sampson (22) and the 2028 2nd fit the timeline.", "You're retooling, and the 2027 2nd (Early) fits the timeline.", "Window-weighted strength rises 0.8% for you and 0.5% for them.", "You get the best asset in the deal, worth a 213 consolidation premium, and you free a roster spot for a waiver pickup, worth 1,126; adjusted values are within 14%." ]
+  }, {
+    "id" : "12:5859,7611>4993,pick:2027:1:12",
+    "partnerRosterId" : 12,
+    "partnerTeamName" : "Team 8",
+    "partnerOwnerName" : "manager8",
+    "partnerTier" : "CONTENDER",
+    "shape" : "2-for-2",
+    "give" : [ {
+      "kind" : "PLAYER",
+      "id" : "7611",
+      "name" : "Rhamondre Stevenson",
+      "position" : "RB",
+      "nflTeam" : "NE",
+      "age" : 28.8,
+      "marketValue" : 2129,
+      "pick" : false
+    }, {
+      "kind" : "PLAYER",
+      "id" : "5859",
+      "name" : "A.J. Brown",
+      "position" : "WR",
+      "nflTeam" : "NE",
+      "age" : 29.5,
+      "marketValue" : 1816,
+      "pick" : false
+    } ],
+    "get" : [ {
+      "kind" : "PLAYER",
+      "id" : "4993",
+      "name" : "Mike Gesicki",
+      "position" : "TE",
+      "nflTeam" : "CIN",
+      "age" : 31.2,
+      "marketValue" : 832,
+      "pick" : false
+    }, {
+      "kind" : "PICK",
+      "id" : "pick:2027:1:12",
+      "name" : "2027 1st (Late)",
+      "position" : null,
+      "nflTeam" : null,
+      "age" : null,
+      "marketValue" : 2572,
+      "pick" : true
+    } ],
+    "positions" : [ "RB", "WR", "TE" ],
+    "mine" : {
+      "before" : 30408,
+      "after" : 30588,
+      "changePct" : 0.59,
+      "perSeasonChange" : [ -1779, 784, 888 ]
+    },
+    "partner" : {
+      "before" : 38225,
+      "after" : 38582,
+      "changePct" : 0.94,
+      "perSeasonChange" : [ 1136, -784, -888 ]
+    },
+    "fairness" : {
+      "giveValue" : 3945,
+      "getValue" : 3404,
+      "premium" : 166,
+      "bestAssetTo" : "you",
+      "waiverCredit" : 1126,
+      "rosterSpots" : 1,
+      "spotsFreedBy" : "you",
+      "waiverValue" : 1126,
+      "ratio" : 0.84
+    },
+    "partnerWindowFit" : 1.0,
+    "profileNudge" : -0.3,
+    "acceptance" : 1.64,
+    "score" : 1.012,
+    "reasons" : [ "They're contending, and Rhamondre Stevenson (28) and A.J. Brown (29) help win now.", "You're retooling, and the 2027 1st (Late) fit the timeline.", "Window-weighted strength rises 0.6% for you and 0.9% for them.", "You get the best asset in the deal, worth a 166 consolidation premium, and you free a roster spot for a waiver pickup, worth 1,126; adjusted values are within 16%." ]
   }, {
     "id" : "8:12474,pick:2028:2:1>8126,pick:2028:1:8",
     "partnerRosterId" : 8,
@@ -2682,6 +2525,10 @@
       "getValue" : 3489,
       "premium" : 254,
       "bestAssetTo" : "you",
+      "waiverCredit" : 0,
+      "rosterSpots" : 0,
+      "spotsFreedBy" : null,
+      "waiverValue" : 1126,
       "ratio" : 0.815
     },
     "partnerWindowFit" : 0.47,
@@ -2690,20 +2537,20 @@
     "score" : 0.941,
     "reasons" : [ "They're rebuilding and thin at RB (RB1 below the league median, the 12th-best RB room); Woody Marks is spare on your roster.", "You're thin at WR (WR2 below the league median, the 8th-best WR room), and they can spare Wan'Dale Robinson.", "They're rebuilding, and the 2028 2nd fit the timeline.", "You're retooling, and the 2028 1st fit the timeline.", "Window-weighted strength rises 0.3% for you and 2.0% for them.", "You get the best asset in the deal, worth a 254 consolidation premium; adjusted values are within 19%." ]
   }, {
-    "id" : "5:10232,11603>11610,pick:2027:2:5",
-    "partnerRosterId" : 5,
-    "partnerTeamName" : "Team 6",
-    "partnerOwnerName" : "manager6",
-    "partnerTier" : "REBUILD",
-    "shape" : "2-for-2",
+    "id" : "4:11603,5859>pick:2027:2:4",
+    "partnerRosterId" : 4,
+    "partnerTeamName" : "Team 14",
+    "partnerOwnerName" : "manager14",
+    "partnerTier" : "CONTENDER",
+    "shape" : "2-for-1",
     "give" : [ {
       "kind" : "PLAYER",
-      "id" : "10232",
-      "name" : "Michael Wilson",
+      "id" : "5859",
+      "name" : "A.J. Brown",
       "position" : "WR",
-      "nflTeam" : "ARI",
-      "age" : 26.8,
-      "marketValue" : 2100,
+      "nflTeam" : "NE",
+      "age" : 29.5,
+      "marketValue" : 1816,
       "pick" : false
     }, {
       "kind" : "PLAYER",
@@ -2716,127 +2563,52 @@
       "pick" : false
     } ],
     "get" : [ {
-      "kind" : "PLAYER",
-      "id" : "11610",
-      "name" : "Malik Washington",
-      "position" : "WR",
-      "nflTeam" : "MIA",
-      "age" : 25.9,
-      "marketValue" : 997,
-      "pick" : false
-    }, {
       "kind" : "PICK",
-      "id" : "pick:2027:2:5",
-      "name" : "2027 2nd (Early)",
+      "id" : "pick:2027:2:4",
+      "name" : "2027 2nd (Late)",
       "position" : null,
       "nflTeam" : null,
       "age" : null,
-      "marketValue" : 2093,
+      "marketValue" : 1490,
       "pick" : true
     } ],
     "positions" : [ "WR", "TE" ],
     "mine" : {
       "before" : 30408,
-      "after" : 30499,
-      "changePct" : 0.3,
-      "perSeasonChange" : [ -233, 225, 169 ]
+      "after" : 30487,
+      "changePct" : 0.26,
+      "perSeasonChange" : [ -353, 199, 249 ]
     },
     "partner" : {
-      "before" : 22874,
-      "after" : 22937,
-      "changePct" : 0.28,
-      "perSeasonChange" : [ 407, 20, 29 ]
+      "before" : 47124,
+      "after" : 47250,
+      "changePct" : 0.27,
+      "perSeasonChange" : [ 353, -199, -249 ]
     },
     "fairness" : {
-      "giveValue" : 3224,
-      "getValue" : 3090,
-      "premium" : 3,
+      "giveValue" : 2940,
+      "getValue" : 1490,
+      "premium" : 122,
       "bestAssetTo" : "partner",
-      "ratio" : 0.958
+      "waiverCredit" : 2250,
+      "rosterSpots" : 2,
+      "spotsFreedBy" : "you",
+      "waiverValue" : 1126,
+      "ratio" : 0.819
     },
-    "partnerWindowFit" : 0.0,
-    "profileNudge" : -0.3,
-    "acceptance" : -0.02,
-    "score" : 0.931,
-    "reasons" : [ "They're rebuilding and thin at WR (WR1 below the league median, the 12th-best WR room); Michael Wilson is spare on your roster.", "You're thin at WR (WR2 below the league median, the 8th-best WR room), and they can spare Malik Washington.", "You're retooling, and the 2027 2nd (Early) fit the timeline.", "Window-weighted strength rises 0.3% for you and 0.3% for them.", "They get the best asset in the deal, worth a 3 consolidation premium; adjusted values are within 4%." ]
+    "partnerWindowFit" : 1.0,
+    "profileNudge" : 0.3,
+    "acceptance" : 1.57,
+    "score" : 0.694,
+    "reasons" : [ "They're contending and thin at TE (TE below the league median, the 11th-best TE room); AJ Barner is spare on your roster.", "They're contending, and A.J. Brown (29) and AJ Barner (24) help win now.", "You're retooling, and the 2027 2nd (Late) fits the timeline.", "Window-weighted strength rises 0.3% for you and 0.3% for them.", "They get the best asset in the deal, worth a 122 consolidation premium, and you free 2 roster spots for a waiver pickup, worth 2,250; adjusted values are within 18%." ]
   }, {
-    "id" : "5:12469>12718,9225",
+    "id" : "5:13285>11729,12718",
     "partnerRosterId" : 5,
     "partnerTeamName" : "Team 6",
     "partnerOwnerName" : "manager6",
     "partnerTier" : "REBUILD",
     "shape" : "1-for-2",
     "give" : [ {
-      "kind" : "PLAYER",
-      "id" : "12469",
-      "name" : "Dylan Sampson",
-      "position" : "RB",
-      "nflTeam" : "CLE",
-      "age" : 22.2,
-      "marketValue" : 1525,
-      "pick" : false
-    } ],
-    "get" : [ {
-      "kind" : "PLAYER",
-      "id" : "12718",
-      "name" : "Konata Mumpfield",
-      "position" : "WR",
-      "nflTeam" : "LAR",
-      "age" : 24.1,
-      "marketValue" : 1051,
-      "pick" : false
-    }, {
-      "kind" : "PLAYER",
-      "id" : "9225",
-      "name" : "Tank Bigsby",
-      "position" : "RB",
-      "nflTeam" : "PHI",
-      "age" : 24.3,
-      "marketValue" : 987,
-      "pick" : false
-    } ],
-    "positions" : [ "RB", "WR" ],
-    "mine" : {
-      "before" : 30408,
-      "after" : 30491,
-      "changePct" : 0.27,
-      "perSeasonChange" : [ 43, 100, 92 ]
-    },
-    "partner" : {
-      "before" : 22874,
-      "after" : 23148,
-      "changePct" : 1.2,
-      "perSeasonChange" : [ 128, 281, 296 ]
-    },
-    "fairness" : {
-      "giveValue" : 1525,
-      "getValue" : 2038,
-      "premium" : 178,
-      "bestAssetTo" : "partner",
-      "ratio" : 0.836
-    },
-    "partnerWindowFit" : 1.0,
-    "profileNudge" : -0.3,
-    "acceptance" : 1.9,
-    "score" : 0.884,
-    "reasons" : [ "They're rebuilding and thin at RB (RB1 below the league median, the 11th-best RB room); Dylan Sampson is spare on your roster.", "You're thin at WR (WR2 below the league median, the 8th-best WR room), and they can spare Konata Mumpfield.", "They're rebuilding, and Dylan Sampson (22) fits the timeline.", "You're retooling, and Konata Mumpfield (24) and Tank Bigsby (24) fit the timeline.", "Window-weighted strength rises 0.3% for you and 1.2% for them.", "They get the best asset in the deal, worth a 178 consolidation premium; adjusted values are within 16%." ]
-  }, {
-    "id" : "10:12469,13285>pick:2027:3:10,pick:2028:2:10",
-    "partnerRosterId" : 10,
-    "partnerTeamName" : "Team 11",
-    "partnerOwnerName" : "manager11",
-    "partnerTier" : "FRINGE",
-    "shape" : "2-for-2",
-    "give" : [ {
-      "kind" : "PLAYER",
-      "id" : "12469",
-      "name" : "Dylan Sampson",
-      "position" : "RB",
-      "nflTeam" : "CLE",
-      "age" : 22.2,
-      "marketValue" : 1525,
-      "pick" : false
-    }, {
       "kind" : "PLAYER",
       "id" : "13285",
       "name" : "Malachi Fields",
@@ -2847,49 +2619,201 @@
       "pick" : false
     } ],
     "get" : [ {
-      "kind" : "PICK",
-      "id" : "pick:2028:2:10",
-      "name" : "2028 2nd",
-      "position" : null,
-      "nflTeam" : null,
-      "age" : null,
-      "marketValue" : 1437,
-      "pick" : true
+      "kind" : "PLAYER",
+      "id" : "11729",
+      "name" : "Sione Vaki",
+      "position" : "RB",
+      "nflTeam" : "DET",
+      "age" : 25.4,
+      "marketValue" : 1148,
+      "pick" : false
     }, {
-      "kind" : "PICK",
-      "id" : "pick:2027:3:10",
-      "name" : "2027 3rd (Mid)",
-      "position" : null,
-      "nflTeam" : null,
-      "age" : null,
-      "marketValue" : 1120,
-      "pick" : true
+      "kind" : "PLAYER",
+      "id" : "12718",
+      "name" : "Konata Mumpfield",
+      "position" : "WR",
+      "nflTeam" : "LAR",
+      "age" : 24.1,
+      "marketValue" : 1051,
+      "pick" : false
     } ],
     "positions" : [ "RB", "WR" ],
     "mine" : {
       "before" : 30408,
-      "after" : 30510,
-      "changePct" : 0.34,
-      "perSeasonChange" : [ -409, -60, 653 ]
+      "after" : 30520,
+      "changePct" : 0.37,
+      "perSeasonChange" : [ 135, 124, 84 ]
     },
     "partner" : {
-      "before" : 33222,
-      "after" : 33332,
-      "changePct" : 0.33,
-      "perSeasonChange" : [ 409, 60, -473 ]
+      "before" : 22874,
+      "after" : 22943,
+      "changePct" : 0.3,
+      "perSeasonChange" : [ -63, 35, 115 ]
     },
     "fairness" : {
-      "giveValue" : 3025,
-      "getValue" : 2557,
-      "premium" : 33,
+      "giveValue" : 1500,
+      "getValue" : 2199,
+      "premium" : 132,
       "bestAssetTo" : "partner",
-      "ratio" : 0.836
+      "waiverCredit" : 1051,
+      "rosterSpots" : 1,
+      "spotsFreedBy" : "partner",
+      "waiverValue" : 1126,
+      "ratio" : 0.82
     },
-    "partnerWindowFit" : 0.0,
+    "partnerWindowFit" : 1.0,
     "profileNudge" : -0.3,
-    "acceptance" : 0.03,
-    "score" : 0.359,
-    "reasons" : [ "They're on the playoff fringe and thin at WR (WR2 below the league median, the 9th-best WR room); Malachi Fields is spare on your roster.", "You're retooling, and the 2028 2nd and the 2027 3rd (Mid) fit the timeline.", "Window-weighted strength rises 0.3% for you and 0.3% for them.", "They get the best asset in the deal, worth a 33 consolidation premium; adjusted values are within 16%." ]
+    "acceptance" : 1.0,
+    "score" : 0.584,
+    "reasons" : [ "They're rebuilding and thin at WR (WR1 below the league median, the 12th-best WR room); Malachi Fields is spare on your roster.", "You're thin at WR (WR2 below the league median, the 8th-best WR room), and they can spare Konata Mumpfield.", "They're rebuilding, and Malachi Fields (23) fits the timeline.", "You're retooling, and Konata Mumpfield (24) fit the timeline.", "Window-weighted strength rises 0.4% for you and 0.3% for them.", "They get the best asset in the deal, worth a 132 consolidation premium, and they free a roster spot for a waiver pickup, worth 1,051; adjusted values are within 18%." ]
+  }, {
+    "id" : "2:7611,pick:2027:2:1>12534,pick:2027:1:2",
+    "partnerRosterId" : 2,
+    "partnerTeamName" : "Team 3",
+    "partnerOwnerName" : "manager3",
+    "partnerTier" : "CONTENDER",
+    "shape" : "2-for-2",
+    "give" : [ {
+      "kind" : "PLAYER",
+      "id" : "7611",
+      "name" : "Rhamondre Stevenson",
+      "position" : "RB",
+      "nflTeam" : "NE",
+      "age" : 28.8,
+      "marketValue" : 2129,
+      "pick" : false
+    }, {
+      "kind" : "PICK",
+      "id" : "pick:2027:2:1",
+      "name" : "2027 2nd (Early)",
+      "position" : null,
+      "nflTeam" : null,
+      "age" : null,
+      "marketValue" : 2093,
+      "pick" : true
+    } ],
+    "get" : [ {
+      "kind" : "PLAYER",
+      "id" : "12534",
+      "name" : "Kyle Monangai",
+      "position" : "RB",
+      "nflTeam" : "CHI",
+      "age" : 24.5,
+      "marketValue" : 2149,
+      "pick" : false
+    }, {
+      "kind" : "PICK",
+      "id" : "pick:2027:1:2",
+      "name" : "2027 1st (Late)",
+      "position" : null,
+      "nflTeam" : null,
+      "age" : null,
+      "marketValue" : 2572,
+      "pick" : true
+    } ],
+    "positions" : [ "RB" ],
+    "mine" : {
+      "before" : 30408,
+      "after" : 30561,
+      "changePct" : 0.5,
+      "perSeasonChange" : [ -722, 381, 518 ]
+    },
+    "partner" : {
+      "before" : 39612,
+      "after" : 39713,
+      "changePct" : 0.25,
+      "perSeasonChange" : [ 404, -342, -386 ]
+    },
+    "fairness" : {
+      "giveValue" : 4222,
+      "getValue" : 4721,
+      "premium" : 166,
+      "bestAssetTo" : "you",
+      "waiverCredit" : 0,
+      "rosterSpots" : 0,
+      "spotsFreedBy" : null,
+      "waiverValue" : 1126,
+      "ratio" : 0.864
+    },
+    "partnerWindowFit" : 0.01,
+    "profileNudge" : -0.3,
+    "acceptance" : -0.04,
+    "score" : 0.584,
+    "reasons" : [ "You're retooling, and Kyle Monangai (24) and the 2027 1st (Late) fit the timeline.", "Window-weighted strength rises 0.5% for you and 0.3% for them.", "You get the best asset in the deal, worth a 166 consolidation premium; adjusted values are within 14%." ]
+  }, {
+    "id" : "2:12504,7611>12534,13311",
+    "partnerRosterId" : 2,
+    "partnerTeamName" : "Team 3",
+    "partnerOwnerName" : "manager3",
+    "partnerTier" : "CONTENDER",
+    "shape" : "2-for-2",
+    "give" : [ {
+      "kind" : "PLAYER",
+      "id" : "7611",
+      "name" : "Rhamondre Stevenson",
+      "position" : "RB",
+      "nflTeam" : "NE",
+      "age" : 28.8,
+      "marketValue" : 2129,
+      "pick" : false
+    }, {
+      "kind" : "PLAYER",
+      "id" : "12504",
+      "name" : "Kaleb Johnson",
+      "position" : "RB",
+      "nflTeam" : "GB",
+      "age" : 23.3,
+      "marketValue" : 577,
+      "pick" : false
+    } ],
+    "get" : [ {
+      "kind" : "PLAYER",
+      "id" : "12534",
+      "name" : "Kyle Monangai",
+      "position" : "RB",
+      "nflTeam" : "CHI",
+      "age" : 24.5,
+      "marketValue" : 2149,
+      "pick" : false
+    }, {
+      "kind" : "PLAYER",
+      "id" : "13311",
+      "name" : "Chris Bell",
+      "position" : "WR",
+      "nflTeam" : "MIA",
+      "age" : 22.5,
+      "marketValue" : 1202,
+      "pick" : false
+    } ],
+    "positions" : [ "RB", "WR" ],
+    "mine" : {
+      "before" : 30408,
+      "after" : 30500,
+      "changePct" : 0.3,
+      "perSeasonChange" : [ -660, 276, 420 ]
+    },
+    "partner" : {
+      "before" : 39612,
+      "after" : 39717,
+      "changePct" : 0.26,
+      "perSeasonChange" : [ 341, -237, -288 ]
+    },
+    "fairness" : {
+      "giveValue" : 2706,
+      "getValue" : 3351,
+      "premium" : 7,
+      "bestAssetTo" : "you",
+      "waiverCredit" : 0,
+      "rosterSpots" : 0,
+      "spotsFreedBy" : null,
+      "waiverValue" : 1126,
+      "ratio" : 0.806
+    },
+    "partnerWindowFit" : 0.79,
+    "profileNudge" : -0.3,
+    "acceptance" : 0.75,
+    "score" : 0.43,
+    "reasons" : [ "You're thin at WR (WR2 below the league median, the 8th-best WR room), and they have the 2nd-best WR room with 1 startable backup, so they can spare Chris Bell.", "They're contending, and Rhamondre Stevenson (28) help win now.", "You're retooling, and Kyle Monangai (24) and Chris Bell (22) fit the timeline.", "Window-weighted strength rises 0.3% for you and 0.3% for them.", "You get the best asset in the deal, worth a 7 consolidation premium; adjusted values are within 19%." ]
   } ],
   "history" : {
     "seasons" : [ 2026 ],

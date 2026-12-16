@@ -123,6 +123,31 @@ class TradeServiceFixtureTest {
     }
 
     @Test
+    void unevenTradesCreditTheSideThatFreesRosterSpots() {
+        boolean sawUneven = false;
+        for (int rosterId = 1; rosterId <= 12; rosterId++) {
+            for (TradeSuggestion s : service.suggest(Fixtures.LEAGUE_ID, rosterId).suggestions()) {
+                TradeSuggestion.Fairness f = s.fairness();
+                // The recorded league's waiver wire has free agents with market value.
+                assertThat(f.waiverValue()).isPositive();
+                long givePlayers = s.give().stream().filter(a -> !a.isPick()).count();
+                long getPlayers = s.get().stream().filter(a -> !a.isPick()).count();
+                if (givePlayers == getPlayers) {
+                    assertThat(f.waiverCredit()).as(s.id()).isZero();
+                    assertThat(f.spotsFreedBy()).isNull();
+                } else {
+                    sawUneven = true;
+                    assertThat(f.rosterSpots()).isEqualTo((int) Math.abs(givePlayers - getPlayers));
+                    // Whoever receives fewer players frees the spots.
+                    assertThat(f.spotsFreedBy()).isEqualTo(givePlayers < getPlayers ? "partner" : "you");
+                    assertThat(f.waiverCredit()).isBetween(1, f.waiverValue() * f.rosterSpots());
+                }
+            }
+        }
+        assertThat(sawUneven).isTrue();
+    }
+
+    @Test
     void findsSuggestionsAndDescribesEveryTeam() {
         TradeService.Result result = service.suggest(Fixtures.LEAGUE_ID, 1);
 

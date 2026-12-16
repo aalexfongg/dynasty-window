@@ -37,7 +37,13 @@ public class ProjectionService {
      * @param values the market values (refreshed daily)
      */
     public record Result(Projection projection, ValueFormat format, String valueSource,
-            Cached<?> league, Cached<?> players, Cached<?> values) {}
+            Cached<?> league, Cached<?> players, Cached<?> values) {
+
+        /** The value snapshot the projection used, when {@code values} carries one. */
+        public java.util.Optional<ValueSnapshot> snapshot() {
+            return values != null && values.data() instanceof ValueSnapshot s ? java.util.Optional.of(s) : java.util.Optional.empty();
+        }
+    }
 
     public Result project(String leagueId) {
         Cached<League> league = leagues.league(leagueId);
