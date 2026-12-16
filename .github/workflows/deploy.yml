@@ -13,6 +13,10 @@ permissions:
   contents: read
   id-token: write # lets the job request a GitHub OIDC token for AWS
 
+env:
+  # Maven Central rate-limits busy runners (HTTP 429). Have Gradle retry each download more, with a longer backoff.
+  GRADLE_OPTS: -Dorg.gradle.internal.repository.max.retries=6 -Dorg.gradle.internal.repository.initial.backoff=2000
+
 jobs:
   deploy:
     name: cdk deploy
@@ -40,6 +44,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
+      # Caches Gradle's downloaded dependencies between runs, so most runs never hit Maven Central.
       - uses: gradle/actions/setup-gradle@v6
       - uses: actions/setup-node@v7
         with:
@@ -50,7 +55,11 @@ jobs:
             infra/package-lock.json
       - name: Build Lambda zip
         working-directory: lambda
-        run: ./gradlew lambdaZip --no-daemon
+        run: ../scripts/retry.sh ./gradlew lambdaZip --no-daemon
+      # Resolve and compile the CDK app now (with retries), so cdk deploy's own Gradle run finds everything cached.
+      - name: Compile CDK app
+        working-directory: infra
+        run: ../scripts/retry.sh ./gradlew compileJava --no-daemon
       - name: Build frontend
         working-directory: web
         run: npm ci && npm run build

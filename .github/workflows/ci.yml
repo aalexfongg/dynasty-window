@@ -12,6 +12,10 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  # Maven Central rate-limits busy runners (HTTP 429). Have Gradle retry each download more, with a longer backoff.
+  GRADLE_OPTS: -Dorg.gradle.internal.repository.max.retries=6 -Dorg.gradle.internal.repository.initial.backoff=2000
+
 jobs:
   api:
     name: API (Java 21 / Spring Boot)
