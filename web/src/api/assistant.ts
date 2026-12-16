@@ -46,13 +46,18 @@ export async function streamChat(
   onEvent: (event: AssistantEvent) => void,
   signal?: AbortSignal,
 ): Promise<void> {
+  const body = JSON.stringify({ leagueId: request.leagueId, rosterId: request.rosterId ?? null, messages: request.messages })
   let response: Response
   try {
     response = await fetch('/assistant/chat', {
       method: 'POST',
       signal,
-      headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
-      body: JSON.stringify({ leagueId: request.leagueId, rosterId: request.rosterId ?? null, messages: request.messages }),
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'text/event-stream',
+        ...(await bodyHashHeader(body)),
+      },
+      body,
     })
   } catch (e) {
     if (e instanceof DOMException && e.name === 'AbortError') throw e
@@ -68,6 +73,18 @@ export async function streamChat(
     if (done) break
     for (const event of parser.push(value)) onEvent(event as AssistantEvent)
   }
+}
+
+/**
+ * On AWS, CloudFront signs each request to the assistant's Lambda Function URL (origin access control), and Lambda
+ * only accepts a signed POST when the client sends the SHA-256 of the body. Harmless elsewhere. Browsers expose
+ * crypto.subtle only on HTTPS and localhost; without it, the header is left out.
+ */
+export async function bodyHashHeader(body: string): Promise<Record<string, string>> {
+  if (typeof crypto === 'undefined' || !crypto.subtle) return {}
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(body))
+  const hex = Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('')
+  return { 'x-amz-content-sha256': hex }
 }
 
 async function detail(response: Response): Promise<string> {

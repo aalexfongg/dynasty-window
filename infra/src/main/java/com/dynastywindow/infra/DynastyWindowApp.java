@@ -36,7 +36,8 @@ public final class DynastyWindowApp {
             System.err.println("""
                     Skipping the DynastyWindow stack: build outputs are missing (%s).
                     To synth or deploy it, build them first, from the repository root:
-                      (cd lambda && ./gradlew lambdaZip) && (cd web && npm ci && npm run build)
+                      (cd lambda && ./gradlew lambdaZip) && analytics/scripts/build-lambda-zip.sh \\
+                        && (cd web && npm ci && npm run build)
                     """.formatted(missing.stream().map(Path::toString).collect(Collectors.joining(", "))));
         }
         app.synth();

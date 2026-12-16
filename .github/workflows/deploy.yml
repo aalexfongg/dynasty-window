@@ -53,9 +53,12 @@ jobs:
           cache-dependency-path: |
             web/package-lock.json
             infra/package-lock.json
+      - uses: astral-sh/setup-uv@v10.4.2
       - name: Build Lambda zip
         working-directory: lambda
         run: ../scripts/retry.sh ./gradlew lambdaZip --no-daemon
+      - name: Build assistant Lambda zip
+        run: scripts/retry.sh analytics/scripts/build-lambda-zip.sh
       # Resolve and compile the CDK app now (with retries), so cdk deploy's own Gradle run finds everything cached.
       - name: Compile CDK app
         working-directory: infra
@@ -84,8 +87,10 @@ jobs:
           echo "Site: $SITE" >> "$GITHUB_STEP_SUMMARY"
           # A new CloudFront distribution can take a few minutes to answer everywhere.
           for i in $(seq 1 30); do
-            if curl -fsS "$SITE/api/data-sources" > /dev/null; then echo "API is up"; exit 0; fi
+            if curl -fsS "$SITE/api/data-sources" > /dev/null; then echo "API is up"; break; fi
+            if [ "$i" = 30 ]; then echo "::error::$SITE/api/data-sources did not respond"; exit 1; fi
             sleep 10
           done
-          echo "::error::$SITE/api/data-sources did not respond"
-          exit 1
+          # The assistant answers {"enabled":false} until the Anthropic API key parameter exists (see README).
+          STATUS=$(curl -fsS "$SITE/assistant/status")
+          echo "Assistant: $STATUS" | tee -a "$GITHUB_STEP_SUMMARY"

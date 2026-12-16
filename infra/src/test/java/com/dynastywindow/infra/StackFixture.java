@@ -18,10 +18,12 @@ final class StackFixture {
     static DeploySettings settings(Path tmp, String alertEmail, String existingOidcArn) {
         try {
             Path zip = Files.writeString(tmp.resolve("dynasty-window-lambda.zip"), "placeholder");
+            Path analyticsZip = Files.writeString(tmp.resolve("dynasty-window-analytics.zip"), "placeholder");
             Path dist = Files.createDirectories(tmp.resolve("dist"));
             Files.writeString(dist.resolve("index.html"), "<!doctype html>");
-            return new DeploySettings("us-west-2", "/dynasty-window/database-url", alertEmail, 5, "aalexfongg/dynasty-window",
-                    "141688105/1495929255", existingOidcArn, zip, dist);
+            return new DeploySettings("us-west-2", "/dynasty-window/database-url",
+                    "/dynasty-window/anthropic-api-key", "2", alertEmail, 5, "aalexfongg/dynasty-window",
+                    "141688105/1495929255", existingOidcArn, zip, analyticsZip, dist);
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }

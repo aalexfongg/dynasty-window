@@ -36,7 +36,7 @@ import software.constructs.Construct;
 
 /**
  * The React app in a private S3 bucket behind CloudFront, with {@code /api/*} (and the Swagger UI) forwarded to the
- * API's Lambda Function URL. Serving both from one domain means the frontend calls {@code /api} exactly as it does in development,
+ * API's Lambda Function URL and {@code /assistant/*} to the trade assistant's. Serving both from one domain means the frontend calls {@code /api} exactly as it does in development,
  * with no CORS and no API URL baked into the build.
  */
 public class Frontend extends Construct {
@@ -56,7 +56,7 @@ public class Frontend extends Construct {
     private final Bucket bucket;
     private final Distribution distribution;
 
-    public Frontend(Construct scope, String id, Path webDist, IFunctionUrl apiUrl) {
+    public Frontend(Construct scope, String id, Path webDist, IFunctionUrl apiUrl, IFunctionUrl assistantUrl) {
         super(scope, id);
         bucket = Bucket.Builder.create(this, "Site")
                 .blockPublicAccess(BlockPublicAccess.BLOCK_ALL)
@@ -95,6 +95,21 @@ public class Frontend extends Construct {
                 .compress(true)
                 .build();
 
+        // The trade assistant streams server-sent events and takes POSTs. Never cached or compressed (compression
+        // would buffer the stream). Origin access control needs the browser to send the body's SHA-256 with each
+        // POST (x-amz-content-sha256), which the web client does. 60 seconds is the longest CloudFront waits for the
+        // next bytes without a quota increase; the assistant streams progress events well within that.
+        BehaviorOptions assistant = BehaviorOptions.builder()
+                .origin(FunctionUrlOrigin.withOriginAccessControl(assistantUrl, FunctionUrlOriginWithOACProps.builder()
+                        .readTimeout(Duration.seconds(60))
+                        .build()))
+                .viewerProtocolPolicy(ViewerProtocolPolicy.HTTPS_ONLY)
+                .allowedMethods(AllowedMethods.ALLOW_ALL)
+                .cachePolicy(CachePolicy.CACHING_DISABLED)
+                .originRequestPolicy(OriginRequestPolicy.ALL_VIEWER_EXCEPT_HOST_HEADER)
+                .compress(false)
+                .build();
+
         distribution = Distribution.Builder.create(this, "Cdn")
                 .comment("Dynasty Window")
                 .defaultRootObject("index.html")
@@ -117,6 +132,7 @@ public class Frontend extends Construct {
                         .build())
                 .additionalBehaviors(new TreeMap<>(Map.of(
                         "/api/*", api,
+                        "/assistant/*", assistant,
                         "/swagger-ui*", api,
                         "/v3/api-docs*", api)))
                 .build();
