@@ -36,7 +36,8 @@ public class TradeController {
     @GetMapping("/api/leagues/{leagueId}/trades")
     @Operation(summary = "Suggest trades that raise both teams' window-weighted strength",
             description = "Suggestions are ranked by your gain, the partner's likely acceptance (their gain, how well "
-                    + "the deal suits their window, and their trade history), fairness with a consolidation premium, "
+                    + "the deal suits their window, and their trade history), fairness with a consolidation premium and a "
+                    + "waiver credit for the side that frees roster spots, "
                     + "and how well the two teams' positional depth complements each other. `teams` has every team's "
                     + "depth by position and manager trade profile, for filtering and context.")
     public TradesResponse trades(@PathVariable String leagueId,

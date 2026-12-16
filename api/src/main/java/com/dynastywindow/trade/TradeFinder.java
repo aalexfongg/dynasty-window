@@ -30,7 +30,7 @@ import java.util.stream.Stream;
  *       Nothing is offered at a position where the other team is already deep. Pools are capped by value, so
  *       generation never brute-forces the whole roster.</li>
  *   <li><b>Shapes.</b> 1-for-1, 2-for-1, 1-for-2 and 2-for-2 from the pools. Pick-for-pick swaps are skipped.</li>
- *   <li><b>Value range.</b> Market values with the {@link ConsolidationPremium} must be within
+ *   <li><b>Value range.</b> Market values with the {@link TradeFairness} adjustments (consolidation premium and waiver credit) must be within
  *       {@code min-fairness}. This cheap check runs before any lineup is re-optimized.</li>
  *   <li><b>Depth rules.</b> No team takes on more players at a position where it is already deep, and no team is
  *       left with fewer startable backups than {@code min-backups-kept} (or than it had).</li>
@@ -45,11 +45,11 @@ final class TradeFinder {
     static final int MAX_SAME_OFFER = 2;
 
     private final TradeProperties props;
-    private final ConsolidationPremium premium;
+    private final TradeFairness fairness;
 
     TradeFinder(TradeProperties props) {
         this.props = props;
-        this.premium = new ConsolidationPremium(props.fairness());
+        this.fairness = new TradeFairness(props.fairness());
     }
 
     /**
@@ -89,7 +89,7 @@ final class TradeFinder {
                 if (give.stream().allMatch(LeagueModel.Asset::isPick) && get.stream().allMatch(LeagueModel.Asset::isPick)) {
                     continue;
                 }
-                ConsolidationPremium.Result fair = premium.evaluate(values(give), values(get));
+                TradeFairness.Result fair = fairness.evaluate(give, get, model.waiverValue());
                 if (fair.fairness() < props.fairness().minFairness()) {
                     continue;
                 }
@@ -339,10 +339,6 @@ final class TradeFinder {
         return kept;
     }
 
-    private static List<Integer> values(List<LeagueModel.Asset> side) {
-        return side.stream().map(LeagueModel.Asset::market).toList();
-    }
-
     private static String key(List<LeagueModel.Asset> out, List<LeagueModel.Asset> in) {
         return ids(out) + "|" + ids(in);
     }
@@ -352,7 +348,7 @@ final class TradeFinder {
     }
 
     private record Candidate(LeagueModel.TeamModel me, LeagueModel.TeamModel partner, List<LeagueModel.Asset> give,
-            List<LeagueModel.Asset> get, ConsolidationPremium.Result fair, LeagueModel.Evaluation meAfter,
+            List<LeagueModel.Asset> get, TradeFairness.Result fair, LeagueModel.Evaluation meAfter,
             LeagueModel.Evaluation themAfter, double myGain, double theirGain, double partnerFit, ProfileSignal signal,
             double acceptance, double score) {
 
@@ -375,8 +371,10 @@ final class TradeFinder {
         TradeSuggestion toSuggestion(TradeFinder finder, LeagueModel model, DepthAnalyzer depth) {
             List<Position> positions = Stream.concat(give.stream(), get.stream())
                     .filter(a -> !a.isPick()).map(LeagueModel.Asset::position).distinct().sorted().toList();
-            // Side A is what the user gives, so a premium on side A means the partner receives the best asset.
-            String bestAssetTo = fair.premiumSide() == 1 ? "partner" : fair.premiumSide() == 2 ? "you" : null;
+            // Side A is what the user gives, so a premium on side A means the partner receives the best asset, and a
+            // waiver credit on side A means the partner receives fewer players and frees the roster spots.
+            String bestAssetTo = side(fair.premium().premiumSide());
+            String spotsFreedBy = side(fair.waiver().side());
             return new TradeSuggestion(
                     id(),
                     partner.rosterId(),
@@ -389,13 +387,18 @@ final class TradeFinder {
                     positions,
                     impact(me, meAfter, myGain),
                     impact(partner, themAfter, theirGain),
-                    new TradeSuggestion.Fairness(fair.rawA(), fair.rawB(), fair.premium(), bestAssetTo,
+                    new TradeSuggestion.Fairness(fair.rawA(), fair.rawB(), fair.premium().premium(), bestAssetTo,
+                            fair.waiver().credit(), fair.waiver().spots(), spotsFreedBy, model.waiverValue(),
                             round(fair.fairness(), 3)),
                     round(partnerFit, 2),
                     signal.nudge(),
                     round(acceptance, 2),
                     round(score, 3),
                     finder.reasons(this, depth));
+        }
+
+        private static String side(int side) {
+            return side == 1 ? "partner" : side == 2 ? "you" : null;
         }
 
         private static TradeSuggestion.Impact impact(LeagueModel.TeamModel team, LeagueModel.Evaluation after, double gain) {
@@ -433,17 +436,37 @@ final class TradeFinder {
         // 4. Gains for both.
         reasons.add("Window-weighted strength rises %.1f%% for you and %.1f%% for them.".formatted(c.myGain(), c.theirGain()));
         // 5. Fairness.
-        int pct = (int) Math.round(100 * (1 - c.fair().fairness()));
-        if (c.fair().premium() > 0) {
-            boolean iSendBest = c.fair().premiumSide() == 1;
-            reasons.add("%s the best asset in the deal, worth a %,d consolidation premium; adjusted values are %s.".formatted(
-                    iSendBest ? "They get" : "You get", c.fair().premium(), pct == 0 ? "even" : "within " + pct + "%"));
-        } else {
-            reasons.add(pct == 0 ? "Market values are even." : "Market values are within %d%%.".formatted(pct));
-        }
+        reasons.add(fairnessReason(c.fair()));
         // 6. Their trade history.
         reasons.addAll(c.signal().reasons().stream().limit(2).toList());
         return reasons;
+    }
+
+    /** e.g. "You get the best asset, worth a 1,200 consolidation premium, and free a roster spot (+650); ..." */
+    static String fairnessReason(TradeFairness.Result fair) {
+        int pct = (int) Math.round(100 * (1 - fair.fairness()));
+        String verdict = pct == 0 ? "even" : "within " + pct + "%";
+        List<String> parts = new ArrayList<>();
+        if (fair.premium().premium() > 0) {
+            parts.add("%s the best asset in the deal, worth a %,d consolidation premium".formatted(
+                    fair.premium().premiumSide() == 1 ? "They get" : "You get", fair.premium().premium()));
+        }
+        WaiverAdjustment.Result w = fair.waiver();
+        if (w.credit() > 0) {
+            String who = w.side() == 1 ? "they" : "you";
+            String spots = w.spots() == 1 ? "a roster spot" : w.spots() + " roster spots";
+            parts.add(parts.isEmpty()
+                    ? "%s free %s for a waiver pickup, worth %,d".formatted(capitalize(who), spots, w.credit())
+                    : "%s free %s for a waiver pickup, worth %,d".formatted(who, spots, w.credit()));
+        }
+        if (parts.isEmpty()) {
+            return pct == 0 ? "Market values are even." : "Market values are within %d%%.".formatted(pct);
+        }
+        return "%s; adjusted values are %s.".formatted(String.join(", and ", parts), verdict);
+    }
+
+    private static String capitalize(String s) {
+        return Character.toUpperCase(s.charAt(0)) + s.substring(1);
     }
 
     private java.util.Optional<String> windowReason(WindowTier tier, List<LeagueModel.Asset> incoming, double fit, boolean partner) {

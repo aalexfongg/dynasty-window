@@ -74,12 +74,31 @@ public record TradeProperties(
         }
     }
 
-    public record Fairness(double minFairness, double maxPremium, double fullPremiumGap) {
+    /**
+     * @param waiver the waiver credit for the side of an uneven trade that frees roster spots; on by default
+     */
+    public record Fairness(double minFairness, double maxPremium, double fullPremiumGap, Waiver waiver) {
         public Fairness {
             fraction("fairness.min-fairness", minFairness);
             fraction("fairness.max-premium", maxPremium);
             if (fullPremiumGap <= 0 || fullPremiumGap > 1) {
                 throw new IllegalArgumentException("trades.fairness.full-premium-gap must be in (0, 1]");
+            }
+            if (waiver == null) {
+                waiver = Waiver.DEFAULT;
+            }
+        }
+    }
+
+    /**
+     * @param poolSize an open roster spot is worth the mean value of this many of the league's best free agents
+     */
+    public record Waiver(boolean enabled, int poolSize) {
+        static final Waiver DEFAULT = new Waiver(true, 3);
+
+        public Waiver {
+            if (poolSize < 1) {
+                throw new IllegalArgumentException("trades.fairness.waiver.pool-size must be >= 1");
             }
         }
     }

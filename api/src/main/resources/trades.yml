@@ -38,6 +38,13 @@ trades:
     # at least full-premium-gap better than the best piece coming back, scaling linearly from 0 at an even swap.
     max-premium: 0.15
     full-premium-gap: 0.40
+    # Waiver credit: in a 2-for-1 (or 3-for-1) the team receiving fewer players frees roster spots it can fill
+    # from waivers, so its package is credited, per extra spot, with the lesser of the league's waiver value and the
+    # throw-in it replaces. The waiver value is the mean market value of the league's pool-size best unrostered
+    # QBs, RBs, WRs and TEs. Picks don't take roster spots, so only players count.
+    waiver:
+      enabled: true
+      pool-size: 3
 
   # Each team must gain at least this much window-weighted strength, in percent, for a trade to be win-win.
   min-gain-pct: 0.25

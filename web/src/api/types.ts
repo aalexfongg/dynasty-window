@@ -198,6 +198,14 @@ export interface TradeFairness {
   premium: number
   /** Who receives the best asset (and so pays the consolidation premium). */
   bestAssetTo: 'you' | 'partner' | null
+  /** Credited to the side receiving fewer players, for the roster spots it frees (0 in an even-count trade). */
+  waiverCredit: number
+  /** How many more players one side receives than the other. */
+  rosterSpots: number
+  /** Who receives fewer players and so frees the spots. */
+  spotsFreedBy: 'you' | 'partner' | null
+  /** What one open roster spot is worth in this league: its best free agents' market value. */
+  waiverValue: number
   ratio: number
 }
 

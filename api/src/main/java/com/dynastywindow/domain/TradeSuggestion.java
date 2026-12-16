@@ -58,7 +58,12 @@ public record TradeSuggestion(
      * @param getValue market value the user receives
      * @param premium consolidation premium credited to the side that sends the best asset in the deal
      * @param bestAssetTo who receives the best asset, and so pays the premium: "you", "partner", or null for none
+     * @param waiverCredit value credited to the side that receives fewer players, for the roster spots it frees
+     * @param rosterSpots how many more players one side receives than the other
+     * @param spotsFreedBy who receives fewer players and so frees the spots: "you", "partner", or null for none
+     * @param waiverValue what one open roster spot is worth in this league (its best free agents' market value)
      * @param ratio smaller adjusted side over the larger, 1.0 is even
      */
-    public record Fairness(int giveValue, int getValue, int premium, String bestAssetTo, double ratio) {}
+    public record Fairness(int giveValue, int getValue, int premium, String bestAssetTo, int waiverCredit,
+            int rosterSpots, String spotsFreedBy, int waiverValue, double ratio) {}
 }
